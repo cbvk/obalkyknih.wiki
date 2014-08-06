@@ -1,0 +1,51 @@
+== API pro vkládání nových obálek či obsahů==
+Do systému ObálkyKnih lze vkládat nový obsah buď uživatelsky pomocí webového rozhraní nebo i strojově prostřednictvím API. 
+Ke vkládání slouží funkce api/import, které jsou pomocí multipart POST protokolu zadány následující parametry:
+login, password -- autorizace uživatele systému ObálkyKnih.cz, možno zaslat jako HTTP-Basic
+isbn, ean, oclc, nbn, authors, title, year -- identifikace knihy
+cover -- soubor s obálkou (nepovinné)
+toc - PDF soubor s obsahem (nepovinné) nebo:
+toc_page_1, toc_page_2,... - soubory se skeny stránek obsahu (nepovinné)
+toc_sha1hex -- v případě nahrávání ‘toc’ obsahu je možné pro jistotu zadat pro kontrolu i kontrolní součet dokumentu. Pro výpočet použijte SHA1 v HEX kódování
+meta -- další soubor, který bude zaarchivován (nepovinné)
+Skeny stránek obsahů jsou spojeny do výsledného PDF, které je následně (později) systémem automaticky posláno na OCR.
+
+==Příklad volání==
+Příklad volání funkce z příkazové řádky:
+curl -F "login=...." -F "password=...."  
+      -F "isbn=80-7169-860-1" -F "nbn=000963469" -F "oclc=85001122" 
+      -F "cover=@cover.jpg" 
+      -F "toc_page_1=@toc_page_1.jpg" -F "toc_page_2=@toc_page_2.jpg" 
+      -F "meta=@metadata.txt"
+       https://obalkyknih.cz/api/import
+V případě úspěchu funkce vrací HTTP status 200, v případě chyby vrací status 500 Server Error.
+
+Funkci může používat jakýkoliv registrovaný uživatel, nicméně pokud chcete tuto funkcionalitu využívat, případně byste funkcionalitu potřebovali jinak, dejte nám vědět.
+
+===Dokumentace umístěná na serveru obálek ===
+odkaz http://docs.google.com/View?docid=dfm3x24f_219hb8qddz
+
+
+==Vkládání obsahů==
+Standardně jsme doposud získávali obsahy z obsahového serveru Table of Content Národní knihovny ČR (TOC NK). Možnost vkládání obsahů zpracovaných až na úroveň textu pomocí OCR a uložených v PDF formátu byla rozšířena i o možnost vkládání naskenovaných obrázků obsahů. Bohužel nelze obsahy v pdf, jpg, tiff a jiných fomátech vkládat přes stejné webové rozhraní jako obálku, ale je potřeba vytvořit datový výstup v xml, který je nutné umístit na stabilní přístupnou adresu. Tuto adresu vložíte do příslušného okénka registračního formuláře a systém si následně už sám bude pravidelně stahovat obsah. Pokud jste již zaregistrovaní je možné tuto adresu sdělit mailem na adresu info@obalkyknih.cz .
+Struktura xml feedu:
+ <?xml version="1.0" encoding="utf-8"?>
+ <SHOP>
+  	<SHOPITEM>
+               <PRODUCT>"Povídky z jedné kapsy" a "Povídky z druhé kapsy"</PRODUCT>
+               <AUTHORS>Karel Čapek</AUTHORS>
+               <URL>http://search.mlp.cz/searchMKP.jsp?action=sTitul&key=3512759
+               <http://search.mlp.cz/searchMKP.jsp?action=sTitul&key=3512759></URL>
+               <CONTENTSURL>http://www.mlp....pdf</CONTENTSURL>
+ NEBO (záleží na formátu v jakém je obsah uložen, zda v pdf či jpg)
+            <TOC>
+               <PAGEURL>http://....strana1.jpg</PAGEURL>
+               <PAGEURL>http://....strana2.jpg</PAGEURL>
+            </TOC>
+            <ROKVYDANI>2009</ROKVYDANI>
+            <EAN>9788090289598</EAN>
+ 	</SHOPITEM> ....
+ </SHOP>
+
+===Dokumentace umístěná na serveru obálek ===
+odkaz http://docs.google.com/View?docid=dfm3x24f_81fns24hc6
