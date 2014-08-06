@@ -1,0 +1,11 @@
+== Cíl ==
+Cílem je maximální využití použité technické platformy a zvýšení výkonu. 
+
+=== Zvolené verze technologie ===
+* Perl             v5.10.1 (*) built for x86_64-linux-gnu-thread-multi
+* Apache           Apache/2.2.16 (Debian)
+* databáze MySql   Ver 14.14 Distrib 5.1.66, for debian-linux-gnu (x86_64) using readline 6.1
+* Operační systém  version 2.6.32-5-amd64 (Debian 2.6.32-48squeeze3) (dannf@debian.org) (gcc version 4.3.5 (Debian 4.3.5-4) ) #1 SMP Fri May 10 08:43:19 UTC 2013
+
+=== Realizace ===
+Systém byl převeden na výše uvedené verze a stejný systém je v MZK a CBVK a v praktickém provozu
