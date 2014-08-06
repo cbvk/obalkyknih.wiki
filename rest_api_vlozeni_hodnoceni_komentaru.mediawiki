@@ -1,0 +1,50 @@
+== Kontext ==
+Api pro hodnocení a komentáře se nevolají přímo z prohlížeče, ale z serveru/systému poskytující stránky s obálkami. IP adresa tohoto serveru musí být explicitně povolena pro frontend. Provádí se v rámci registrace instituce využívající nový frontend.
+
+== Hodnocení ==
+
+=== Popis ===
+Vložení nového hodnocení
+* vkladatel je zcela anonymní, identifikována je pouze instituce ke které je přihlášen
+* parametr id je položka _id objektu metadat
+* hodnocení se ukládají do kolekce rating
+* nepovinný parametr value
+
+ <nowiki>http://195.113.145.14:1337/?rating=true&id=52820ba654f89c9004000001</nowiki>
+
+=== Datový model ===
+ {
+   value: hodnota hodnocení, defaultně 1 (like it), 
+   ictx: zkratka registrované instituce, 
+   ref: _id záznamu ke kterému hodnocení patří, 
+   timestamp: new Date().toISOString()
+   _id: primární klíč
+ (
+
+=== Indexy ===
+Indexované položky datového modelu pro rychlé vyhledávání:
+* ref
+
+
+== Komentáře ==
+
+=== Popis ===
+Vložení nového komentáře
+* vkladatel je zcela anonymní, identifikována je pouze instituce ke které je přihlášen
+* parametr id je položka _id objektu metadat
+* komentáře se ukládají do kolekce review
+* povinný parametr text musí být správně zakódován jako url parametr
+ <nowiki>http://195.113.145.14:1337/?review=true&id=52820ba654f89c9004000001&text=xxx</nowiki>
+
+=== Datový model ===
+ {
+   text: obsah komentáře, 
+   ictx: zkratka registrované instituce, 
+   ref: _id záznamu ke kterému komentář patří, 
+   timestamp: new Date().toISOString()
+   _id: primární klíč
+ (
+
+=== Indexy ===
+Indexované položky datového modelu pro rychlé vyhledávání:
+* ref
