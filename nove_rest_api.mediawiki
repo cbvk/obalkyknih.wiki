@@ -1,0 +1,139 @@
+== Metadata ==
+Api pro získání metadat se nevolá přímo z prohlížeče, ale z serveru/systému poskytující stránky s obálkami. IP adresa tohoto serveru musí být explicitně povolena pro frontend. Provádí se v rámci registrace instituce využívající nový frontend.
+
+=== Popis ===
+Získání metadat záznamů podle identifikátorů
+* předpokládá se jedno volání pro všechny záznamy na stránce
+* parametry:
+** isbn: čárkou oddělený seznam dotazovaných záznamů podle isbn
+** nbn: čárkou oddělený sezna dotazovaných záznamů podle cnb
+* záznamy v odpovědi nemusí všechny dotazované, ani nemusí být seřazeny podle pořadí dotazu, je potřeba se řídít podle bibinfo.* části odpovědi
+* záznamy se ukládají do kolekce okcz
+
+ <nowiki>http://195.113.145.14:1337/api/books?isbn=9788025120026</nowiki>
+
+=== Datový model ===
+Do značné míry odpovídá samotné odpovědi služby:
+ [
+  {
+   "rating_count": 0,
+   "rating_sum": 0,
+   "cover_thumbnail_url": "http://195.113.145.14:1337/file/cover/716603/thumbnail",
+   "reviews": [],
+   "cover_icon_url": "http://195.113.145.14:1337/file/cover/716603/icon",
+   "toc_text_url": "http://195.113.145.14:1337/file/toc/63392/text",   
+   "backlink_url": "http://www.obalkyknih.cz/view?isbn=9788025120026",
+   "toc_thumbnail_url": "http://195.113.145.14:1337/file/toc/63392/thumbnail",
+   "cover_medium_url": "http://195.113.145.14:1337/file/cover/716603/medium",
+   "toc_pdf_url": "http://www.obalkyknih.cz/file/toc/63392/pdf",
+   "bibinfo": {
+    "isbn": "9788025120026"
+   },
+   "ean": "9788025120026",
+   "_id": "52a05d03cfd521a10d000056"
+  }
+ ]
+
+* cover_medium_url – obálka 170x240 (maximálně)
+* cover_icon_url – obálka 54x68 (maximálně)
+* cover_thumbnail_url – obálka 27x36 (maximálně)
+* toc_thumbnail_url – náhled obsahu 170x240 (maximálně)
+* toc_pdf_url – obsah
+* toc_text_url – rezervováno
+* backlink_url – odkaz na stránku správy záznamu na serveru obalkyknih.cz
+* rating_count – počet hodnocení
+* rating_sum – součet hodnocení
+* reviews – rezervováno
+* bibinfo.isbn – původní tvar isbn identifikátoru (případně bibinfo.nbn)
+* ean – isbn převedené na ean
+* nbn – pokud má záznam identifikátor cnb
+* _id – identifikátor záznamu (primární klíč)
+
+=== Indexy ===
+Indexované položky datového modelu pro rychlé vyhledávání:
+* ean
+* nbn
+
+
+== Obálka ==
+Získání samotné obákly nebo náhledu obsahu. Služba kontroluje http hlavičku Referer, která musí být explicitně povolena pro frontend. Provádí se v rámci registrace instituce využívající nový frontend.
+
+=== Popis ===
+* obálky a náhledy obsahů se ukládají do kolekce cover
+* keywords – mezerou oddělený seznam klíčových slov tvořící kontext dotazu v rámci se uživateli zobrazuje obálka, musí být správně zakódováno jako url parametr
+
+ <nowiki>http://195.113.145.14:1337/file/cover/716603/thumbnail?keywords=book</nowiki>
+=== Datový model ===
+
+ {
+   x: binárně uložená obálky (případně notfound: doba kdy se opět pokusit stáhnout nenalezenou obálku),
+   _id: primární klíč,
+   url: určující část url obálky (/file/cover/643824/medium)
+ } 
+
+=== Indexy ===
+Indexované položky datového modelu pro rychlé vyhledávání:
+* url
+
+== Zapojení do KIS Aleph ==
+Zapojení bude probíhat individuálně na žádost a v součinosti se správcem KIS. Je potřeba úprava javascriptu, který je v současnosti většinou vložený přímo do stránek KIS. Soubory obalky-custom.js a obalky-functions.js se nemění.
+
+Jako studie proveditelnosti byl zvolen KIS MZK Aleph:
+
+=== KIS MZK Aleph ===
+* Úplné zobrazení záznamu
+ function obalky_display_mine(place, bibinfo) {   
+  if (!place) return;
+  if (bibinfo["isbn"]) {
+    var identifier="isbn"
+  }
+  else if (bibinfo["issn"]) {
+    return;
+  }
+  else if (bibinfo["nbn"]) {
+    var identifier="nbn"
+  } else {
+    return;
+  }
+  if (value==="<br>") return;
+  var ahref = document.createElement("A"); 
+  ahref.href = "//www.obalkyknih.cz/view?"+identifier+"="+bibinfo[identifier];
+  ahref.border = 0; 
+  var img = document.createElement("IMG"); 
+   img.src = "http://195.113.145.14:1337/api/cover?"+identifier+"="+bibinfo[identifier];
+  ahref.appendChild(img); 
+  img.style.borderStyle = "none"; 
+  place.appendChild(ahref); 
+  place.appendChild(document.createElement("P")); 
+ }
+
+ function obalky_custom_onload() { 
+  ...
+  // obalky.process("obalky_display_mine","cover_place",permalink,bibinfo); 
+  // obalky.onload();
+  var place = document.getElementById("cover_place");
+  obalky_display_mine(place,bibinfo);
+
+* Výsledky vyhledávání
+ function new_onload() {
+  var id = 0;
+  var book_els = obalky.findNodesByClass(document.body,"obalky_book");
+  var books = [];
+  for(var i=0;i<book_els.length;i++) {
+    var book = book_els[i];
+    // nacti permalink
+    var permalink = obalky.getValue(book,"obalky_permalink");
+    var el = obalky.findFirstNodeByClass(book, "obalky_permalink");
+    if(!permalink) continue;
+    var info = obalky.findFirstNodeByClass(book,"obalky_bibinfo");
+    if(!info) continue; 
+    // nacti ostatni...
+    var bibinfo = {};
+    bibinfo["isbn"] = obalky.getValue(info,"obalky_isbn");
+    bibinfo["issn"] = obalky.getValue(info,"obalky_issn");
+    bibinfo["cnb"]  = obalky.getValue(info,"obalky_cnb"); // 924658
+    bibinfo["ean"]  = obalky.getValue(info,"obalky_ean"); // 1121121     
+    var callback = obalky.findFirstNodeByClass(book, "obalky_callback");
+    obalky_display_mine(callback,bibinfo); 
+  }
+ }
