@@ -1,0 +1,45 @@
+Proces manager PM2 byl u projektu OKCZ na frontendech nasazen z důvodu schopnosti:
+* zaznamenávat standardní a chybový výstup aplikace,
+* okamžitého reloadu aplikace v případě neočekávaného zastavení,
+* realtime výpisu standardního výstupu na konzoli,
+* monitoringu zatížení CPU a využití paměti.
+
+==Popis nasazení==
+
+'''Proces manager PM2 je spouštěn:'''
+* init scriptem '''/etc/init.d/pm2-init.sh'''
+* v ůrovních běhu '''2345'''
+* pod uživatelem '''okcz'''. Pod uživatelem okcz je spuštěna i samotná instance aplikace frontendu.
+
+PM2 vždy obsahuju jedinou instanci frontendu OKCZ. Tato instance je zavedena do PM2 jednou a po zastavení a opětovném nastartování je opětovně automaticky zavedena - obnovena (není nutná žádná obsluha). V případě náhrady aplikace frontendu za novější verzi je nutné běžící instanci odstránit a zavést novou verzi. Na to slouží script okcz_pm2_deploy viz. "Postup zavádění nové instance frontendu".
+
+'''Dostupné operace init scriptu:'''
+* '''start''' - spuštění procesu daemona a obnovení běhu instance frontendu OKCZ tak, jak byla při zastavení
+* '''stop''' - zastavení běžící instance frontendu OKCZ a zastavení daemona; stav běhu před zastavením je uložen a při startu je obnoven
+* '''restart''' - zastavení a opětovné spuštění daemona (postupně vykonány předchozí operace); ID instance inkrementována
+* '''reload''' - znovunačtení scriptu; ID instance zachována; počet restartů inkrementován
+* '''status''' - výpis stavu běhu; výpis ID instance, PID, uptime, počet restartů, využití paměti ...
+
+===Adresářová struktura===
+'''/home/users/okcz/.pm2''' - Soubory běhu daemona PM2
+* '''pm2.log''' - Log běhu daemona
+* '''pm2.pid''' - ID procesu daemona
+* '''dump.pm2''' - Uložený stav běhu před zastavením daemona. Pokud by tento soubor byl prázdný, nebude instance frontendu po spuštění daemona nastartována a je to potřebné udělat - viz. postup v dalším textu.
+'''/home/users/okcz/okcz''' - Domovský adresář aplikace
+* '''log''' - Logy standardního výstupu a chybového výstupu
+* '''run''' - ID procesu instance frontendu
+* '''okcz_pm2_settings.json''' - Nastavení pro zavedení instance frontendu do daemona PM2
+* '''okcz_pm2_deploy''' - Script pro zavedení nové verze scriptu okcz???.js. Postup je popsán v dalším textu.
+
+===Postup zavádění nové instance frontendu===
+Předpokládáme, že daemon PM2 běží, což je možné zjisťit vykonáním příkazu '''service pm2-init.sh status'''. Postup při zavádění nové instance (instance existuje a běží, nebo instance ještě neexistuje):
+* Nastavíme se do adřesáře s aplikací např. '''cd /home/users/okcz/okcz'''
+* Editujeme soubor '''okcz_pm2_settings.json''', kde uvedeme aktuální název souboru okcz??.js
+* Vykonáme script '''./okcz_pm2_deploy'''
+** Bude odstraněna běžící aplikace, pokud existuje,
+** bude zavedena nová aplikace podle předpisu v souboru okcz_pm2_settings.json
+** na konzoli se zobrazí aktuální stav běhu, kde musí být uvedeno '''ONLINE'''
+** ID instance bude inkrementována (v adresáři LOG budou založeny nové soubory s tímto ID instance pokud neexistují, nebo doplňovány pokud existují)
+
+== Odkazy ==
+Další informace jsou k dispozici na stránce projektu [https://github.com/Unitech/pm2 PM2 process manager for Node apps]
