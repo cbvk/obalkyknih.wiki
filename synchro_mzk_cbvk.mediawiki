@@ -1,0 +1,59 @@
+== Synchronizace ==
+Backend bude doplněn o synchronizaci dat ze serveru obalkyknih.cz.
+
+Aktualizace bude probíhat mezi serverem na MZK (role master) a serverem na CBVK (role slave). Aktualizace bude probíhat přes zabezpečené spojení ssh. Technologicky 
+
+=== Konfigurace na master ===
+Změny které se musí provést na serveru MZK (master) 
+
+==== Změny konfigurace ====
+V sekci [mysqld]:
+
+ #bind-address = 127.0.0.1 a nastavíme IP adresu serveru
+ server_id           = 1
+ log_bin             = /var/log/mysql/mysql-bin.log
+ log_bin_index       = /var/log/mysql/mysql-bin.log.index
+ relay_log           = /var/log/mysql/mysql-relay-bin
+ relay_log_index     = /var/log/mysql/mysql-relay-bin.index
+ expire_logs_days    = 10
+ max_binlog_size     = 1000M
+ log_slave_updates   = 1
+ auto-increment-increment = 2
+ auto-increment-offset = 1
+
+==== Nastavení práv uživatelů ====
+ mysql GRANT REPLICATION SLAVE, REPLICATION CLIENT ON *.* TO 'replication'@'%' IDENTIFIED BY 'password';
+ mysql FLUSH PRIVILEGES;
+
+Následně musí být proveden restart služby mysql
+
+=== Konfigurace na slave ===
+
+==== Změny konfigurace ====
+V sekci [mysqld]:
+
+ server-id=2
+ master-host=10.0.0.1
+ master-user=replication
+ master-password=password
+ replicate-do-db=databaze
+ log-warnings
+
+==== Nastavení synchronizace  ====
+ mysql CHANGE MASTER TO master_host = '10.0.0.1',
+                        master_user='replication',
+                        master_password='password',
+                        master_log_file='node1.000002', přesný název se určí podle stavu na serveru
+                        master_log_pos=108; přesná pozice se určí podle dohodnutého bodu synchronizace
+
+Přesný čas spuštění synchronizace se bude muset určit a sesynchronizovat z předáním aktuální verze dat
+
+=== Konfigurace SSH kanálu ===
+
+Aktualizace bude probíhat na zabezpečeném kanálu. Porty a konfigurace se bude muset sladit se správcem serveru obálky v MZK
+
+=== Záložní varianta aktualizace dat   ===
+Tato varianta je pouze záložní, pokud by se objevily nepřekonatelné systémové problémy s replikací. Bude využívat generovaného klíče v každé tabulce "id" který se zvětšuje současně z položkou "created". Na slave databázi se vygeneruje skript pro export na databázi "master" na základě posledních "id" a "created" ten se přenese zabezpečeným kanálem na "master" a provede export nových dat. Exportovaná data se přenesou zabezpečeným kanálem na "slave" a provede se aktualizace. Tímto se ale budou přenášet pouze nové záznamy a v případě význačnějších aktualizací na serveru "master" se bude muset přenést celá databáze.
+
+=== Praktická realizace ===
+Z hlediska technických problémů na straně serveru MZK (nedostatečný prostor na disku, logy pro synchronizaci jsou díky značnému množství dat velmi objemné). Synchronizace probíhá dávkově.
