@@ -1,0 +1,32 @@
+* náhledům obálek je přidána etag hlavička pro kešování prohlížečem, platné etagy jsou drženy v paměti
+* pokud je backend nedostupný, další pokus o spojení nějdříve až po tisíci sekundách, to zabraňuje zbytečným timeoutům
+* pokud se na backendu nenalezne obálka, další pokus o stažení nejdříve po jednom dni, souvisí s rychlostí aktualizace backendu
+* rozhodovací logika pro určení volané služby je seřazena/optimalizována podle četnosti volání služeb
+
+== Testy výkonu ==
+* nástroj node-ab
+* zkoušeno lokálně na serveru
+* pouze kešované dotazy
+
+metadata:
+ REQ NUM: 200 RTN NUM: 200 QPS: 66 BODY TRAF: 133B per second
+ REQ NUM: 800 RTN NUM: 800 QPS: 133 BODY TRAF: 266B per second
+ REQ NUM: 1700 RTN NUM: 1700 QPS: 188 BODY TRAF: 377B per second
+ REQ NUM: 2900 RTN NUM: 2900 QPS: 241 BODY TRAF: 483B per second
+ REQ NUM: 4400 RTN NUM: 4400 QPS: 293 BODY TRAF: 586B per second
+ REQ NUM: 6200 RTN NUM: 6200 QPS: 344 BODY TRAF: 688B per second
+ REQ NUM: 8300 RTN NUM: 8300 QPS: 395 BODY TRAF: 790B per second
+ REQ NUM: 10700 RTN NUM: 10700 QPS: 445 BODY TRAF: 891B per second
+ REQ NUM: 13400 RTN NUM: 13400 QPS: 496 BODY TRAF: 992B per second
+ REQ NUM: 16400 RTN NUM: 16293 QPS: 542 BODY TRAF: 1KB per second
+ REQ NUM: 19400 RTN NUM: 19173 QPS: 580 BODY TRAF: 1KB per second
+
+obálka:
+ REQ NUM: 200 RTN NUM: 200 QPS: 66 BODY TRAF: 103KB per second
+ REQ NUM: 800 RTN NUM: 800 QPS: 133 BODY TRAF: 207KB per second
+ REQ NUM: 1700 RTN NUM: 1700 QPS: 188 BODY TRAF: 293KB per second
+ REQ NUM: 2900 RTN NUM: 2900 QPS: 241 BODY TRAF: 375KB per second
+ REQ NUM: 4400 RTN NUM: 4400 QPS: 293 BODY TRAF: 455KB per second
+ REQ NUM: 6200 RTN NUM: 6200 QPS: 344 BODY TRAF: 535KB per second
+ REQ NUM: 8300 RTN NUM: 8300 QPS: 394 BODY TRAF: 614KB per second
+ REQ NUM: 10700 RTN NUM: 10474 QPS: 436 BODY TRAF: 678KB per second
