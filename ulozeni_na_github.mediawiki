@@ -1,0 +1,49 @@
+=Adresa na GitHub==
+
+Všechny zdrojové kódy jsou uloženy na https://github.com/cbvk/obalkyknih
+
+==Adresářová struktura==
+
+ ├───backend
+ │   ├───obalky
+ │   │   ├───bin
+ │   │   ├───doc
+ │   │   ├───lib
+ │   │   │   ├───DB
+ │   │   │   │   ├───Result
+ │   │   │   │   └───ResultSet
+ │   │   │   ├───Eshop
+ │   │   │   └───Obalky
+ │   │   │       ├───Controller
+ │   │   │       ├───Model
+ │   │   │       └───View
+ │   │   ├───script
+ │   │   ├───t
+ │   │   └───www
+ │   │       ├───api
+ │   │       ├───data
+ │   │       ├───doc
+ │   │       ├───img
+ │   │       │   ├───loga
+ │   │       │   ├───logo
+ │   │       │   └───stars
+ │   │       └───skin
+ │   │           └───img
+ │   │               └───blackbox
+ │   └───synchro
+ │       ├───full
+ │       ├───increment
+ │       ├───log
+ │       └───tmp
+ └───frontend
+
+===Popis===
+Následně jsou rozepsaná jednotlivé klíčové adresáře
+===backend-obalky===
+V tomto adresáři se nachází kompletní aktuální kopie zdrojů obálek která je synchronizovaná z uložením na http://sourceforge.net/p/obalkyknih/code/HEAD/tree/trunk/
+===backend-synchro===
+V tomto adresáři a podadresářích se nachází skripty pro synchronizaci dat mezi serverem v MZK a CBVK
+====backend-synchro-full==== 
+Jedná se o plnou synchronizaci
+====backend-synchro-increment==== 
+Jedná se o přírůstkovou synchronizaci
