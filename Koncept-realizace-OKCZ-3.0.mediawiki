@@ -1,0 +1,98 @@
+== Funkční koncept ==
+Cílem je vystavění základu pro budoucí rozvoj OKCZ z hlediska funkčnosti a výkonnosti. Zvoleným řešením je vystavění nové škálovatelné serverové aplikace (frontend) využívající současné řešení jako zdroj dat (backend). 
+
+Použity budou moderní technologie umožňující v případě potřeby paralelní běh více instancí frontendu v clusteru (teoreticky i možnost hostování v cloudu). 
+
+Cílem pro rok 2013 je pilotní provoz, kdy bude backend běžet na serveru CBVK a bude datově aktualizován z ostrého serveru obalkyknih.cz (MZK), nad kterým nadále poběží např. webové rozhraní, vkládání dat, TOC, ... Obálky a obsahy budou pro CBVK (IPAC) rutinně poskytovány novým frontendem. Přepnutí backendu CBVK jako hlavní server obalkyknih.cz a vypnutí MZK není součástí tohoto konceptu. 
+
+=== Zvolené technologie ===
+* aplikační server Node.js
+* databáze MongoDB
+* současná platforma OKCZ provozovaná na virtuálním serveru cbvk jako backend (obalky2)
+
+=== Workflow ===
+Frontend se bude plnit 'líně' na základě dotazu na metadata, to umožní snadné nasazení i výměnu frontendu:
+# Zaloguje dotaz, pokud to není jen dotaz prohlížeče na ověření platnosti jeho keše
+# Pokud zná odpověď na všechny záznamy, odpoví
+# Pokud nezná, zeptá se backendu a uloží si vrácená metadata, případně obálky nebo náhledy na obsahy a odpoví
+# Pokud nějaký záznam backend nezná, frontend si to poznačí, aby se backendu neptal pořád dokola ale s nějakým časovým odstupem, protože backend se tento záznam pokusí stáhnout ze svých zdrojů v plánovaném čase (současné řešení obalkyknih.cz)
+# Pokud je backend nedostupný, frontend si to poznačí a dotazy na backend nebude provádět dokud neuplyne nějaký delší timeout na backend (nebudou se ukládat do nějaké fronty)
+
+=== Datový model ===
+V MongoDB se datový model nevytváří explicitně, jednotlivé záznamy jsou uspořádány do tzv. kolekcí. Ty vznikají tak, že se do nich prostě zapíší dokumenty. Každá kolekce má vlastní indexy, vzdáleně proto odpovídá relační tabulce.
+
+Plánované kolekce:
+* books - obsahuje všechna informativní a identifikační metadata, dále také hodnocení a identifikátory náhledů a případnou cestu k obsahu (ty budou uloženy na backendu).
+* covers - v každém dokumentu bude uložen jeden obrázek v binární formě
+* logs - logy, logovat se bude každé stažení obálky včetně klíčových slov kontextu vyhledávání, zápis bude asynchronní bez potvrzení
+* reviews - každý komentář bude samostatný dokument obsahující id příslušného books dokumentu a zákaznickou instituci, která jej vložila 
+
+Detailní popis datového modelu bude součástí dokumentace.
+
+
+== Rozšíření API ==
+V rámci dotazovacího API na metadata k záznamům se vrátí všechny relevantní údaje naráz. Z toho důvodu budou obsahovat ty údaje, které slouží k informování klienta a jeho rozhodnutí, jestli chce detailnější údaje.
+
+Kontrola klienta podle html hlavičky Referer bude vynucována. Pokud nebude hlavička uvedena, autentizace proběhne podle seznamu IP adres. Tímto se mohou autentizovat zákaznické systémy pro získávání metadat.
+
+Vložení obálky, obsahu bude realizováno voláním API služby zdroje dat, tedy backendu MZK, případně backendu CBVK.
+
+Detailní popis parametrů služeb bude součástí dokumentace.
+
+=== Kontext dotazu ===
+Dotaz na soubor náhledu (img src) se rozšíří o povinný parametr keywords: čárkou oddělený seznamem klíčových slov dotazu / kontextu, ke kterému požadované záznamy patří. Povoleny jsou pouze alfanumerické znaky (pokud možno zbavené diakritiky).
+
+=== Hodnocení ===
+'''Stažení hodnocení'''<br>
+Bude anonymní, uložené pomocí dvou hodnot přímo v záznamu metadat: počet hodnotitelů a součet hodnot hodnocení. Toto podporuje jak hodnocení 1-5 (například pomocí hvězdiček), tak i styl ''líbí se mi''.
+
+
+== Nové API ==
+Slouží pro získání detailnějších informací, případně pro jejich doplnění samotným uživatelem. Vkládání předpokládá přihlášeného uživatele. V případě že uživatel nemá účet na OKCZ, předpokládá se, že vložení provede systém instituce využívající OKCZ pod svým účtem.
+
+Detailní popis parametrů služeb bude součástí dokumentace.
+
+=== Hodnocení ===
+'''Vložení nového hodnocení'''<br>
+Vkladatel je zcela anonymní.
+
+=== Komentáře ===
+'''Stažení komentářů'''<br>
+Předpokládaný způsob volání bude ajaxem přímo ze stránek zákaznického systému. Podporováno bude stránkování, pokud bude komentářů mnoho. Současné komentáře OKCZ jsou jedním z předpokládaných zdrojů komentářů.
+
+'''Vložení nového komentáře'''<br>
+Vkladatel je anonymní, rozlišen je pouze zákaznický systém, takže uživatel může rozlišit relevanci komentářů (vydavatel, pracovník instituce, uživatel ze stejné instituce, uživatel z jiné instituce, ...)
+
+=== Obálky a obsahy ===
+'''Vložení obálky a obsahu'''<br>
+Využije se nové api backendu pro TOC. Frontend si tyto údaje stáhne v rámci svého workflow.
+
+
+== Technický koncept ==
+
+=== Platforma ===
+* virtuální server 2 jádra 2.4 Ghz
+* Debian 6
+* 16 BG ran
+* 197 GB uložiště pro databázi
+
+=== Verze software ===
+Protože se oupensource projekty mongoDB a node.js velice rychle rozvíjejí, nebyl využit standardní ani alternativní repozitář softwarových balíčků distribuce, místo toho byly staženy a standalone rozbaleny aktuální verze:
+* mongodb-linux-x86_64-2.4.??.tgz
+* node-v0.10.??-linux-x64.tar.gz
+
+Tyto byly nainstalovány jako standardní služby (daemons) běžicí pod neprivilegovaným uživatelem, automaticky startující po startu serveru:
+* mongod_okcz
+* node_okcz
+
+Do budoucna po ustálení vývoje se uvožuje o přechodu na verzi ze standardního repozitáře.
+
+
+== Synchronizace ==
+Nový backend server v CBVK bude doplněn o synchronizaci dat z produkčního serveru obalkyknih.cz v MZK. Synchronizace bude pouze dočasná do té doby, než dojde k přesunutí produkčního backend serveru z MZK do CBVK (server v MZK následně změní roli na druhý frontend OKCZ), to je plánováno na rok 2014.
+
+=== Konfigurace SSH kanálu ===
+Aktualizace bude probíhat mezi serverem na MZK (role master) a serverem na CBVK (role slave). Aktualizace bude probíhat na zabezpečeném ssh kanálu. Porty a konfigurace se bude muset sladit se správcem serveru v MZK.
+
+=== Záložní varianta aktualizace dat   ===
+Tato varianta je pouze záložní, pokud by se objevily nepřekonatelné systémové problémy s replikací. Bude využívat generovaného klíče v každé tabulce "id" který se zvětšuje současně z položkou "created". Na slave databázi se vygeneruje skript pro export na databázi "master" na základě posledních "id" a "created" ten se přenese zabezpečeným kanálem na "master" a provede export nových dat. Exportovaná data se přenesou zabezpečeným kanálem na "slave" a provede se aktualizace. Tímto se ale budou přenášet pouze nové záznamy a v případě význačnějších aktualizací na serveru "master" se bude muset přenést celá databáze.
