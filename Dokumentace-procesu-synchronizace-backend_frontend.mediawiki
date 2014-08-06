@@ -1,0 +1,145 @@
+== Proč je proces synchronizace backend - frontend potřebná ==
+Hlavním cílem projektu OKCZ 3.0 je rozdělit aplikaci obalkyknih.cz na část frontend (FE), která je poskytovatelem informací a je cachovací vrstvou modelu a na část backend (BE), která je zdrojem informací.
+
+[[Koncept-realizace-OKCZ-3.0|Pro bližší info: Podrobnější realizační koncept]]
+
+Pro toto řešení je nevyhnutelné mít na backendu proces schopný komunikovat se všemi připojenými frontendy pro účely jejich aktualizace. Reálně bude nastávat situace, kdy bude mít backend aktuálnější informace než připojené frontendy a nástrojem pro rozšíření této skutečnosti bude právě proces synchronizace backend - frontend.
+
+== Frontend ==
+Frontendy se plní daty líně, tj. až při příchodu požadavku se o informaci požádá backend. V dané chvíli nemusí mít konkrétní informaci načtené všechny frontendy. Backend bude proto v drtivé většině o změnách informovat všechny frontendy bez rozdílu, čím bude situace jednodušší (bude ale také možné vybrat pouze skupinu frontendů).
+
+Při příchodu požadavku o synchronizaci frontend vymaže informace držené k danému záznamu. Při nejbližším požadavku o poskytnutí informace frontend provede načtení aktuálních dat z backend serveru. Tím bude zaručena aktuálnost informací.
+
+Frontend očekává parametr remove, který výmaz provede. Parametr isbn, nbn, nebo oclc je povinný.
+  http://195.113.145.14:1337/?isbn=9788086964096&remove=true
+
+== Backend ==
+Chování backend serveru je následující:
+* Je vytvořena datová struktura uchovávající režijní data synchronizace (datový model je popsán v další sekci "Technická specifikace - Datový model"):
+** '''číselník instancí fontend serverů''' (jednotlivé frontendy jsou organizovány do skupin)
+** '''číselník typu synchronizační události'''
+** '''synchronizační událost''', která je požadavkem o samotnou synchronizaci (obsahuje čas vytvoření, identifikátor instance frontendu, typ synchronizační události, příznak jestli byla událost vykonána, termín dalšího pokusu o vykonání pokud synchronizace selhala a celkový počet pokusů o synchronizaci)
+** '''dynamický číselník parametrů''' posílaných synchronizačními událostmi
+** '''vazební tabulka mezi synchronizační událostí a parametrem''' (vazba M:N)
+* Synchronizační událost je vytvořena ve chvíli, kdy dochází ke změně obálky (web upload / crawler / skener upload). Pro rozeznání změny v obálce slouží checksum sloupec v tabulce cover reprezentující kontrolní součet originálu obálky. Tato informace je důvěryhodná.
+* Synchronizační událost je předpis pro vykonání samotné synchronizace (zaznamenána v tabulce fe_sync)
+* Prvotní pokus o synchronizaci se vykoná okamžitě
+* Pokud se synchronizace nepovede, poznačí se termín dalšího pokusu (po 24hod)
+* Pokud se synchronizace nepovede po definovaném počtu pokusů (10 pokusů), bude synchronizace uzavřena a script se o ni nebude příště pokoušet
+
+Speciálním místem, kde se bude synchronizační událost vytvářet, bude synchronizační script samotné databáze (/backend/synchro/increment/get_increment.sh) sloužící k synchronizaci databází dvou backendů. Backend server MZK v roli primárního serveru a backend serveru CBVK v roli sekundárního serveru (je to dočasný stav až do přesunu primárního serveru ze servrovny MZK do CBVK; poté bude existovat opět pouze jediný BE server a tento typ synchronizace nebude potřebný).
+
+Tady je synchronizace prováděna následovně:
+* Před samotnou synchronizací databází se stáhne tabulka cover, konkrétně sloupce ID, boook a checksum
+* Porovná se stažená tabulka s provozní na serveru CBVK na základě shody ID a rozdílu checksum
+* Na nalezené záznamy se vytvoří synchronizační událost. Prioritní je synchronizace parametrem ISBN, poté NBN a následně OCLC.
+* O vytváření samotné synchronizační události se starají MySQL uložené procedury sync_cover_checksum, sync_cover_checksum_ean, sync_cover_checksum_nbn a sync_cover_checksum_oclc. Uložené procedury jsou popsány v technické specifikaci tohoto článku.
+
+== Technická specifikace ==
+
+=== Datový model ===
+Tabulka '''fe_sync''' (předpis pro vykonání samotné synchronizace)
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,             # Primární klíč
+  `created` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,    # Timestamp vytvoření události
+  `fe_instance` tinyint(3) unsigned NOT NULL,                # Cizí klíč, identifikátor instance
+  `fe_sync_type` tinyint(3) unsigned NOT NULL,               # Cizí klíč, identifikátor typu události
+  `flag_synced` tinyint(1) unsigned NOT NULL DEFAULT '0',    # Příznak provedení události
+  `retry_date` datetime DEFAULT NULL,                        # Čas dalšího pokusu o synchronizaci
+  `retry_count` tinyint(3) unsigned NOT NULL DEFAULT '0',    # Počet pokusů o synchronizaci
+  PRIMARY KEY (`id`),
+  KEY `fe_instance` (`fe_instance`),
+  KEY `fe_sync_type` (`fe_sync_type`),
+  KEY `flag_sync` (`flag_synced`)
+  CREATE TRIGGER `TRG_retry_date` BEFORE INSERT ON `fe_sync` FOR EACH ROW SET NEW.retry_date = NOW()
+
+Tabulka '''fe_list''' (číselník instancí frontend serverů)
+  `id` tinyint(3) unsigned NOT NULL AUTO_INCREMENT,         # Primární klíč
+  `fe_group` varchar(50) NOT NULL,                          # Pojmenování skupiny FE instancí
+  `hostname` varchar(50) NOT NULL,                          # Hostname instance
+  `ip_addr` varchar(15) NOT NULL,                           # IP adresa instance
+  `port` smallint(5) unsigned NOT NULL,                     # Port instance
+  `flag_active` tinyint(1) unsigned DEFAULT '1',            # Příznak aktivní instance
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `hostname` (`hostname`)
+
+Tabulka '''fe_param''' (číselník parametrů)
+Tento číselník se plní dynamicky, při příchodu požadavku o synchronizaci se provede kontrola, jestli všechny parametry synchronizace existují. Pokud ne, vytvoří se.
+  `id` mediumint(8) unsigned NOT NULL AUTO_INCREMENT,       # Primární klíč
+  `param_name` varchar(50) NOT NULL,                        # Název synchronizačního parametru
+  `param_value` varchar(255) NOT NULL,                      # Hodnota synchronizačního parametru
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `param_name` (`param_name`,`param_value`)
+
+Tabulka '''fe_sync2param''' (M:N vazba mezi synchronizační událostí a její parametry)
+  `id_sync` int(10) unsigned NOT NULL,                      # Cizí klíč synchronizační události
+  `id_sync_param` mediumint(8) unsigned NOT NULL,           # Cizí klíč parametru
+  PRIMARY KEY (`id_sync`,`id_sync_param`),
+  KEY `id_sync_param` (`id_sync_param`)
+
+Tabulka '''fe_sync_type''' (definuje typ synchronizační události a na základě typu volí synchronizační script konkrétní způsob, jak bude instance frontend serverů kontaktovat)
+  `id` tinyint(3) unsigned NOT NULL AUTO_INCREMENT,         # Primární klíč
+  `sync_type_code` varchar(50) NOT NULL,                    # Kód typu (používá se ve scriptu)
+  `sync_type_description` varchar(255) NOT NULL,            # Popis typu (pouze informativní v DB)
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `sync_type_code` (`sync_type_code`)
+
+=== Uložené procedury (/backend/synchro/be2fe) ===
+
+Uložené procedury vytváří synchronizační údálost na základě kontrolního součtu originálního obrázku a porovnávají změnu primárního BE serveru oproti sekundárnímu BE serveru. Jedná se o dočasnou konfiguraci až do přesunu virtuálního BE serveru ze servrovny MZK do servrovny CBVK.
+
+Hlavní uložená procedura '''sync_cover_checksum''' aktualizuje dynamický číselník parametrů následně (pro každý z parametrů EAN/ISBN, NBN, OCLC zvláště):
+    INSERT INTO obalky.fe_sync_param (param_name, param_value)
+    SELECT 'isbn', b.ean13
+      FROM obalky.cover_checksum AS ch                  # Tabulka s aktuálními checksum z primárního serveru (MZK)
+           INNER JOIN obalky.cover AS c                 # Tabulka s neaktuálními checksum na sekundárním serveru (CBVK)
+                   ON c.id = ch.id
+                  AND c.checksum != ch.checksum         # Na základě rozdílného kontrolního součtu
+           INNER JOIN obalky.book AS b                  # Potřebujeme parametr EAN13, NBN, nebo OCLC
+                   ON b.id = ch.book
+           LEFT OUTER JOIN obalky.fe_sync_param AS sp   # Pro zjištění neexistujících parametrů
+                   ON sp.param_name = 'isbn'
+                  AND sp.param_value = b.ean13
+     WHERE IFNULL(b.ean13, '') != ''                    # Pokud je u tohoto book záznamu parametr EAN/ISBN definován
+       AND sp.id IS NULL                                # Chceme pouze neexistující parametry
+     GROUP BY b.ean13;                                  # Pouze unikátní hodnoty parametrů
+
+Uložené procedury vytvářející synchronizační události ('''sync_cover_checksum_ean, sync_cover_checksum_nbn a sync_cover_checksum_oclc''')
+    DECLARE id_sync, id_sync_param, id_sync_param_remove, id_inst INT;
+    DECLARE done INT DEFAULT FALSE;
+    #
+    #create sync event
+    DECLARE sync_cursor CURSOR FOR                  # Definice kurzoru, nalezené změny obálek
+    SELECT sp.id, inst.id                           # Na tyto nalezené změny se bude vytvářet synch. událost
+      FROM obalky.cover_checksum AS ch
+           INNER JOIN obalky.cover AS c
+                   ON c.id = ch.id
+                  AND c.checksum != ch.checksum
+           INNER JOIN obalky.book AS b
+                   ON b.id = ch.book
+           INNER JOIN obalky.fe_sync_param AS sp
+                   ON sp.param_name = 'isbn'
+                  AND sp.param_value = b.ean13
+           INNER JOIN obalky.fe_list AS inst
+     WHERE IFNULL(b.ean13, '') != ''
+       AND inst.flag_active = 1
+     GROUP BY b.ean13;
+    #
+    DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = TRUE;
+    SELECT id INTO @id_sync_param_remove FROM fe_sync_param WHERE param_name = 'remove' AND param_value = 'true';
+    #
+    OPEN sync_cursor;
+    get_sync: LOOP
+        FETCH sync_cursor INTO id_sync_param, id_inst;
+        #
+        IF done THEN
+            LEAVE get_sync;
+        END IF;
+        #
+        # create sync record
+        INSERT INTO fe_sync (fe_instance, fe_sync_type) VALUES (id_inst, 1);
+        #
+        SET @id_sync = LAST_INSERT_ID();
+        #
+        INSERT INTO fe_sync2param (id_sync, id_sync_param) VALUES (@id_sync, id_sync_param), (@id_sync, @id_sync_param_remove);
+    END LOOP get_sync;
+    CLOSE sync_cursor;
