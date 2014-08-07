@@ -1,3 +1,3 @@
 == Předběžný návrh - funkční model ==
 
-[[File:/uml/fe2be_perms_sync/fe2be_perms_sync.png]]
+[[https://github.com/cbvk/obalkyknih/blob/master/uml/fe2be_perms_sync/fe2be_perms_sync.png]]
