@@ -13,7 +13,7 @@ Jako backend bude sloužit současné řešení nad aplikačním serverem Cataly
 === Popis ===
 Frontend poskytne vylepšené api pro poskytnutí metadat na základě dotazu na konkrétní záznamy (minimálně pomocí identifikátorů podporovaných současným řešením). Dotaz i odpověď bude inspirován api obalkyknih.cz 2.0 s důrazem na identifikaci kontextu jednotlivých vyhledaných záznamů pro možnost pozdějšího doporučování.
 
-Dále poskytne <img src="" /> api včetně logování a kontroly práv na základě referer hlavičky dotazu.
+Dále poskytne api včetně logování a kontroly práv na základě referer hlavičky dotazu.
 
 * Spolu s obálkami bude zasílána http hlavička ''etag'' pro podporu kešování prohlížečem
 * Frontend se bude plnit 'líně' na základě dotazu na metadata, to umožní snadné prototypování, nasazení i výměnu frontendu:
@@ -56,4 +56,4 @@ Backend pojede v kopii virtuálního serveru obalky2 na cbvk, současný kód bu
 ** frontend pojede v samostatném virtuálním serveru vedle virtuálního serveru pro backend (obalky2)
 
 == Zobrazení technického řešení ==
-[[File:Base_B.png]]
+[[https://github.com/cbvk/obalkyknih/blob/master/uml/Base_B.png]]
