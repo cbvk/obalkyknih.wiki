@@ -5,7 +5,7 @@
 
 ===Integrační manuály projektu obakyknih.cz===
 
-* [https://github.com/cbvk/obalkyknih/blob/master/doc Inegrační manuál do knihovního informačního systému pre API obalkyknih.cz v3.0]
+* [https://github.com/cbvk/obalkyknih/blob/master/doc Inegrační manuál do knihovního informačního systému - API obalkyknih.cz v3.0]
 
 
 ===Dokumentace správce systému OKCZ===
