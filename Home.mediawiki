@@ -5,5 +5,8 @@ Welcome to the obalkyknih.cz wiki!
 * [[rok 2014|Documentation of the project for 2014]]
 
 
+Documentation for library integrators:
+* [[https://github.com/cbvk/obalkyknih/blob/master/doc/Dokumentace_API_OKCZ_3.0.pdf]]
+
 Links:
 * [https://github.com/moravianlibrary/ObalkyKnih-scanner Scanning client (covers, contents) for obalkyknih.cz]
