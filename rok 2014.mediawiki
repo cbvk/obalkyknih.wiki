@@ -3,7 +3,7 @@
 * [[Dokumentace procesu prebirani registraci| Dokumentace procesu - Promítání registrací z backendu na frontendy]]
 
 
-===Manuály projektu obakyknih.cz===
+===Integrační manuály projektu obakyknih.cz===
 
 * [https://github.com/cbvk/obalkyknih/blob/master/doc Inegrační manuál do knihovního informačního systému pre API obalkyknih.cz v3.0]
 
