@@ -1,0 +1,10 @@
+==Rozvoj projektu obalkyknih.cz (OKCZ) v roce 2014:==
+* [[Dokumentace procesu synchronizace backend_frontend| Dokumentace procesu - Promítání změn z backendu na frontendy]]
+* [[Dokumentace procesu prebirani registraci| Dokumentace procesu - Promítání registrací z backendu na frontendy]]
+
+==Munuály projektu obakyknih.cz===
+* [https://github.com/cbvk/obalkyknih/blob/master/doc Inegrační manuál do knihovního informačního systému pre API obalkyknih.cz v3.0]
+
+===Dokumentace správce systému OKCZ===
+
+* [[Správa manažera procesů PM2| Dokumentace manažera procesů PM2]]
