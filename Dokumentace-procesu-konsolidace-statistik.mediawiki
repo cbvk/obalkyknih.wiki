@@ -1,8 +1,8 @@
 Statistiky provozu projektu Obálky knih.cz jsou zaznamenávány na jednotlivých instancích frontendů (dále FE), protože právě ony jsou místem poskytování služby knihovnám a knihovním systémům. Těchto instancí je ale více a je nutné zajistit jejich sběr a konsolidaci. Požadavky na tento proces jsou:
 * pravidelný sběr statistik ze všech instancí FE (statistiky se zaznamenávají každou hodinu a toto je postačující doba i pro pravidelný sběr),
 * přepočet vybraných metrik na inkrementální (o které se jedná je popsáno níže),
-* v případě výpadku jednoho z FE bude proces schope převzít všechny chybějící data,
-* zaznamenání celkové statistiky provozu i dílčích pro každou knihovnu (tzv. rozpad podle knihoven).
+* v případě výpadku jednoho z FE bude proces schopen převzít všechna chybějící data,
+* zaznamenání celkové statistiky provozu i dílčích statistik pro každou knihovnu (tzv. rozpad podle knihoven).
 
 
 Ukázka jednoho záznamu statistik na jedné z instancí FE. Jak je vidět, některé metriky obsahují i rozpady na jednotlivé knihovny. Ostatním číselní metriky, jako např. "etag_match" jsou součet pro celou instanci FE. V případě restartu instance FE se číselné metriky vynulují. Proces sběru s tímto musí počítat. 
@@ -139,7 +139,117 @@ Metriky se rozdělují na:
 }
 </pre>
 
+Význam jednotlivých položek statistik:
+
+<pre>
+uptime                     Doba běhu instance frontend serveru
+etag_match                 Množství využití cache paměti prohlížeče 
+etag_toc_pdf_match         Množství využití cache paměti prohlížeče TOC náhledů
+etag_toc_thumbnail_match   Množství využití cache paměti TOC PDF
+etag_file_match            Množství využití cache paměti statických souborů
+timeout_count              Počet timeoutů dotazů na backend serveru
+meta_requests              Množství požadavků na metadata
+meta_fetches               Množství stažení metadat z backend serveru
+cover_requests             Množství požadavků na obálky /file/cover
+cover_api_requests         Množství požadavků na obálky /api/cover
+cover_fetches              Množství stažení obálek z backend serveru
+cover_notfound             Množství neexistujících obálek
+toc_thumbnail_requests     Množství stažení náhledů TOC /file/toc/...
+toc_thumbnail_api_requests Množství stažení náhl. TOC /api/toc/thumbnail
+toc_thumbnail_fetches      Množství stažení náhledů obálek z backend serveru
+toc_thumbnail_not_found    Množství neexistujících náhledů TOC
+toc_pdf_requests           Množství stažení PDF dokumentů /file/toc/...
+toc_pdf_api_requests       Množství stažení PDF dokumentů /api/toc/pdf
+toc_pdf_not_found          Množství neexistujících PDF dokumentů
+meta_removes               Množství požadavků na vymazání metadat od backend
+                           serveru (protože existuje novější verze metadat)
+cover_removes              Množství požadavků na vymazání obálek od backend
+                           serveru (protože existuje novější verze metadat)
+toc_thumbnail_removes      Množství požadavků na vymazání náhledů TOC od BE
+                           serveru (protože existuje novější verze metadat)
+meta_count                 Počet metadat kolekcí na frontend serveru
+cover_count                Počet kolekcí s obálkami na frontend serveru
+logs_count                 Počet kolekcí logů na frontend serveru
+</pre>
+
 ==Popis nasazení==
 
-'''Proces manager PM2 je spouštěn:'''
-* init scriptem '''/etc/init.d/pm2-init.sh'''
+* Pomocí cronu pod uživatelem '''obalky''' je každou hodinu spouštěn script '''/opt/obalky/bin/fe_stats_cron''' a ten provádí postupně pro každou instanci FE serveru:
+** protunelování portu 27017 na localhost (mongodb),
+** stažení statistik a výpočet inkrementálních metrik,
+** odpojení tunelu na port 27017.
+* Pokud jeden z FE serverů není dostupný provede se dotažení všech chybějících dat při dalším spuštění.
+
+Datový model na backend serveru:
+
+<pre>
+CREATE TABLE `fe_stats` (
+  `id_fe_stats` int(11) unsigned NOT NULL AUTO_INCREMENT,
+  `id_fe_list` tinyint(3) unsigned NOT NULL,
+  `id_library` int(11) unsigned DEFAULT NULL,
+  `library_code` varchar(16) NOT NULL,
+  `timestamp` datetime NOT NULL,
+  `uptime` varchar(128) NOT NULL,
+  `timeout_count` mediumint(8) unsigned DEFAULT NULL,
+  `etag_match` int(11) unsigned DEFAULT NULL,
+  `etag_toc_pdf_match` int(11) unsigned DEFAULT NULL,
+  `etag_toc_thumbnail_match` int(11) unsigned DEFAULT NULL,
+  `etag_file_match` int(11) unsigned DEFAULT NULL,
+  `file_requests` mediumint(8) unsigned DEFAULT NULL,
+  `meta_requests` int(11) unsigned DEFAULT NULL,
+  `meta_fetches` mediumint(8) unsigned DEFAULT NULL,
+  `cover_requests` int(11) unsigned DEFAULT NULL,
+  `cover_api_requests` int(11) unsigned DEFAULT NULL,
+  `cover_fetches` mediumint(8) unsigned DEFAULT NULL,
+  `cover_notfound` mediumint(8) unsigned DEFAULT NULL,
+  `toc_thumbnail_requests` int(11) unsigned DEFAULT NULL,
+  `toc_thumbnail_api_requests` int(11) unsigned DEFAULT NULL,
+  `toc_thumbnail_fetches` mediumint(8) unsigned DEFAULT NULL,
+  `toc_thumbnail_notfound` mediumint(8) unsigned DEFAULT NULL,
+  `toc_pdf_requests` int(11) unsigned DEFAULT NULL,
+  `toc_pdf_api_requests` int(11) unsigned DEFAULT NULL,
+  `toc_pdf_notfound` mediumint(8) unsigned DEFAULT NULL,
+  `meta_removes` mediumint(8) unsigned DEFAULT NULL,
+  `cover_removes` mediumint(8) unsigned DEFAULT NULL,
+  `toc_thumbnail_removes` mediumint(8) unsigned DEFAULT NULL,
+  `raw_timeout_count` int(11) unsigned DEFAULT NULL,
+  `raw_etag_match` int(11) unsigned DEFAULT NULL,
+  `raw_etag_toc_pdf_match` int(11) unsigned DEFAULT NULL,
+  `raw_etag_toc_thumbnail_match` int(11) unsigned DEFAULT NULL,
+  `raw_etag_file_match` int(11) unsigned DEFAULT NULL,
+  `raw_file_requests` int(11) unsigned DEFAULT NULL,
+  `raw_meta_requests` int(11) unsigned DEFAULT NULL,
+  `raw_meta_fetches` int(11) unsigned DEFAULT NULL,
+  `raw_cover_requests` int(11) unsigned DEFAULT NULL,
+  `raw_cover_api_requests` int(11) unsigned DEFAULT NULL,
+  `raw_cover_fetches` int(11) unsigned DEFAULT NULL,
+  `raw_cover_notfound` int(11) unsigned DEFAULT NULL,
+  `raw_toc_thumbnail_requests` int(11) unsigned DEFAULT NULL,
+  `raw_toc_thumbnail_api_requests` int(11) unsigned DEFAULT NULL,
+  `raw_toc_thumbnail_fetches` int(11) unsigned DEFAULT NULL,
+  `raw_toc_thumbnail_notfound` int(11) unsigned DEFAULT NULL,
+  `raw_toc_pdf_requests` int(11) unsigned DEFAULT NULL,
+  `raw_toc_pdf_api_requests` int(11) unsigned DEFAULT NULL,
+  `raw_toc_pdf_notfound` int(11) unsigned DEFAULT NULL,
+  `raw_meta_removes` int(11) unsigned DEFAULT NULL,
+  `raw_cover_removes` int(11) unsigned DEFAULT NULL,
+  `raw_toc_thumbnail_removes` mediumint(8) unsigned DEFAULT NULL,
+  `raw_meta_count` int(11) unsigned DEFAULT NULL,
+  `raw_cover_count` int(11) unsigned DEFAULT NULL,
+  `raw_logs_count` int(11) unsigned DEFAULT NULL,
+  `flag_restarted` tinyint(1) unsigned NOT NULL DEFAULT '0',
+  PRIMARY KEY (`id_fe_stats`),
+  KEY `timestamp` (`timestamp`),
+  KEY `id_fe_list` (`id_fe_list`),
+  KEY `id_library` (`id_library`),
+  KEY `id_library_TS` (`id_library`,`timestamp`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+</pre>
+
+* '''id_fe_list''' - je cizí klíč z tabulky fe_list a identifikuje instanci FE serveru
+* '''id_library''' - je cizí klíč z tabulky library a identifikuje klihovnu, které statistika náleží
+** Pokud sigla v databázi není ponechá se NULL
+** Speciálním typem je hodnota 50000, která reprezentuje součet dané metriky pro všechny knihovny (sigla=admin na FE serveru)
+* '''library_code''' - řetezec SIGLA tak jak byl stažen z kolekce stat z FE serveru
+* Metriky s předponou "raw_" jsou nezměněné a uložené tak jak leží na FE serveru.
+* Protějšky metrik s příponou "raw_", tj. ty které mají zbytek názvu stejný jsou dopočtené inkrementální metriky.
