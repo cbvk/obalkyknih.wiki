@@ -6,7 +6,8 @@ Welcome to the obalkyknih.cz wiki!
 
 
 Documentation for library integrators:
-* [http://www.obalkyknih.cz/doc/Dokumentace_API_OKCZ_3.0.pdf Integration manual]
+* [http://www.obalkyknih.cz/doc/Dokumentace_API_OKCZ_3.0.pdf Integration manual - API v3.0]
+* [http://www.obalkyknih.cz/doc/Dokumentace_API_OKCZ_3.0_aleph.pdf Integration manual - Aleph]
 
 Links:
 * [https://github.com/moravianlibrary/ObalkyKnih-scanner Scanning client (covers, contents) for obalkyknih.cz]
