@@ -6,6 +6,7 @@
 ==Rozvoj projektu obalkyknih.cz (OKCZ) v roce 2014:==
 * [[Dokumentace procesu synchronizace backend_frontend| Dokumentace procesu - Promítání změn z backendu na frontendy]]
 * [[Dokumentace procesu prebirani registraci| Dokumentace procesu - Promítání registrací z backendu na frontendy]]
+* [[Dokumentace procesu konsolidace statistik| Dokumentace procesu - konsolidace statistik instancí frontendů]]
 
 
 ===Dokumentace správce systému OKCZ===
