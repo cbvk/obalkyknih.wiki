@@ -1,6 +1,7 @@
 ==Integrační manuály projektu obalkyknih.cz (OKCZ)==
 
 * [http://www.obalkyknih.cz/doc/Dokumentace_API_OKCZ_3.0.pdf Integrační manuál do knihovního informačního systému - API obalkyknih.cz v3.0]
+* [http://www.obalkyknih.cz/doc/Dokumentace_API_OKCZ_3.0_aleph.pdf Integrační manuál do knihovního informačního systému Aleph]
 
 
 ==Rozvoj projektu obalkyknih.cz (OKCZ) v roce 2014:==
