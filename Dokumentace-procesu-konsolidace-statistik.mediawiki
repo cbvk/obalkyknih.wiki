@@ -1,0 +1,145 @@
+Statistiky provozu projektu Obálky knih.cz jsou zaznamenávány na jednotlivých instancích frontendů (dále FE), protože právě ony jsou místem poskytování služby knihovnám a knihovním systémům. Těchto instancí je ale více a je nutné zajistit jejich sběr a konsolidaci. Požadavky na tento proces jsou:
+* pravidelný sběr statistik ze všech instancí FE (statistiky se zaznamenávají každou hodinu a toto je postačující doba i pro pravidelný sběr),
+* přepočet vybraných metrik na inkrementální (o které se jedná je popsáno níže),
+* v případě výpadku jednoho z FE bude proces schope převzít všechny chybějící data,
+* zaznamenání celkové statistiky provozu i dílčích pro každou knihovnu (tzv. rozpad podle knihoven).
+
+
+Ukázka jednoho záznamu statistik na jedné z instancí FE. Jak je vidět, některé metriky obsahují i rozpady na jednotlivé knihovny. Ostatním číselní metriky, jako např. "etag_match" jsou součet pro celou instanci FE. V případě restartu instance FE se číselné metriky vynulují. Proces sběru s tímto musí počítat. 
+
+Metriku, jako např. zmíněnou "etag_match" je dobré převést na inkrementální, tj. vypočíst hodinový přírustek. Pokud má tato metrika v čase "2014-09-21T23:00:01.788Z" hodnotu 163742 a o hodinu později hodnotu 164842 je její hodinový inkrement 1100. U grafického vyhodnocení statistik poté můžeme tuto metriku agregovat např. podle dnů, týdnů, měsíců, ... agregační funkcí SUM a výsledkem bude v případě této metriky součet dotazů, které přisli na FE od klientů a obrázek obálky už byl v browseru FE dřívě načten (tzv. shoda podle atributu etag v hlavičce HTML). Kompletní seznam významů jednotlivých položek statistiky je vypsán v tomto textu.
+
+Metriky se rozdělují na:
+* řídící - používají se na identifikaci záznamu a rozlišení jestli došlo k restartu instance FE (uptime, timestamp)
+* metriky, které se nepřevádí na inkrementální - celkové počty záznamů v kolekcích MongoDB na FE (meta_count, cover_count, logs_count),
+* metriky, které se převádí na inkrementální - všechny ostatní
+
+<pre>
+{
+        "uptime" : "23:13:48 up 4 days, 2014-09-16T23:46:13.083Z",
+        "etag_match" : 163742,
+        "etag_toc_pdf_match" : 44,
+        "etag_toc_thumbnail_match" : 572,
+        "etag_file_match" : 12,
+        "file_requests" : 12,
+        "timeout_count" : {
+                "KLG001" : 7,
+                "admin" : 23,
+                "LIA001" : 6,
+                "ULD001" : 4,
+                "CBA001" : 5,
+                "HKD002" : 1
+        },
+        "meta_requests" : {
+                "CBA001" : 9412,
+                "admin" : 29901,
+                "LIA001" : 10729,
+                "HKD002" : 900,
+                "ULD001" : 4173,
+                "KLG001" : 4552,
+                "ABE336" : 92,
+                "BOE020" : 43
+        },
+        "meta_fetches" : {
+                "CBA001" : 1840,
+                "admin" : 4877,
+                "LIA001" : 1078,
+                "KLG001" : 1042,
+                "ULD001" : 419,
+                "HKD002" : 251,
+                "ABE336" : 28,
+                "BOA001" : 195,
+                "BOE020" : 24
+        },
+        "cover_requests" : {
+                "CBA001" : 43777,
+                "admin" : 254011,
+                "sigla" : 446,
+                "LIA001" : 174769,
+                "KLG001" : 28031,
+                "ULD001" : 3552,
+                "HKD002" : 3163,
+                "ABE336" : 82,
+                "OLD012" : 19,
+                "BOA001" : 32,
+                "BOE020" : 140
+        },
+        "cover_api_requests" : {
+                "CBA001" : 36880,
+                "admin" : 37269,
+                "BOA001" : 373,
+                "sigla" : 16
+        },
+        "cover_fetches" : {
+                "CBA001" : 1647,
+                "admin" : 4633,
+                "LIA001" : 833,
+                "KLG001" : 1275,
+                "ULD001" : 419,
+                "HKD002" : 312,
+                "sigla" : 1,
+                "BOA001" : 100,
+                "BOE020" : 36,
+                "OLD012" : 1,
+                "ABE336" : 9
+        },
+        "cover_notfound" : {
+                "BOA001" : 63,
+                "admin" : 65,
+                "CBA001" : 2
+        },
+        "toc_thumbnail_requests" : {
+                "LIA001" : 2131,
+                "admin" : 3437,
+                "CBA001" : 869,
+                "ULD001" : 220,
+                "HKD002" : 214,
+                "ABE336" : 3
+        },
+        "toc_thumbnail_api_requests" : {
+                "BOA001" : 369,
+                "admin" : 369
+        },
+        "toc_thumbnail_fetches" : {
+                "LIA001" : 445,
+                "admin" : 880,
+                "BOA001" : 70,
+                "CBA001" : 243,
+                "ULD001" : 55,
+                "HKD002" : 65,
+                "ABE336" : 2
+        },
+        "toc_thumbnail_notfound" : {
+                "BOA001" : 11,
+                "admin" : 11
+        },
+        "toc_pdf_requests" : {
+                "CBA001" : 245,
+                "admin" : 822,
+                "LIA001" : 485,
+                "HKD002" : 23,
+                "ULD001" : 68,
+                "ABE336" : 1
+        },
+        "toc_pdf_api_requests" : {
+                "BOA001" : 11,
+                "admin" : 11
+        },
+        "toc_pdf_notfound" : {
+
+        },
+        "meta_removes" : 14097,
+        "cover_removes" : 4025,
+        "toc_thumbnail_removes" : 159,
+        "meta_count" : 293582,
+        "cover_count" : 176700,
+        "logs_count" : 6323670,
+        "ip" : "127.0.0.1",
+        "timestamp" : "2014-09-21T23:00:01.788Z"
+}
+</pre>
+
+==Popis nasazení==
+
+'''Proces manager PM2 je spouštěn:'''
+* init scriptem '''/etc/init.d/pm2-init.sh'''
