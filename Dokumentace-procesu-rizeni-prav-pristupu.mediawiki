@@ -1,0 +1,63 @@
+==Řízení práv přístupů OKCZ==
+
+S příchodem API OKCZ v3.0 bylo zavedeno i řízení práv přístupu k API. Nově se každá knihovna a knihovní systém, kteří chtějí využívat služby musí registrovat a poskytnout URL knihovního katalogu, nebo IP adresy systému, které budou k API přistupovat.
+
+K nastavování těchto informací je oprávněn pouze správce knihovny. Za správcovský účet knihovny je považována první schválená registrace knihovny. Přístupovými údaji jsou email a heslo kontaktní osoby odeslané registračním formulářem.
+
+==Funkční koncept řízení práv přístupu==
+
+* Knihovna se registruje na stránkách projektu www.obalkyknih.cz
+* Bezprostředně po registraci není API pro tuto knihovnu aktivní. Čeká se na schválení správcem projektu OKCZ. O tomto byla informována jak nihovna, tak správce projektu OKCZ emailem.
+* Schválování, nebo smazání registrovaných knihoven je možné na www.obalkyknih.cz po přihlášení správcovským účtem info@obalkyknih.cz.
+* O schválení je knihovna informována emailem.
+* Knihova se přihlásí pod svým účtem na stránkách www.obalkyknih.cz a v sekci "Přístupová práva" přidá URL svého katalogu, odkud se bude na API dotazovat na náhledy obálek, TOC a stahovat PDF; nebo IP adresu serveru, který bude přistupovat k metadata API.
+* Po přidání URL, nebo IP zmíněném v předchozím bodě dojde automaticky k přenesení URL, nebo IP na všechny instance frontend (FE) serverů OKCZ (knihovna se může dotazovat na kterýkoliv frontend a bude to využívat hlavně v případě výpadku jednoho z frontendů).
+* Tyto změny budou z backend serveru (BE) na všechny frontend servery přenášeny pomocí už existujícího procesu pro synchronizaci informací mezi BE a FE.
+* Na frontend bude přidána pouze nová informace (URL systému, nebo IP systému) a starší informace o přístupu nebudou mazány. Např. pokud si knihovna změní URL z http://www.knihovna.cz na http://katalog.knihovna.cz budou na frontend serverech bezprostředně po přidány existovat obě adresy.
+* K promazání starých dat řízení přístupu dojde při restartu FE, kdy FE požádá BE o zaslání kompletních dat. FE po příchodu těchto dat (URL adres katalogů a IP adres systémů) všechny svá data řízení přístupů promaže a naplní novými daty.
+* Knihovny můžou prostřednictvím administrace URL svých katalogů a IP systémů přidávat, mazat i editovat.
+
+==Technický koncept části frontend serveru (FE)==
+
+===Chování instance frontend serveru bezprostředně po startu je následující===
+
+* Při startu instance frontend (FE) serveru se FE dotazuje backend serveru (BE) na aktuální přístupová práva.
+* Dotaz je poslán na http://www.obalkyknih.cz/api/get_perms a odpověď je vyřízena pouze pro systémy s IP registrovanou v tabulce fe_list, tj. pouze pro FE servery. Neautorizovaným systémům není seznam přístupových práv zaslán.
+* Odpovědí BE API get_perms je pole objektů s vypsanými právy. Obsahuje:
+** Siglu knihovny,
+** URL adresu knihovního katalogu, kterou uvedla daná knihovna,
+** nebo IP adresu systému, který bude využívat metadata API.
+* Je připojen jakýsi kontrolný součet v podobě součtu objektů nesoucích info. o právech, které polě obsahuje. Tato informace je zaslána v podobě JSON dat.
+* FE po příchodu odpovědi a po ověření počtu objektů v poli '''perms''' si svá dosavadní data v kolekci '''perms''' vymaže a doplní nově zaslaná data.
+* FE server tyto data načte do operační paměti, protože tyto data použije při ověřování oprávněnosti při každém dotazu na API OKCZ v3.0.
+* FE pokračuje ve své obvyklé činnosti.
+
+===Příklad záznamu v kolekci '''perms'''===
+
+<pre>
+{
+        "ref" : "http://arl.cbvk.cz",
+        "sigla" : "CBA001",
+        "_id" : ObjectId("5430769592cd97601dc2037b")
+}
+{
+        "ip" : "195.113.145.13",
+        "sigla" : "CBA001",
+        "_id" : ObjectId("5430769592cd97601dc20374")
+}
+</pre>
+
+===Chování instance frontend serveru v průběhu běhu===
+
+* FE servere už obsahuje aktuální data pro řízení přístupu, uchované v kolekci perms a načtené v operační paměti.
+* Pokud dojde k přidání nového práva přístupu od registrované knihovny prostřednictvím webu www.obalkyknih.cz, jsou BE serverem zasílány pouze nová data. Tj. nová URL adresa katalogu, nebo IP adresa systému.
+* FE si tuto novou informaci uloží do kolekce perms a načte do operační paměti.
+* V případě změny, nebo mazání zůstává platná i původní hodnota až do restartu instance FE serveru.
+
+==Technický koncept části backend serveru (BE)==
+
+* Po přidání, smazání, nebo editaci oprávnění kteroukoliv knihovnou je toto oprávnění zaznamenané do:
+** Tabulky '''library_perms'''
+** Je přidána nová synchronizační událost pomocí rutiny '''add_permission''', '''del_permission''', '''edit_permission''' v resultsetu '''LibraryPerm'''.
+* Synchronizační události jsou uložené v tabulce "fe_sync" a pomocných vazebních tabulkách a číselnících a jsou pravidelně spouštěny procesem "fe_sync.pl" každé 1-3min.
+* V případě výpadku jedné z instance FE serveru je pokus o přenesení informace opakován. Detaily ohledně tohoto procesu jsou popsány ve Wiki dokumentaci OKCZ 2014.
