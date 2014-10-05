@@ -6,6 +6,7 @@
 
 ==Rozvoj projektu obalkyknih.cz (OKCZ) v roce 2014:==
 * [[Dokumentace procesu synchronizace backend_frontend| Dokumentace procesu - Promítání změn z backendu na frontendy]]
+* [[Dokumentace procesu rizeni prav pristupu| Dokumentace procesu - Řízení práv přístupů OKCZ]]
 * [[Dokumentace procesu prebirani registraci| Dokumentace procesu - Promítání registrací z backendu na frontendy]]
 * [[Dokumentace procesu konsolidace statistik| Dokumentace procesu - konsolidace statistik instancí frontendů]]
 
@@ -13,3 +14,5 @@
 ===Dokumentace správce systému OKCZ===
 
 * [[Správa manažera procesů PM2| Dokumentace manažera procesů PM2]]
+* [[Presun_obalek_v_puvodni_velikosti_z_DB_na_souborovy_system| Přesun obálek v původní velikosti z DB na souborový systém]]
+* [[Dohrani_obalek_ve_velikosti_ICON| Dohrání obálek ve velikosti ICON]]
