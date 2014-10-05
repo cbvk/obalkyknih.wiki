@@ -1,0 +1,13 @@
+==Dohrání obálek ve velikosti ICON==
+
+Dohrání, nebo lépe resamplování obálek ve velikosti ICON je nutné z důvodu absence obálek v této velikosti 54x68px. Důvodem je zřejmě neexistence tohoto formátu od počátku projektu OKCZ a toto dohrání nebylo provedeno dříve.
+
+Dohrání bude provedeno následovně:
+
+* Budou vyhledány všechny obálky, které obsahují náhled ve velikosti medium, která je větší jako náhled ve velikosti icon.
+* Náhled obálky bude uložen na filesystem v podobě samostatného souboru.
+* Nad tímto souborem bude provedeno resamplování na velikost max 54x68 pomocí linux nástroje "convert" s parametrem "-resize"
+* Resamplovaný náhled bude načten a uložen do databáze, do tabulky "fileblob" a záznam bude provázán s tabulkou "cover" a patřičným záznamem a doplněn cizí klíč do sloupce "file_icon".
+
+
+Script pro dohrání bude uchovávat poslední procesované ID záznamu v tabulce cover a při dalším spuštění budou dohrávány záznamy od tohoto ID. Je to z důvodu, že script bude spouštěn opakovaně po např. 100-1000 záznamech a kompletní opakované prohledávání celé tabulky cover by bylo zdlouhavé. Proto se bude prohledávat pouze od posledního procesovaného záznamu.
