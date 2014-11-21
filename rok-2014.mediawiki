@@ -9,7 +9,7 @@
 * [[Dokumentace procesu rizeni prav pristupu| Dokumentace procesu - Řízení práv přístupů OKCZ]]
 * [[Dokumentace procesu prebirani registraci| Dokumentace procesu - Promítání registrací z backendu na frontendy]]
 * [[Dokumentace procesu konsolidace statistik| Dokumentace procesu - konsolidace statistik instancí frontendů]]
-* [[Nutné úpravy logiky backendu jaro 2014| Zpráva o průzkumu nalezených problému v logice backendu (řešeno, nebo řešení naplánováno)]]
+* [[Nutné úpravy logiky backendu jaro 2014| Zpráva o průzkumu nalezených problému v logice backendu]]
 * [[Implementace a zmeny OKCZ2014 pro ALEPH| Implementace a zmeny OKCZ2014 pro ALEPH]]
 
 
