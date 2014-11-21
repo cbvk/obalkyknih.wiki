@@ -1,0 +1,12 @@
+Toto je stručný popis sklízecích procesů nacházejících se na backend serveru projektu obálek knih. Cílem projektu Obálky knih 2014 nebyl vývoj techto mechanizmů, proto se jedná o stručný popis.
+
+Cílem projektu OKCZ 2014 bylo rozšíření o sklízecí proces GoogleBooks, LibraryThing a OpenLibrary
+
+==Crawler==
+
+
+==Harvester==
+
+
+==Obsahy TOC==
+
