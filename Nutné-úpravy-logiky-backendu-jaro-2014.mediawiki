@@ -21,3 +21,5 @@
 * Crawlují se pouze 3 zdroje (Fragment.cz, Městská knihovna v Praze, Antikvariát Kodytek). Dají se oslovit další (zavisí na politice, aby se obalkyknih nezměnily na heureku)
 
 * Novinky na homepage nerotují
+
+'''Řešení těchto problémů je buďto realizováno, nebo naplánováno.'''
