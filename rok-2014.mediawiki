@@ -11,6 +11,7 @@
 * [[Dokumentace procesu konsolidace statistik| Dokumentace procesu - konsolidace statistik instancí frontendů]]
 * [[Nutné úpravy logiky backendu jaro 2014| Zpráva o průzkumu nalezených problému v logice backendu]]
 * [[Optimalizace procesu ukládání obálek| Optimalizace procesu ukládání obálek]]
+* [[Úprava vyhledávaní na webu a API Obálkyknih.cz tak, aby to bylo umožněno i pomocí identifikátorů ČNB a OCLC| Úprava vyhledávaní na webu a API Obálkyknih.cz tak, aby to bylo umožněno i pomocí identifikátorů ČNB a OCLC]]
 * [[Implementace a zmeny OKCZ2014 pro ALEPH| Implementace a zmeny OKCZ2014 pro ALEPH]]
 * [[Sklízecí procesy| Popis sklízecích procesů]]
 * [[Sklízecí proces GoogleBooks| Sklízecí proces GoogleBooks]]
