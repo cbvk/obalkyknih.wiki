@@ -15,6 +15,7 @@
 * [[Sklízecí proces GoogleBooks| Sklízecí proces GoogleBooks]]
 * [[Sklízecí proces LibraryThing| Sklízecí proces LibraryThing]]
 * [[Sklízecí proces OpenLibrary| Sklízecí proces OpenLibrary]]
+* [[Knihovny a třídy projektu OKCZ 2014| Knihovny a třídy projektu OKCZ 2014]]
 
 
 ===Dokumentace správce systému OKCZ===
