@@ -1,0 +1,6 @@
+Bylo provedena úprava o přidání možnosti použití vyhledávacích parametrů ČNB a OCLC jak na webové prezentaci projektu Obálkyknih.cz, tak pomocí API poskytované backendem. Jednalo se o úpravu zdrojových kódů backendu a o aktualizaci Perl knihoven JSON.
+
+Popis řešení: 
+
+* Vývoj Perl Catalyst MVC modelu/controlleru zajišťujícího vyhledávání na webu pomocí vyhledávacího formuláře v hlavičce stránek. Úprava controlleru root.pm.
+* Přidání dodatečného vyhledání v metadatech a přesměrování na stránku s detailem díla tak, jak se tomu děje u vyhledávání u ISBN. Bylo doplněno vyhledávání pomocí NBN i OCLC.
