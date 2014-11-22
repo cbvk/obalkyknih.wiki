@@ -1,0 +1,154 @@
+==Aktualizace zdrojových kódů a průzkum aktuální funkcionality spojené s hlášenými provozními problémy==
+
+Aktualizace zdrojových kódů backendu ve veřejném repositáři Github podle aktuálního stavu, který se začátkem roku lišil od skutečnosti.
+
+Toto je seznam důležitých knihoven a třídy projektu OKCZ 2014. Plný výpis viz GitHub repozitář projektu.
+
+<pre>
++¦¦ bin
+-   +¦¦ backup.pl
+-   +¦¦ crawler-cover.pl
+-   +¦¦ crawler.pl
+-   +¦¦ download-all.sh
+-   +¦¦ download-cron.sh
+-   +¦¦ download-tocnkp.pl
+-   +¦¦ fe_stats_get.pl
+-   +¦¦ fe_sync.pl
+-   +¦¦ fileblob_data_export_last_id
+-   +¦¦ fileblob_data_export.pl
+-   +¦¦ fileblob_icon_resample.pl
+-   +¦¦ fix-fileblob.pl
+-   +¦¦ gd_test.pl
+-   +¦¦ group-works.pl
+-   +¦¦ harvest-cover.pl
+-   +¦¦ harvest.pl
+-   +¦¦ harvest-test.pl
+-   +¦¦ icon.pl
+-   +¦¦ importdir-original.pl
+-   +¦¦ importdir.pl
+-   +¦¦ list.pl
+-   +¦¦ loadisbns.pl
+-   +¦¦ loadmarc.pl
+-   +¦¦ load.sh
+-   +¦¦ periodika.pl
+-   +¦¦ requests.pl
+-   +¦¦ resize.pl
+-   +¦¦ review_report.pl
+-   +¦¦ sendmail.pl
+-   +¦¦ statistiky.sh
+-   +¦¦ tips.pl
+-   +¦¦ toc_data_export.pl
+-   +¦¦ toc-export.tar.bz2
+-   +¦¦ toc.pl
+-   +¦¦ UniMARC.pm
+-   +¦¦ vyjed_obalky.pl
+-   +¦¦ xmltest.pl
+-   L¦¦ ztest.pl
++¦¦ lib
+-   +¦¦ content
+-   +¦¦ cover
+-   +¦¦ DB
+-   -   +¦¦ Result
+-   -   -   +¦¦ Abuse.pm
+-   -   -   +¦¦ Book.pm
+-   -   -   +¦¦ Cache.pm
+-   -   -   +¦¦ CoverChecksum.pm
+-   -   -   +¦¦ Cover.pm
+-   -   -   +¦¦ Eshop.pm
+-   -   -   +¦¦ FeList.pm
+-   -   -   +¦¦ FeStat.pm
+-   -   -   +¦¦ FeSync2param.pm
+-   -   -   +¦¦ FeSyncParam.pm
+-   -   -   +¦¦ FeSync.pm
+-   -   -   +¦¦ FeSyncType.pm
+-   -   -   +¦¦ FileblobMissing.pm
+-   -   -   +¦¦ FileblobOrig20140314a.pm
+-   -   -   +¦¦ Fileblob.pm
+-   -   -   +¦¦ Lastrequest.pm
+-   -   -   +¦¦ LibraryPerm.pm
+-   -   -   +¦¦ Library.pm
+-   -   -   +¦¦ Marc.pm
+-   -   -   +¦¦ Product.pm
+-   -   -   +¦¦ Request.pm
+-   -   -   +¦¦ Review.pm
+-   -   -   +¦¦ Seanse.pm
+-   -   -   +¦¦ Tag.pm
+-   -   -   +¦¦ Tip.pm
+-   -   -   +¦¦ Toc.pm
+-   -   -   +¦¦ Upload.pm
+-   -   -   +¦¦ User.pm
+-   -   -   +¦¦ VisitorLog.pm
+-   -   -   +¦¦ Visitor.pm
+-   -   -   L¦¦ Work.pm
+-   -   +¦¦ ResultSet
+-   -   -   +¦¦ Abuse.pm
+-   -   -   +¦¦ Book.pm
+-   -   -   +¦¦ Cache.pm
+-   -   -   +¦¦ Cover.pm
+-   -   -   +¦¦ Eshop.pm
+-   -   -   +¦¦ FeList.pm
+-   -   -   +¦¦ FeStat.pm
+-   -   -   +¦¦ FeSync2param.pm
+-   -   -   +¦¦ FeSyncParam.pm
+-   -   -   +¦¦ FeSync.pm
+-   -   -   +¦¦ FeSyncType.pm
+-   -   -   +¦¦ Fileblob.pm
+-   -   -   +¦¦ LibraryPerm.pm
+-   -   -   +¦¦ Library.pm
+-   -   -   +¦¦ Marc.pm
+-   -   -   +¦¦ Product.pm
+-   -   -   +¦¦ Request.pm
+-   -   -   +¦¦ Review.pm
+-   -   -   +¦¦ Toc.pm
+-   -   -   +¦¦ Upload.pm
+-   -   -   +¦¦ User.pm
+-   -   -   +¦¦ Visitor.pm
+-   -   -   L¦¦ Work.pm
+-   +¦¦ DB.pm
+-   +¦¦ Eshop
+-   -   +¦¦ Amazon.pm
+-   -   +¦¦ GoogleBooks.pm
+-   -   +¦¦ Kosmas.pm
+-   -   +¦¦ Legacy.pm
+-   -   +¦¦ LibraryThing.pm
+-   -   +¦¦ Martinus.pm
+-   -   +¦¦ Mechanize.pm
+-   -   +¦¦ OpenLibrary.pm
+-   -   +¦¦ SCKN_Harvest.pm
+-   -   +¦¦ SCKN.pm
+-   -   +¦¦ SimpleURL.pm
+-   -   +¦¦ SKAT.pm
+-   -   +¦¦ Static.pm
+-   -   +¦¦ TOC.pm
+-   -   +¦¦ Upload.pm
+-   -   L¦¦ Zbozi.pm
+-   +¦¦ Eshop.pm
+-   +¦¦ Obalky
+-   -   +¦¦ BibInfo-issn.pm
+-   -   +¦¦ BibInfo.pm
+-   -   +¦¦ Config.pm
+-   -   +¦¦ Controller
+-   -   -   +¦¦ API.pm
+-   -   -   +¦¦ Doc.pm
+-   -   -   +¦¦ Root.pm
+-   -   -   L¦¦ Util.pm
+-   -   +¦¦ Media.pm
+-   -   +¦¦ Model
+-   -   -   L¦¦ DB.pm
+-   -   +¦¦ ToolsNew.pm
+-   -   +¦¦ Tools.pm
+-   -   L¦¦ View
+-   -       L¦¦ TT.pm
+-   +¦¦ Obalky.pm
+-   +¦¦ UniMARC.pm
+-   L¦¦ Zbozi
++¦¦ toctest
+-   +¦¦ api_import_recreate.sh
+-   +¦¦ api_ocr_regenerate.sh
+-   +¦¦ cmd.sh
+-   +¦¦ cover.jpg
+-   +¦¦ metadata.txt
+-   +¦¦ toc_page_1.jpg
+-   L¦¦ toc_page_2.jpg
+L¦¦ z3950.pl
+</pre>
