@@ -9,6 +9,7 @@
 * [[Dokumentace procesu rizeni prav pristupu| Dokumentace procesu - Řízení práv přístupů OKCZ]]
 * [[Dokumentace procesu prebirani registraci| Dokumentace procesu - Promítání registrací z backendu na frontendy]]
 * [[Dokumentace procesu konsolidace statistik| Dokumentace procesu - konsolidace statistik instancí frontendů]]
+* [[Dokumentace komentáře a hodnocení| Dokumentace komentáře a hodnocení]]
 * [[Nutné úpravy logiky backendu jaro 2014| Zpráva o průzkumu nalezených problému v logice backendu]]
 * [[Optimalizace procesu ukládání obálek| Optimalizace procesu ukládání obálek]]
 * [[Úprava vyhledávaní na webu a API Obálkyknih.cz tak, aby to bylo umožněno i pomocí identifikátorů ČNB a OCLC| Úprava vyhledávaní na webu a API Obálkyknih.cz tak, aby to bylo umožněno i pomocí identifikátorů ČNB a OCLC]]
@@ -23,6 +24,7 @@
 ===Dokumentace správce systému OKCZ===
 
 * [[Správa manažera procesů PM2| Dokumentace manažera procesů PM2]]
+* [[Komentáře a hodnocení - toky dat| Komentáře a hodnocení - toky dat]]
 * [[Presun_obalek_v_puvodni_velikosti_z_DB_na_souborovy_system| Přesun obálek v původní velikosti z DB na souborový systém]]
 * [[Dohrání obálek ve velikosti ICON| Dohrání obálek ve velikosti ICON]]
 * [[Nastavení iptables| Nastavení iptables]]
