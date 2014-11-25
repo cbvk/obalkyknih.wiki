@@ -1,0 +1,88 @@
+Hlavním cílem komentářů a hodnocení projektu Obálky knih.cz je umožnit sdílení zážitků a doporučování titulů mezi čtenáři. Problematika tvorby obsahu stránek ze strany uživatelů není jednoduchá. Dá se říct, že čtenář bude motivován k přispívání obsahem až ve chvíli, kdy bude sám využívat tuto funkci. To se nestane, pokud knihovní katalogy budou obsahovat pouze minimální počet komentářů a hodnocení se zanedbatelnou tendencí růstu.
+
+Proto byla nabídka služeb poskytovaných knihovním systémům projektu Obálky knih.cz rozšířena právě o vzájemné sdílení komentářů. Knihovny zapojené do projektu Obálky knih.cz mají možnost přistupovat ke komentářům a hodnocením a tím si obohatit svůj katalog. Hodnocení a komentáře jsou pro uživatele/čtenáře anonymní. Knihovny spojí tímto síly k naplnění společného cíle, sdílení zážitků a doporučování titulů mezi čtenáři. 
+
+== Vysvětlení pojmů ==
+* '''Komentáře''': Slovní hodnocení díla. 
+* '''Hodnocení''': Číselné hodnocení, vyjádřené hvězdičkami, viz. další text, které bude zjednodušeně popisovat spokojenost čtenáře s dílem. 
+
+== Možnosti knihovních systémů ==
+* Získání číselného hodnocení prostřednictvím Meta datových záznamů pomocí /api/books. Meta datové záznamy obsahují číselné hodnocení, které je standardně zobrazuje v katalozích pomocí hvězdiček.
+* Získání slovních hodnocení díla pomocí stejného API pro Meta datové záznamy. Jednotlivé komentáře jsou seřazeny sestupně od nejnovějšího. Poskytován je datum vytvoření komentáře, název a sigla knihovny, která komentář poskytla, a ID záznamu ve zdrojovém systému. Konkrétní čtenář zůstává anonymní.
+* Přidat nové hodnocení nebo komentář.
+* Editovat hodnocení nebo komentář.
+* Smazat hodnocení nebo komentář.
+
+== Meta data komentářů a hodnocení ==
+Jsou poskytována v Meta datovém záznamu díla. Meta datový záznam je dostupný registrovaným knihovním systémům pomocí API volání ''/api/books,'' poskytovaným frontend servery projektu Obálky knih.cz a obsahuje tyto položky:
+
+
+* '''rating_count –''' Počet hodnocení od čtenářů.
+* '''rating_sum''' – Součet hodnocení od čtenářů.
+* '''rating_avg5''' – Průměrné hodnocení přepočtené na stupnici 0-5.
+* '''rating_avg100''' - Průměrné hodnocení přepočtené na stupnici 0-100.
+* '''rating_url''' – URL adresa s obrázkem hvězdiček odpovídající průměru hodnocení na stupnici 0-5.
+* '''reviews''' – Pole objektů s komentáři. Pole obsahuje:
+* '''created''' – Datum a čas vytvoření.
+* '''library_name''' – Název knihovny, která komentář vytvořila.
+* '''sigla''' - Sigla knihovny, který komentář vytvořila.
+* '''id''' – Identifikátor záznamu s hodnocením a komentářem v systému knihovny.
+* '''rating''' – Číselné hodnocení přidělené společně s komentářem.
+* '''html_text''' – Text komentáře. Pozor; nepoužívat HTML tagy.
+
+== API pro přidávání a editaci komentářů a hodnocení ==
+Pro přidávání a editaci komentářů a hodnocení slouží stejné API /api/?add_review<nowiki>=true</nowiki>Parametry:
+
+* '''add_review''' – Povinný a neměnný parametr, hodnota true.
+* '''book_id''' – Identifikátor knihy v rámci projektu Obálky knih.cz. Povinný parametr.
+* '''id''' – Identifikátor komentáře v rámci knihovního systému. Nepovinný parametr. Pokud je uveden, je později možná editace, nebo mazání komentáře, v opačném případě nikoliv.
+* '''rating_value''' – Číselné hodnocení díla. Rozsah hodnot 0-10, kde 10 je nejlepší hodnocení. Nepovinný parametr. '''POST data parametr.'''
+* '''review_text''' – Slovní komentář díla. Nepovinný parametr. '''POST data parametr.'''
+
+Je povinné uvést alespoň jeden z parametrů ''rating_value'' nebo ''review_text'', nebo oba současně.
+
+
+'''PRO JEDNOHO UŽIVATELE / ČTENÁŘE JE NUTNÉ UMOŽNIT POUZE JEDNO VLOŽENÍ KOMENTÁŘE NEBO HODNOCENÍ. V OPAČNÉM PŘÍPADĚ SE KOMENTÁŘE STANOU DISKUZÍ, A TO JE NEŽÁDOUCÍ.'''
+
+
+Doporučení: Je doporučeno použít toto API maximálně 1x denně. Navrhnout systém synchronizace tak, aby se v průběhu dne všechny nové komentáře a hodnocení ukládaly lokálně v systému katalogu a předávaly se projektu Obálky knih.cz krátce po půlnoci. Do chvíle předání dat je v systému katalogu data možné měnit. Poté už tuto možnost uživatelům nenabízet, i když je editace pomocí tohoto API možná kdykoliv.
+
+
+Pro editaci komentářů a hodnocení slouží stejné API /?add_review<nowiki>=true</nowiki>Parametry:
+
+* '''add_review''' – Povinný a neměnný parametr, hodnota true.
+* '''book_id''' – Identifikátor knihy v rámci projektu Obálky knih.cz. Povinný parametr.
+* '''id''' – Identifikátor komentáře v rámci knihovního systému. Povinný parametr v případě, že provádíme editaci.
+* '''rating_value''' – Číselné hodnocení díla. Rozsah hodnot 0-10, kde 10 je nejlepší hodnocení. Nepovinný parametr. '''POST data parametr.'''
+* '''review_text''' – Slovní komentář díla. Nepovinný parametr. '''POST data parametr.'''
+
+V případě editace je nutné opakovaně uvádět všechna data ''rating_value'' a ''review_text''.
+
+''Příklad:'' Pokud jsme už dříve do systému Obálky knih.cz vložili hodnocení, např. pomocí:
+
+''http://cache.obalkyknih.cz/?add_review=true&book_id=110083092&id=124''POSTDATA: ''rating_review = 10''
+
+
+a uživatel požaduje ještě vložit slovní komentář, je editace možná následovně:
+
+
+''http://cache.obalkyknih.cz/?add_review=true&book_id=110083092&id=124''POSTDATA: ''rating_review = 10''
+
+POSTDATA: ''review_text = Výborná kniha.''
+
+
+Uvádíme i stávající hodnotu rating_review = 10. Pokud ji neuvedeme, znamená to smazání číselného hodnocení. Podobně to platí i u slovního komentáře. Pokud už je slovní komentář uveden a my jej při pozdější editaci neuvedeme, dojde k jeho smazání.
+
+Pro výmaz celého záznamu slouží volání API /?del_review=true, popsaní níže.
+
+
+== API pro mazání komentářů a hodnocení ==
+Celý záznam komentáře a hodnocení je možné smazat pomocí volání API /?del_review=true
+
+
+Parametry:
+
+* '''del_review''' – Povinný a neměnný parametr, hodnota true.
+* '''id''' – Identifikátor komentáře v rámci knihovního systému. Povinný parametr.
+
+
