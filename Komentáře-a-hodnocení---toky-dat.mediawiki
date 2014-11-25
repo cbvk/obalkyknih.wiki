@@ -1,0 +1,71 @@
+'''TENTO ČLÁNEK JE URČEN PRO ADMINISTRACI KOMENTÁŘŮ A HODNOCENÍ PROJEKTU OBÁLKY KNIH.CZ'''
+
+
+== Jednotlivé kroky komunikace ==
+Do komunikace jsou zapojeny:
+
+* '''Knihovní systémy''' – Jsou zdrojem a konzumentem informací. Pro vkládání a získávání komentářů a hodnocení používají FE servery. Komunikují výhradně s FE vrstvou architektury OKCZ.
+* '''Frontendy (FE)''' – Přijímají od knihovních systémů podněty na vkládání, editaci a mazání komentářů a hodnocení. Samotné tyto požadavky nijak nezpracovávají. Asynchronně je posílají BE serveru.
+* '''Backend (BE)''' – Je správcem dat a logiky nad daty. Přijímá požadavky od FE a zpracovává data. Zpracovaná data posílá nazpět všem instancím FE k aktualizaci.
+
+Pro knihovní systémy není důležité, na kterou instanci FE svoje požadavky posílají. V případě výpadku kteréhokoliv z FE serverů je možný stejný požadavek zaslat na další.
+
+
+Kroky komunikace:
+
+# Knihovní systém provede požadavek ''?add_review'', nebo ''?del_review''. FE si data uloží.
+# Neprovedené požadavky jsou FE zaslány na BE v intervalech cca 5 min.
+# BE přijaté požadavky od FE zpracuje. Změněné informace připraví k rozeslání pro FE z důvodu aktualizace.
+# BE rozešle dříve připravené a ještě nerozeslané aktualizace pro FE v intervalech cca 5 min.
+# FE si zmeny uloží do MongoDB kolekcí.
+# Všechny knihovní systémy mají v této chvíli k dispozici aktualizovaná meta data.
+
+=== Komunikace: knihovní systém -> FE ===
+Používají se API detailně popsané na předchozí stránce Wiki OKCZ:
+
+* '''?add_review=true''' – pro přidávání a editaci komentářů a hodnocení
+* '''?del_review=true''' – pro mazání komentářů a hodnocení
+
+GET parametry i POST data jsou uloženy do kolekce ''be_sync'' tak, jak dojdou a jsou zpracovány scriptem ''okcz_be_syncX'' asynchronně. FE těmto parametrům nerozumí a přeposílá je ke zpracování BE, který provede změny a zašle aktualizovaná data nazpět FE.
+
+
+=== Komunikace: FE -> BE ===
+Node.js script ''okcz_be_sync'' je spouštěn z cron každých cca 5min a má za úkol přeposlat všechny doposud nevyřízené požadavky na BE ke zpracování. Počítá se přitom s možností výpadku BE a v takovém případě je komunikace opakována. Prvních 5 opakování je po 5 minutách a zbylých 10 opakování je po 1 dni. Tj. v prvních 25 min se FE pokouší kontaktovat BE intenzivněji. Po 15 pokusech je požadavek označený jako nevyřízený.
+
+Tento script čeká na odpověď od BE začínající na písmena „ok“, např. „obalky ok“, nebo „obalky.callback([{ …. }])“ apod.
+
+
+=== Zpracování dat na BE ===
+Ke zpracování dojde zavolaním API /api/add_review s parametry:
+
+* '''book_id''' – Primární klíč z tabulky book, poskytovaný API FE jako parametr book_id <br/> v meta datovém záznamu
+* '''sigla''' – Identifikátor knihovny.
+* '''id''' – Vlastní identifikátor záznamu komentáře a hodnocení v knihovním systému.
+* '''review_text''' – POST data. Text s komentářem.
+* '''rating''' – POST data. Číselné hodnocení.
+
+Po úspěšném zpracování jsou data potřebná k aktualizaci FE uložena do datových struktur procesu ''be2fe_sync''.
+
+
+=== Komunikace: BE -> FE ===
+Je podobně jako v případě komunikace FE -> BE asynchronní a dochází k ní cca každých 5 min. Opět je proces aktualizace spouštěn pomocí cron.
+
+Je voláno API ''?reviewupdate=true'' na každém se zapojených FE serverů s parametry:
+
+* '''book_id''' – Identifikátor díla v rámci projektu OKCZ.
+* '''rating_count''' – Počet hodnocení.
+* '''rating_sum''' – Součet udělených hodnocení.
+* '''rating_avg100''' – Hodnocení v rozmezí 0 – 100.
+* '''rating_avg5''' - Hodnocení v rozmezí 0 – 5.
+* '''rating_url''' – URL adresa s obrázkem hvězdiček odpovídající průměru hodnocení na stupnici 0-5.
+* '''review_count''' – Počet hodnocení v poli review.
+* '''review''' - V těle zprávy se zašle JSON obsahující objekt review se všemi hodnoceními daného díla (pole objektů). Pole je seřazené od nejnovějšího hodnocení k nejstaršímu a obsahuje maximálně 200 záznamů.
+
+=== Aktualizace dat na FE ===
+FE api ?review_update=true naslouchá a čeká na podněty pro aktualizaci meta datových záznamů.
+
+Po příchodu požadavku o aktualizaci se všechna data zapíšou do daného záznamu identifikovaného pomocí book_id. Předchází ještě kontrola avizovaného a skutečného počtu komentářů. Pokud se počty liší, aktualizace se neprovede, protože data jsou pravděpodobně porušená.
+
+Z těla zprávy se parsuje JSON obsahující pole objektů review a zbylé parametry jsou zaslány jako URI parametry.
+
+Bezprostředně po aktualizaci dat jsou knihovním systémům poskytována aktualizovaná data.
