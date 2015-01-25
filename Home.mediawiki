@@ -1,3 +1,8 @@
+Aktuální koncepty:
+
+* [http://www.obalkyknih.cz/doc/Koncept_API_OKCZ_3.1_vicesvazkova_dila.pdf Obálky knih.cz - Koncept - Vícesvazková díla a periodika]
+
+
 Welcome to the obalkyknih.cz wiki!
 
 
