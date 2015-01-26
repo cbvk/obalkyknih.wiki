@@ -3,6 +3,8 @@
 * [http://www.obalkyknih.cz/doc/Dokumentace_API_OKCZ_3.0.pdf Integrační manuál do knihovního informačního systému - API obalkyknih.cz v3.0]
 * [http://www.obalkyknih.cz/doc/Dokumentace_API_OKCZ_3.0_aleph.pdf Integrační manuál do knihovního informačního systému Aleph]
 
+==Koncept části projektu - vícesvazková díla a periodika (API v3.1)==
+* [http://www.obalkyknih.cz/doc/Koncept_API_OKCZ_3.1_vicesvazkova_dila.pdf Obálky knih.cz - Koncept - Vícesvazková díla a periodika]
 
 ==Rozvoj projektu obalkyknih.cz (OKCZ) v roce 2014:==
 * [[Dokumentace procesu synchronizace backend_frontend| Dokumentace procesu - Promítání změn z backendu na frontendy]]
@@ -19,6 +21,11 @@
 * [[Sklízecí proces LibraryThing| Sklízecí proces LibraryThing]]
 * [[Sklízecí proces OpenLibrary| Sklízecí proces OpenLibrary]]
 * [[Knihovny a třídy projektu OKCZ 2014| Knihovny a třídy projektu OKCZ 2014]]
+
+
+===Dokumentace části - Vícesvazková díla a periodika===
+
+* [[Dokumentace_API_3.1_vkladaci_API| Dokumentace vkládacího API backend serveru]]
 
 
 ===Dokumentace správce systému OKCZ===
