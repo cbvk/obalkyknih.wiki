@@ -8,12 +8,12 @@
 * [http://www.obalkyknih.cz/doc/Koncept_API_OKCZ_3.1_vicesvazkova_dila.pdf Obálky knih.cz - Koncept - Vícesvazková díla a periodika]
 
 
-===Dokumentace části - Vícesvazková díla a periodika===
+===Dokumentace části - Vícesvazková díla a periodika (API v3.1)===
 
 * [[Dokumentace části vícesvazkových děl a periodik - Vkládací API| Dokumentace části vícesvazkových děl a periodik - Vkládací API]]
 
 
-==Rozvoj projektu obalkyknih.cz (OKCZ) v roce 2014:==
+==Rozvoj projektu obalkyknih.cz (OKCZ) v roce 2014 (API v3.0)==
 * [[Dokumentace procesu synchronizace backend_frontend| Dokumentace procesu - Promítání změn z backendu na frontendy]]
 * [[Dokumentace procesu rizeni prav pristupu| Dokumentace procesu - Řízení práv přístupů OKCZ]]
 * [[Dokumentace procesu prebirani registraci| Dokumentace procesu - Promítání registrací z backendu na frontendy]]
@@ -30,7 +30,7 @@
 * [[Knihovny a třídy projektu OKCZ 2014| Knihovny a třídy projektu OKCZ 2014]]
 
 
-===Dokumentace správce systému OKCZ===
+===Dokumentace správce systému OKCZ (API v3.0)===
 
 * [[Správa manažera procesů PM2| Dokumentace manažera procesů PM2]]
 * [[Komentáře a hodnocení - toky dat| Komentáře a hodnocení - toky dat]]
