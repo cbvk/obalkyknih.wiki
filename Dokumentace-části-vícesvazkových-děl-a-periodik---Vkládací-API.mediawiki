@@ -1,0 +1,63 @@
+
+Do datového modelu přibily následující entity:
+
+* '''part_year''' – Rok vydání v případě periodika
+* '''part_volume''' – Ročník vydání v případě periodika
+* '''part_no''' – Číslo vydání v případě periodika, nebo číslo části v případě monografie (245n)
+* '''part_name''' – Název části části monografie (245p)
+* '''part_note''' – Poznámka
+* '''part_type''' – Typ záznamu periodikum/monografie
+
+
+Data v těchto sloupcích jsou normalizována v výjimkou sloupců ''part_note, part_type''. Datový model dále obsahuje protějšky normalizovaných sloupců ve kterých je zapsána původní nenormalizovaná podoba. Jedná se o sloupce ''part_year_orig, part_volume_orig, part_no_orig, part_name_orig a part_note_orig''.
+
+
+Vkládací API obsahuje nové parametry ''part_year, part_volume, part_no, part_name a part_note'' se stejným významem.
+
+
+Skenovací klient zasílá parametr ''part_type'' s hodnotami serial = periodikum, mono = monografie. API OKCZ se takovýmto záznamům, označených ''part_type = serial|mono'', chová odlišně. V takovém případě jsou na vstupu vkládacího API požadovány jak identifikátory s příponou „part_“ tj. skenovaný dokument, tak identifikátory souborného záznamu.
+
+* V případě, že se souborný záznam nenajde, založí se nový souborný záznam. Poté co se založí i nový záznam skenovaného dokumentu dojde k napárování tohoto záznamu na souborný záznam.
+* V případě, že DB souborný záznam obsahuje, dojde k napárování na existující souborný záznam.
+
+Identifikátory s příponou „part_“ podléhají normalizaci na vstupu. Problematice normalizace se věnuje samostatná stránka. Původní podoba normalizovaných parametrů se ukládá v parametrech s příponou „_orig“.
+
+
+Výsledná podoba tabulky book je:
+
+
+<pre>
+CREATE TABLE IF NOT EXISTS `book` (
+`id` int(11) NOT NULL,
+`id_parent` int(11) DEFAULT NULL,
+`created` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+`ean13` char(13) DEFAULT NULL,
+`oclc` varchar(32) DEFAULT NULL,
+`nbn` varchar(64) DEFAULT NULL,
+`authors` varchar(255) DEFAULT NULL,
+`title` varchar(255) DEFAULT NULL,
+`year` varchar(20) DEFAULT NULL,
+`part_year` varchar(255) DEFAULT NULL,
+`part_volume` varchar(255) DEFAULT NULL,
+`part_no` varchar(255) DEFAULT NULL,
+`part_name` varchar(255) DEFAULT NULL,
+`part_note` varchar(255) DEFAULT NULL,
+`part_type` tinyint(1) unsigned DEFAULT NULL,
+`search_count` int(11) DEFAULT '0',
+`harvest_max_eshop` int(11) DEFAULT NULL,
+`harvest_last_time` datetime DEFAULT NULL,
+`cover` int(11) DEFAULT NULL,
+`toc` int(11) DEFAULT NULL,
+`cached_rating_sum` int(11) DEFAULT NULL,
+`cached_rating_count` int(11) DEFAULT NULL,
+`review` int(11) DEFAULT NULL,
+`work` int(11) DEFAULT NULL,
+`citation` varchar(255) DEFAULT NULL,
+`tips` varchar(255) DEFAULT NULL,
+`part_year_orig` varchar(255) DEFAULT NULL,
+`part_volume_orig` varchar(255) DEFAULT NULL,
+`part_no_orig` varchar(255) DEFAULT NULL,
+`part_name_orig` varchar(255) DEFAULT NULL,
+`part_note_orig` varchar(255) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+</pre>
