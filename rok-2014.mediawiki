@@ -25,7 +25,7 @@
 
 ===Dokumentace části - Vícesvazková díla a periodika===
 
-* [[Dokumentace_API_3.1_vkladaci_API| Dokumentace vkládacího API backend serveru]]
+* [[Dokumentace části vícesvazkových děl a periodik - Vkládací API| Dokumentace části vícesvazkových děl a periodik - Vkládací API]]
 
 
 ===Dokumentace správce systému OKCZ===
