@@ -1,3 +1,7 @@
+Online návody
+
+* [[online_napoveda_skenovaci_klient|Nápověda - skenovací klient]]
+
 Aktuální koncepty a dokumenty (API v3.1):
 
 * [http://www.obalkyknih.cz/doc/Koncept_API_OKCZ_3.1_vicesvazkova_dila.pdf Koncept - Vícesvazková díla a periodika]
