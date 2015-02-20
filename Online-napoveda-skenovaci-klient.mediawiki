@@ -1,4 +1,13 @@
-Rubriky online nápovědy skenovacího klienta
+===Změny ve verzi 0.20:===
+
+* Možnost vyhledávat podle dalších identifikátorů např. ISBN, ISSN, nebo ČNB.
+* Možnost skenování obálek a obsahů vicesvazkovích děl.
+* Možnost skenování čísel periodik.
+* Možnost napojení souborného záznamu (pokud skenujeme část monografie).
+* Vyhledání souborného záznamu v souborném katalogu.
+
+
+===Rubriky online nápovědy skenovacího klienta===
 
 * [[Online-napoveda-skenovaci-klient---Skenovani-monografie|Návod - skenování monografie]]
 * [[Online-napoveda-skenovaci-klient---Skenovani-vicesvazkove-monografie|Návod - skenování vícesvazkové monografie]]
