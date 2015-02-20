@@ -1,5 +1,5 @@
 Rubriky online nápovědy skenovacího klienta
 
-* [[Online-napoveda-skenovaci-klient/Skenovani-monografie|Návod - skenování monografie]]
-* [[Online-napoveda-skenovaci-klient/Skenovani-vicesvazkove-monografie|Návod - skenování vícesvazkové monografie]]
-* [[Online-napoveda-skenovaci-klient/Skenovani-periodika|Návod - skenování periodika]]
+* [[Online-napoveda-skenovaci-klient---Skenovani-monografie|Návod - skenování monografie]]
+* [[Online-napoveda-skenovaci-klient---Skenovani-vicesvazkove-monografie|Návod - skenování vícesvazkové monografie]]
+* [[Online-napoveda-skenovaci-klient---Skenovani-periodika|Návod - skenování periodika]]
