@@ -5,7 +5,7 @@ Online návody
 Aktuální koncepty a dokumenty (API v3.1):
 
 * [http://www.obalkyknih.cz/doc/Koncept_API_OKCZ_3.1_vicesvazkova_dila.pdf Koncept - Vícesvazková díla a periodika]
-* [https://github.com/cbvk/obalkyknih/wiki/rok-2014#dokumentace-%C4%8D%C3%A1sti---v%C3%ADcesvazkov%C3%A1-d%C3%ADla-a-periodika Dokumentace části projektu - Vícesvazková díla a periodika]
+* [https://github.com/cbvk/obalkyknih/wiki/rok-2014#okcz-api-v31 Dokumentace části projektu - Vícesvazková díla a periodika]
 
 
 Welcome to the obalkyknih.cz wiki!
