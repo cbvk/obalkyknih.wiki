@@ -1,3 +1,78 @@
 
-==Sekce v přípravě==
+==Založení nového záznamu==
 
+Jedná se o stejný postup jako v případě zakládání nového záznamu monografie viz. wiki stránka:
+
+[[Online-napoveda-skenovaci-klient---Skenovani-monografie|Návod - skenování monografie]]
+
+Postup zakládání v bodech:
+* Založení nového záznamu pomocí (Soubor -> Nový [Ctrl]).
+* Zadání identifikátoru, buďto čárového kódu, nebo nově identifikátoru ISBN, EAN, ČNB.
+* V případě, že bylo v katalogu pomocí Vašeho Z39.50 nalezeno víc záznamů následuje výběr požadovaného záznamu.
+* Automatické načtení metadatového záznamu do formuláře skenovacího klienta + načtení náhledu obálky/toc (pokud obálka, nebo obsah ješte na obalkyknih.cz neexistuje, nebo jsou nekvalitní je důvod v skenování pokračovat).
+
+==Práce se skenovacím klientem==
+
+Našim cílem je skenování vícesvazkové monografie. Rozdílem v porovnání se skenováním monografie je ten, že budeme k vyhledanému záznamu nastavit souborný záznam. Souborný záznam se pomocí skenovacího klienta vyhledává v souborném katalogu Národní knihovny ČR pomocí Z39.50 v bázi SKC.
+
+Po založení nového záznamu skenovacím klientem podle předchozích bodů jsme se mohli dostat do dvou stavů. Buďto metadatový záznam:
+* neobsahuje opakovatelné pole 020 viz. obr.1
+* obsahuje opakovatelné pole 020 z čeho první opakování indikuje identifikátor souborného záznamu a druhé a další opakování indikuje identifikátory částí viz. obr.2
+
+'''Obr. 1: Metadatový záznam neobsahuje opakovatelné pole 020'''
+
+[[img-skenovaci-klient/novy-zaznam-monografia-metadata.jpg]]
+
+'''Obr. 2: Metadatový záznam obsahuje opakovatelné pole 020 identifikující identifikátory souboru a části/částí'''
+
+[[img-skenovaci-klient/novy-zaznam-monografia-metadata-soubor.jpg]]
+
+Vaše další kroky budou:
+* Kontrola metadatového formuláře skenovacího klienta (jedná se o aktuálně zobrazený formulář viz. předchozí obr.).
+* Vyhledání souborného záznamu v případě, že nebyl automaticky rozeznán. (viz. obr.1)
+* Oprava dat souborného záznamu v případě, že nejsou dostačující (viz. obr.2)
+* Volba, jestli se jedná o část s nevýznamným názvem, případně se jedná o koedici.
+
+===Připojení souborného záznamu===
+
+V případě, že metadatový záznam stažený z Vášho katalogu pomocí Z39.50 neobsahuje informaci o souborném záznamu bude metadatový formulář skenovacího klienta vypadat jak je vidět na obr.1. V tomto případě je našim úkolem dohledání souborného záznamu.
+
+'''Tlačítko připojit souborný záznam''' otevře nové okno podobné oknu pro založení nové jednotky s předvyplněným identifikátorem z už vyhledaného záznamu, který se chystáme skenovat. Pokud identifikátor obsahuje další informaci v závorce za identifikátorem např. "80-7185-289-9 (Paseka)", tak část se závorkou vymažte. Je požadován pouze identifikátor bez jakýchkoliv poznámek.
+
+[[img-skenovaci-klient/novy-zaznam-monografia-metadata-skc.jpg]]
+
+Po odeslání formuláře dojde k vyhledání pomocí Z39.50 v bázi SKC souborného katalogu Národní knihovny ČR.
+Pokud byl nalezen:
+* Jediný záznam, tak budou název díla, autor/ři a identifikátory načtena automaticky do pravé strany metadatového formuláře skenovacího klienta.
+* Více záznamů, tak bude otevřeno okno s výběrem souborného záznamu. Okno obsahuje kompletní výpis bibliografického záznamu. Může se stát, že souborný záznam ješte v bázi SKC NKP ČR neexistuje. Skenovací klient se snaží automaticky rozeznat a upřednostnit souborný záznam na první pozici ve výpisu. Toto se mu ale nemusí podařit a souborný záznam může být až na dalších pozicích. '''Dbejte prosím zvýšené pozornosti při výběru správného souborného záznamu.'''
+
+[[img-skenovaci-klient/novy-zaznam-monografia-metadata-skc-vyber.jpg]]
+
+Po výběru vhodného souborného záznamu jsou informace načteny do části formuláře. Jako ISBN je načteno první opakování pole 020.
+
+V metadatovém formuláři skenovacího klienta je rozhodující informace vyjmenována ve formuláři v levé části (skenované dílo) a pravé části (souborný záznam). Informace v položkách na obr. níže není rozhodující, jsou to pomocné položky ulehčující práci se skenovacím klientem a metadatovým záznamem.
+
+[[img-skenovaci-klient/novy-zaznam-monografia-metadata-pomocne-identifikatory.jpg]]
+
+===Oprava informací souborného záznamu===
+
+Pokud jsou informace na pravé straně metadatového formuláře "Informace SZ" (Informace souborného záznamu) nedostačující, nebo chybné je potřebné buďto vyplnění manuálně, nebo se pokusit o vyhledání v souborném katalogu. Na obr.2 je formulář obsahuje nekompletní informace o souborném záznamu. Chybí např. číslo ČNB.
+
+V takovém případě je postup následující:
+* Odpojení aktuálního záznamu pomocí tlačítka "Odpojit souborný záznam".
+* Připojení nového souborného záznamu pomocí tlačítka "Připojit souborný záznam", které se objevilo na stejné pozici jako předchozí tlačítko.
+* Dojde k otevření nového okna pro vyhledání souborného záznamu v bázi SKC NKP ČR. Další postup je stejný jako v předchozím případě.
+
+Po zvolení správneho záznamu bude formulář vypadat následovně:
+
+[[img-skenovaci-klient/novy-zaznam-monografia-metadata-ottuv-slovnik-naucny.jpg]]
+
+===Dodatečná kontrola===
+
+Před pokračováním ve skenování se prosím ujistětem, že skenovaný dokument:
+* '''je/není část s nevýznamným názvem''' - pokud se jedná o část s nevýznamným názvem, číslo ČNB uvádíme v informacích o souborném záznamu a u skenovaného záznamu '''necháme pole ČNB prázdné''' viz. obrázek s příkladem "Ottův slovník naučný".
+* '''je/není koedice''' - pokud se jedná o koedici, informace souborného záznamu nevyplňujeme (souborný záznam odpojíme).
+
+Pro tyto účely můžeme použít formulář:
+
+[[img-skenovaci-klient/novy-zaznam-monografia-metadata-dodatecna-kontrola.jpg]]
