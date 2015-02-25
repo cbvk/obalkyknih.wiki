@@ -1,3 +1,5 @@
+==Založení nového záznamu==
+
 Proces začíná založením nového záznamu (Soubor -> Nový [Ctrl + N]). Objeví se nové okno, do kterého zadáte:
 * Čárový kód záznamu, tj. jednoznačný identifikátor platný ve Vašem katalogu.
 * Od verze 0.20 máte možnost zadat další identifikátory, kterými jsou ISBN (v případě monografie), ISSN (v případě periodika), EAN (v případě CD/DVD), ČNB a OCLC.
@@ -15,6 +17,9 @@ Po odeslání formuláře dojde k vyhledání dat pomocí Vašeho Z39.50 serveru
 * Bylo nalezeno víc záznamů. V takovém případě se zobrazí samostatné okno s možností listování v nalezených záznamech (je na zvážení, jestli titul není vícesvazkovou monografií). Okno obsahuje výpis nalezených bibliografických záznamů v MARC formátu. Obsluha skenovacího klienta vybere vhodný záznam a výběr potvrdí. Informace z vybraného záznamu budou doplněny do formuláře skenovacího klienta.
 
 [[img-skenovaci-klient/vyber-metadatoveho-zaznamu.png]]
+
+
+==Práce se skenovacím klientem==
 
 Po výběru a úspěšném načtení nalezeného bibliografického záznamu, buďto automaticky, nebo s Vaši pomocí, bude automaticky načtena obálka/obsah ze serveru obálkyknih.cz. Pokud se na místě určeném pro obálku/obsah neobjeví žádný obrázek znamená to, že obálkyknih.cz daný titul neobsahují. Pokud se např. neobjeví obrázek náhledu na místě obsahu je vhodné tento obsah naskenovat. Obsahy jsou pro čtenáře důležité. Zvláště u knihoven bez volného výběru a pro čtenáře objednávajících přes webový katalog.
 
