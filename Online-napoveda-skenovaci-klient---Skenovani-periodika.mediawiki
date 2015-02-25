@@ -14,6 +14,10 @@ Postup zakládání v bodech:
 
 ==Práce se skenovacím klientem==
 
-Po vyhledání záznamu zadejte rok, ročník a číslo uvedené na periodiku. Jako číslo je možné zadávat i text např. "Speciální vydání" apod.
+Po vyhledání záznamu zadejte rok, ročník a číslo uvedené na periodiku. 
+Do položek:
+* '''Rok''' je možné zadat rok vydání. Zadávejte číselnou hodnotu. Pokud je zadán ročník, tak není rok povinné uvádět (ale je doporučené).
+* '''Ročník''' je možné zadat ročník vydání. Zadávejte číselnou hodnotu. Pokud je zadán rok, tak není ročník povinné uvádět (ale je doporučené).
+* '''Číslo''' je možné zadávat číselné hodnoty identifikující vydání, ale i text např. "Speciální vydání" apod.
 
 [[img-skenovaci-klient/novy-zaznam-periodikum.jpg]]
