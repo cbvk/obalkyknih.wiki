@@ -72,7 +72,12 @@ Po zvolení správneho záznamu bude formulář vypadat následovně:
 Před pokračováním ve skenování se prosím ujistětem, že skenovaný dokument:
 * '''je/není část s nevýznamným názvem''' - pokud se jedná o část s nevýznamným názvem, číslo ČNB uvádíme v informacích o souborném záznamu a u skenovaného záznamu '''necháme pole ČNB prázdné''' viz. obrázek s příkladem "Ottův slovník naučný".
 * '''je/není koedice''' - pokud se jedná o koedici, informace souborného záznamu nevyplňujeme (souborný záznam odpojíme).
+* '''DOPLNĚNÍ INFORMACE O ČÍSLE ČÁSTI / NÁZVU ČÁSTI'''
 
 Pro tyto účely můžeme použít formulář:
 
 [[img-skenovaci-klient/novy-zaznam-monografia-metadata-dodatecna-kontrola.jpg]]
+
+'''DOPLNĚNÍ INFORMACE O ČÍSLE ČÁSTI / NÁZVU ČÁSTI''' - je povinné vyplnit alespoň jedno z polí, příp. obě. Postupuje se podle obvyklých katalogizačních pravidel.
+
+[[img-skenovaci-klient/novy-zaznam-monografia-metadata-identifikace-casti.jpg]]
