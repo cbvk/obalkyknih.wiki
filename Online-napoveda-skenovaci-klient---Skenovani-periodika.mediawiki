@@ -1,3 +1,19 @@
+==Založení nového záznamu==
 
-==Sekce v přípravě==
+Jedná se o podobný postup jako v případě zakládání nového záznamu monografie viz. wiki stránka:
 
+[[Online-napoveda-skenovaci-klient---Skenovani-monografie|Návod - skenování monografie]]
+
+rozdílem je volba druhé záložky "Periodikum". Pole ISBN se mení na ISSN.
+
+Postup zakládání v bodech:
+* Založení nového záznamu pomocí (Soubor -> Nový [Ctrl]).
+* Zadání identifikátoru, buďto čárového kódu, nebo nově identifikátoru ISSN, ČNB.
+* V případě, že bylo v katalogu pomocí Vašeho Z39.50 nalezeno víc záznamů následuje výběr požadovaného záznamu.
+* Automatické načtení metadatového záznamu do formuláře skenovacího klienta + načtení náhledu obálky/toc (pokud obálka, nebo obsah ješte na obalkyknih.cz neexistuje, nebo jsou nekvalitní je důvod v skenování pokračovat).
+
+==Práce se skenovacím klientem==
+
+Po vyhledání záznamu zadejte rok, ročník a číslo uvedené na periodiku. Jako číslo je možné zadávat i text např. "Speciální vydání" apod.
+
+[[img-skenovaci-klient/novy-zaznam-periodikum.jpg]]
