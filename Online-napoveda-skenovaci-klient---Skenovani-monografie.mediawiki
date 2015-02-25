@@ -1,3 +1,29 @@
+Proces začíná založením nového záznamu (Soubor -> Nový [Ctrl + N]). Objeví se nové okno, do kterého zadáte:
+* Čárový kód záznamu, tj. jednoznačný identifikátor platný ve Vašem katalogu.
+* Od verze 0.20 máte možnost zadat další identifikátory, kterými jsou ISBN (v případě monografie), ISSN (v případě periodika), EAN (v případě CD/DVD), ČNB a OCLC.
 
-==Sekce v přípravě==
+[[img-skenovaci-klient/zalozit-novou-jednotku.png]]
 
+Při zakládání nového záznamu jsou od verze 0.20 k dispozici 2 záložky. Pomocí těchto záložek se volí, jestli se jedná o monografii (případně vícesvazkovou monografii), nebo periodikum. Tato stránka nápovědy je věnována skenování monografie.
+
+První volba ve výběru identifikátorů je standardně "Čárový kód". Při zadávání jiného identifikátoru formulář průběžně kontroluje vstup a pokud je rozeznán ISBN, EAN kód, příp. číslo ČNB, formulář se na to automaticky přizpůsobí.
+
+Po odeslání formuláře dojde k vyhledání dat pomocí Vašeho Z39.50 serveru, případně X-Serveru. V průběhu vyhledávání je v stavovém řádku zobrazena informace. Vyhledávání se může prodloužit na několik sekund až desítky sekund, buďte prosím trpělivý. Po úspešném vyhledání záznamu můžou nastat tyto situace:
+
+* Záznam podle zadaného identifikátoru nebyl nalezen. V takovém případě aplikace skenovacího klienta zobrazí hlášení.
+* Byl nalezen právě jeden záznam. V takovém případě budou informace o titulu, autorovi a identifikátory doplněny automaticky do formuláře skenovacího klienta.
+* Bylo nalezeno víc záznamů. V takovém případě se zobrazí samostatné okno s možností listování v nalezených záznamech (je na zvážení, jestli titul není vícesvazkovou monografií). Okno obsahuje výpis nalezených bibliografických záznamů v MARC formátu. Obsluha skenovacího klienta vybere vhodný záznam a výběr potvrdí. Informace z vybraného záznamu budou doplněny do formuláře skenovacího klienta.
+
+[[img-skenovaci-klient/vyber-metadatoveho-zaznamu.png]]
+
+Po výběru a úspěšném načtení nalezeného bibliografického záznamu, buďto automaticky, nebo s Vaši pomocí, bude automaticky načtena obálka/obsah ze serveru obálkyknih.cz. Pokud se na místě určeném pro obálku/obsah neobjeví žádný obrázek znamená to, že obálkyknih.cz daný titul neobsahují. Pokud se např. neobjeví obrázek náhledu na místě obsahu je vhodné tento obsah naskenovat. Obsahy jsou pro čtenáře důležité. Zvláště u knihoven bez volného výběru a pro čtenáře objednávajících přes webový katalog.
+
+[[img-skenovaci-klient/novy-zaznam-monografia-metadata.jpg]]
+
+'''Je nutné mít vyplněný "Název titulu" a alespoň jeden identifikátor.''' Pokud záznam nemá ISBN, ISSN, ČNB, OCLC, EAN ani URN:NBN, je vždy možné zadat jednoznačný identifikátor ve vašem systému (například systémové číslo), k tomuto identifikátoru se pak automaticky připojí sigla knihovny.
+
+Další fází je naskenovaní obálky, její ořezání, případné otočení a úprava a kontrastu, pokud je to nezbytné. 
+
+[[img-skenovaci-klient/novy-zaznam-monografia-skenovani.jpg]]
+
+Obdobně funguje taky skenování obsahu. Když je všechno naskenované a upravené je nutné vybrat zda požadujeme OCR zpracování obsahu. OCR zpracování nepožadujeme pokud obsah neobsahuje latinské znaky, nebo je obsah složitě formátovaný (složitá grafická úprava, nebo nestandardní typ písma). Pak už je možné odeslat data na obalkyknih.cz ke zpracování. Po skončení odesílání Vám bude pro kontrolu zobrazena zpracována obálka/obsah a je možné celý proces opakovat pro novou monografii (Soubor -> Nový [Ctrl + N]).
