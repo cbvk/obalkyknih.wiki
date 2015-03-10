@@ -1,3 +1,11 @@
+===Změny ve verzi 0.21 (opravné vydání):===
+
+* Oprava stahování metadat z X-Serveru.
+* Oprava aktualizace metadatového záznamu.
+* Možnost vypnout rozeznávání identifikátorů při zakládání záznamu.
+* Automatické vyplnění vlastního identifikátoru, pokud záznam nemá žádny jiný.
+
+
 ===Změny ve verzi 0.20:===
 
 * Možnost vyhledávat podle dalších identifikátorů např. ISBN, ISSN, nebo ČNB.
