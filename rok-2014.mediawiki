@@ -6,8 +6,9 @@
 ==OKCZ API v3.1==
 
 ===Koncept části projektu - vícesvazková díla a periodika===
-* [http://www.obalkyknih.cz/doc/Koncept_API_OKCZ_3.1_vicesvazkova_dila.pdf Obálky knih.cz - Koncept - Vícesvazková díla a periodika]
 
+* [http://www.obalkyknih.cz/doc/Koncept_API_OKCZ_3.1_vicesvazkova_dila.pdf Obálky knih.cz - Koncept - Vícesvazková díla a periodika]
+* [[Koncept - zpracování naskenovaných obsahů| Koncept - zpracování naskenovaných obsahů]]
 
 ===Dokumentace části - Vícesvazková díla a periodika===
 
