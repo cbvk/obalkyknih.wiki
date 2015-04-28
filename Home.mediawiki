@@ -20,8 +20,8 @@ Documentation for library integrators:
 * [http://www.obalkyknih.cz/doc/Dokumentace_API_OKCZ_3.0.pdf Integration manual - API v3.0]
 * [http://www.obalkyknih.cz/doc/Dokumentace_API_OKCZ_3.0_aleph.pdf Integration manual - Aleph - oficial]
 
-* [http://www.obalkyknih.cz/doc/implemntace_aleph_osu.cz/obalky_knih_30_aleph-knihovna.osu.cz.pdf Integration manual library osu.cz - Aleph 22]
-* [http://www.obalkyknih.cz/doc/implemntace_aleph_osu.cz/obalky_knih_30_aleph_balicek_20150427.tar Installation scripts + images osu.cz - Aleph 22]
+* [http://www.obalkyknih.cz/doc/implemntace_aleph_osu.cz/obalky_knih_30_aleph-knihovna.osu.cz.pdf Integration manual library - osu.cz - Aleph 22]
+* [http://www.obalkyknih.cz/doc/implemntace_aleph_osu.cz/obalky_knih_30_aleph_balicek_20150427.tar Installation scripts + images - osu.cz - Aleph 22]
 
 Links:
 * [https://github.com/moravianlibrary/ObalkyKnih-scanner Scanning client (covers, contents) for obalkyknih.cz]
