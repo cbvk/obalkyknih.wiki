@@ -41,3 +41,4 @@
 * [[Presun_obalek_v_puvodni_velikosti_z_DB_na_souborovy_system| Přesun obálek v původní velikosti z DB na souborový systém]]
 * [[Dohrání obálek ve velikosti ICON| Dohrání obálek ve velikosti ICON]]
 * [[Nastavení iptables| Nastavení iptables]]
+* [[Testování komunikace mezi FE a BE| Testování komunikace mezi FE a BE]]
