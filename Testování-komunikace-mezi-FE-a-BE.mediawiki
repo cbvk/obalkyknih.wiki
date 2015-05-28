@@ -5,9 +5,11 @@ http://www.obalkyknih.cz/api/books?books=[{"bibinfo":{"isbn":"xxx","nbn":"yyy","
 </pre>
 
 Pro lepší přehled ve výstupu je možné použít [http://jsonformatter.curiousconcept.com/]
+
 Nástroj pro případné URL encode/decode [http://meyerweb.com/eric/tools/dencoder/]
 
-===Komunikace mezi FE a knihovním systémem případně sken. klientem===
+
+===Komunikace mezi FE a knihovním systémem, případně skenovacím klientem===
 
 <pre>
 http://cache.obalkyknih.cz/api/books?multi=[{"isbn":"xxx","nbn":"yyy","oclc":"zzz"}]&pretty=1
