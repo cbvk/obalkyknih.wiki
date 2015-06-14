@@ -1,3 +1,9 @@
+===Změny ve verzi 0.23:===
+
+* Při skenování části monografie / periodika možnost rychlého návratu na 1. záložku.
+* Bugfix známých problemů.
+
+
 ===Změny ve verzi 0.22 (RDA):===
 
 * Datum vydání se přebírá prioritně z podpole 264c (RDA) a dále z podpole 260c (AACR2)
