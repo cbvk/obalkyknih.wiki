@@ -1,0 +1,75 @@
+==Resource Sync==
+
+- špecifikácia štandardizovaná ako ANSI/NISO Z39.99-2014
+
+Zameriava sa na synchronizáciu zdrojov, ktoré sú priebežne vytvárané, upravované a vymazávané. 
+Zdroj(resource) má svoju URI adresu.
+
+Špecifikácia uvádza spôsoby ako implementovať možnosti, ktoré poskytuje server aby umožnil 
+vzdialeným systémom (klientom) udržiavať svoje zdroje v aktuálnom stave.
+
+'''3 možnosti ako by mohla prebiehať synchronizácia:'''
+* Publish Inventory - server pošle klientovi všetky zdroje v aktuálnom stave, podľa čoho si sám vyhľadá zmeny
+* Publish Changes - server pošle klientovi všetky zmeny v zdrojoch v zadanom časovom intervale
+* Notify Changes - server pošle klientovi zmenu hneď ako nastane
+	
+'''3 požiadavky z pohľadu klienta:'''
+* Baseline Synchronization - inicializačná synchronizácia, kde server pošle informácie o všetkých zdrojoch 
+* Incremental Synchronization - postupná synchronizácia, kde server posiela zoznamy zmien
+* Audit - verifikácia, či klient má všetky zdroje zosynchronizované.
+
+Výmena údajov prebieha pomocou XML, ktorých štruktúra je rozšírením sitemap.
+
+Resource Sync uvádza nasledovné typy dokumentov, ktoré može server poskytovať:
+
+CapabilityList * v tomto xml sa nachádzajú url adresy na všetky ostatné dokumenty, ktoré server poskytuje.
+ResourceList * v tomto xml sa nachádzajú url adresy na všetky zdroje, kde sa dajú nájsť v aktuálnom stave.
+ChangeList * v tomto xml sa nachádzajú iba zdroje, ktoré sa v zadanom časovom intervale zmenili, napríklad ak zdroj pribudol, zmenil sa alebo bol vymazaný.
+ResourceDump * v tomto xml sa nachádza odkaz na .zip súbor, v ktorom sa nachádzajú všetky zdroje spolu s dátami o tomto zdroji. 
+		* výhoda oproti ResourceList-u je, že klient, ktorý by mal k dispozícii ResourceList musí postupne žiadať dáta podľa všetkých URI, ktoré dostal. V ResourceDump dostane zip, kde sa dáta už nachádzajú.
+ChangeDump* podobne ako ResourceDump, ale nachádzajú sa v ňom iba zdroje, ktoré sa zmenili v zadanom časovom intervale.
+
+
+
+===Implementácia===
+3 projekty (všetky v Python-e):
+* resync (https://github.com/resync/resync) - dve strany (server a klient), k dispozícii sú iba možnosti ako vytvoriť z nami vybraných zdrojov xml súbor a na druhej strane tento súbor spracoval
+* resourcesync_push (https://github.com/resync/resourcesync_push) - zamerané na notifikácie
+* resync-simulator (https://github.com/resync/resync-simulator)* simulátor, v ktorom je možné prezerať si vygenerované zdroje, ktoré sa v priebehu času menia, k dispozícií sú CapabilityList, ResourceList, ChangeList (všetky v XML)		
+
+
+===Library usage:	===
+	
+'''Typical library use in a source (create and output a Resource List):'''
+
+<pre>
+from resync import Resource,ResourceList
+rl = ResourceList()
+rl.add( Resource('http://example.com/res1', lastmod='2013-01-01') )
+rl.add( Resource('http://example.com/res2', lastmod='2013-01-02') )
+print rl.as_xml()
+</pre>
+		
+'''Typical library use in a destination (get and examine a Capability List):'''
+
+<pre>
+from resync import CapabilityList
+# Read Capability List and show supported capabilities
+cl = CapabilityList()
+cl.read("https://raw.github.com/resync/resync/0.6/resync/test/testdata/examples_from_spec/resourcesync_ex_2_6.xml")
+for resource in cl:
+    print "supports %s (at %s)" % (resource.capability,resource.uri)	
+</pre>
+
+Výhody:
+* univerzálne použitie
+* podpora dump synchronizácie
+
+Nevýhody:
+* biedna implementácia, ani example nefunguje poriadne
+* slabá dokumentácia k implementácii (iba princípy ako by to mohlo byť)
+	
+Zhodnotenie:
+* ResourceSync je viac zameraný na vytvorenie štandardu ako vytvorenie dôkladnej implementácie
+* Implementácia nie je dokončená a viac menej nepoužiteľná
+* Implementácia poskytuje síce možnosť vytvárať xml súbory zo zdrojov a tie na strane klienta aj čítať, ale bolo by vhodnejšie ak by zahŕňala aj možnosť dopytovať sa na zdroje podľa vybraných kritérií.
