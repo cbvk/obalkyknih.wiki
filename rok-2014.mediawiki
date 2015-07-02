@@ -15,6 +15,7 @@
 * [[Dokumentace části vícesvazkových děl a periodik - Vkládací API| Dokumentace části vícesvazkových děl a periodik - Vkládací API]]
 * [[Online-napoveda-skenovaci-klient|Nápověda - skenovací klient]]
 * [[ResourceSync-pruzkum|ResourceSync - průzkum]]
+* [[Aktualizace MongoDb na v3.0|Aktualizace MongoDb na v3.0]]
 
 ==OKCZ API v3.0==
 
