@@ -46,7 +46,7 @@ alebo
 * Je možné to spraviť aj na vzdialené mongodb s ip IPADRESA a port PORT, je potrebné označiť aj importovaný ADRESAR (presne ten istý, ktorý sme vyexportovali v 1. kroku)
 <pre>mongorestore /h IPADRESA /port PORT ADRESAR</pre>
 
-===Premenovanie databázy z 'test' na 'okcz_db', priamo pri importovaní to síce v dokumentácii spomenuté majú, ale použiť to nešlo
+Premenovanie databázy z 'test' na 'okcz_db', priamo pri importovaní to síce v dokumentácii spomenuté majú, ale použiť to nešlo
 <pre>
 db.copyDatabase("test", "okcz_db")
 use test
