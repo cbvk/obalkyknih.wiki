@@ -1,0 +1,55 @@
+==Aktualizácia MongoDB z verzie 2.6 na 3.0.4==
+
+===Rozbehnutie MongoDB 3.0.4 (linux):===
+
+'''1. Stiahnuť MongoDB do požadovaného adresára:'''
+	<pre>curl -O https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-3.0.4.tgz</pre>
+	alebo
+	<pre>Stiahnuť https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-3.0.4.tgz vo webovom prehliadači.</pre>
+	
+'''2. Rozbaliť archív:'''
+<pre>tar -zxvf mongodb-linux-x86_64-3.0.4.tgz</pre>
+alebo
+<pre>Rozbaliť v prieskumníku.</pre>
+	
+'''3. Premenovať vytvorený adresár na "mongodb"'''
+
+'''4. Vytvoriť adresár pre ukladanie databázy, kde NAZOV je ľubovoľný názov zložky pre databázu:'''
+<pre>sudo mkdir -p /NAZOV/db </pre>
+	
+'''5. Presunieme sa do adresára "mongodb"'''
+<pre>cd mongodb</pre>
+
+'''6. Spustíme mongod, pricom ak by sme nezadali svoj port, default je 27017 a ak by sme nezadali dbpath, default je /data/db'''
+<pre>sudo ./mongod --port PORT --dbpath /NAZOV/db --storageEngine wiredTiger</pre>
+	
+===Pripojenie k MongoDB 3.0.4 (lokálne):===
+
+'''1. Je potrebné zadať port, ak mongodb nebeží na defaultnom porte 27017'''
+<pre>./mongo --port 27020</pre>
+
+===Pripojenie k MongoDB 3.0.4 (z iného pc):===
+
+'''1. Na linuxe, kde beží mongodb je potrebné zistiť ip adresu:'''
+<pre>/sbin/ifconfig</pre>
+
+'''2. Je potrebné zadať ip adresu a aj port, ak mongodb nebeží na defaultnom porte 27017'''
+<pre>./mongo --host IPADRESA --port PORT</pre>
+
+===Prenos dát z MongoDB 2.6 na MongoDB 3.0.4:===
+
+'''1. Exportovanie dát z MongoDB 2.6'''
+* V zložke /bin, kde sa nachádza mongodb 2.6 zadáme príkaz, kde ADRESAR je názov adresára, v ktorom sa budu nachádzať exportované dáta
+<pre>mongodump --out ADRESAR</pre>
+
+'''2. Importovanie dát do MongoDB 3.0'''
+* Je možné to spraviť aj na vzdialené mongodb s ip IPADRESA a port PORT, je potrebné označiť aj importovaný ADRESAR (presne ten istý, ktorý sme vyexportovali v 1. kroku)
+<pre>mongorestore /h IPADRESA /port PORT ADRESAR</pre>
+
+===Premenovanie databázy z 'test' na 'okcz_db', priamo pri importovaní to síce v dokumentácii spomenuté majú, ale použiť to nešlo
+<pre>
+db.copyDatabase("test", "okcz_db")
+use test
+db.dropDatabase()
+use okcz_db
+</pre>
