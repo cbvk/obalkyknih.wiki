@@ -7,7 +7,7 @@ CALL refreshFE ( book_id );
 kde book_id je konkrétní ID záznamu z tabulky book. Návratová hodnota je číselná hodnota primárního klíče první synchronizační žádosti v tabulce fe_sync. Nekladná, nebo prázdá hodnota = problém.
 
 
-== Uložena procedura ===
+== Uložena procedura ==
 
 <pre>
 DROP PROCEDURE IF EXISTS refreshFE;
