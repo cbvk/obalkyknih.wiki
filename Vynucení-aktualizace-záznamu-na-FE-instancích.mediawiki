@@ -1,0 +1,66 @@
+== Použití ==
+
+V prostředí MySQL serveru zavolat proceduru:
+<pre>
+CALL refreshFE ( book_id );
+</pre>
+kde book_id je konkrétní ID záznamu z tabulky book. Návratová hodnota je číselná hodnota primárního klíče první synchronizační žádosti v tabulce fe_sync. Nekladná, nebo prázdá hodnota = problém.
+
+
+== Uložena procedura ===
+
+<pre>
+DROP PROCEDURE IF EXISTS refreshFE;
+
+DELIMITER //
+
+CREATE PROCEDURE refreshFE (IN bookid INT(10) )
+
+BEGIN
+
+   DECLARE id_remove MEDIUMINT(8);
+   DECLARE id_book_id MEDIUMINT(8);
+   DECLARE id_sync1 INT(10);
+   DECLARE id_sync2 INT(10);
+
+	# Dohledat parametr remove (pripadne zalozit)
+    SELECT NULL INTO @id_remove
+    ;
+	SELECT id INTO @id_remove
+	  FROM fe_sync_param
+	 WHERE param_name = 'remove'
+	   AND param_value = 'true'
+	;
+	IF @id_remove IS NULL THEN
+		INSERT INTO fe_sync_param (`param_name`,`param_value`) VALUES ('remove','true');
+		SELECT LAST_INSERT_ID() INTO @id_remove;
+	END IF;
+    
+    # Dohledat parametr book_id (pripadne zalozit)
+    SELECT NULL INTO @id_book_id
+    ;
+	SELECT id INTO @id_book_id
+	  FROM fe_sync_param
+	 WHERE param_name = 'book_id'
+	   AND param_value = bookid
+	;
+	IF @id_book_id IS NULL THEN
+		INSERT INTO fe_sync_param (`param_name`,`param_value`) VALUES ('book_id',bookid);
+		SELECT LAST_INSERT_ID() INTO @id_book_id;
+	END IF;
+    
+    # Pridat synchronizacni udalosti pro FE1 a FE2
+    INSERT INTO `fe_sync` (`fe_instance`,`fe_sync_type`,`flag_synced`,`retry_date`,`retry_count`) VALUES (1,1,0,NOW(),0);
+    SELECT LAST_INSERT_ID() INTO @id_sync1;
+    INSERT INTO `fe_sync` (`fe_instance`,`fe_sync_type`,`flag_synced`,`retry_date`,`retry_count`) VALUES (2,1,0,NOW(),0);
+    SELECT LAST_INSERT_ID() INTO @id_sync2;
+    
+    # Prirazeni synchronizacni udalosti parametry
+    INSERT INTO `fe_sync2param` (`id_sync`,`id_sync_param`) VALUES (@id_sync1, @id_remove), (@id_sync1, @id_book_id), (@id_sync2, @id_remove), (@id_sync2, @id_book_id);
+    
+    SELECT @id_sync1;
+
+END; //
+
+DELIMITER ;
+</pre>
