@@ -16,6 +16,7 @@
 * [[Online-napoveda-skenovaci-klient|Nápověda - skenovací klient]]
 * [[ResourceSync-pruzkum|ResourceSync - průzkum]]
 * [[Aktualizace MongoDb na v3.0|Aktualizace MongoDb na v3.0]]
+* [[Vynucení aktualizace záznamu na FE instancích|Vynucení aktualizace záznamu na FE instancích]]
 
 ==OKCZ API v3.0==
 
