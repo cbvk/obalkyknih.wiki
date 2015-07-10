@@ -31,6 +31,7 @@ BEGIN
 	 WHERE param_name = 'remove'
 	   AND param_value = 'true'
 	;
+    
 	IF @id_remove IS NULL THEN
 		INSERT INTO fe_sync_param (`param_name`,`param_value`) VALUES ('remove','true');
 		SELECT LAST_INSERT_ID() INTO @id_remove;
@@ -54,11 +55,11 @@ BEGIN
     SELECT LAST_INSERT_ID() INTO @id_sync1;
     INSERT INTO `fe_sync` (`fe_instance`,`fe_sync_type`,`flag_synced`,`retry_date`,`retry_count`) VALUES (2,1,0,NOW(),0);
     SELECT LAST_INSERT_ID() INTO @id_sync2;
-    
+	
     # Prirazeni synchronizacni udalosti parametry
     INSERT INTO `fe_sync2param` (`id_sync`,`id_sync_param`) VALUES (@id_sync1, @id_remove), (@id_sync1, @id_book_id), (@id_sync2, @id_remove), (@id_sync2, @id_book_id);
     
-    SELECT @id_sync1;
+    SELECT @id_sync1 AS id_sync_fe1, @id_sync2 AS id_sync_fe2;
 
 END; //
 
