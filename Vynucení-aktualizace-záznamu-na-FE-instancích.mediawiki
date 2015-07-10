@@ -2,7 +2,7 @@
 
 V prostředí MySQL serveru zavolat proceduru:
 <pre>
-CALL refreshFE ( book_id );
+CALL `obalky`.refreshFE ( book_id );
 </pre>
 kde book_id je konkrétní ID záznamu z tabulky book. Návratová hodnota je číselná hodnota primárního klíče první synchronizační žádosti v tabulce fe_sync. Nekladná, nebo prázdá hodnota = problém.
 
