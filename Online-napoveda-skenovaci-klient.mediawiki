@@ -1,3 +1,11 @@
+===Změny ve verzi 0.24:===
+
+* Automatická korekce vstupních dat pole ISBN/ISSN a rok vydání:
+** Z roku vydání a ISBN/ISSN jsou automaticky odstraňovány závorky a je vyžadováno vkládání "bezproblémových dat" tj. dat, které projdou validací a neobsahují upozornění (pole nejsou označena červeným výkřičníkem).
+** O odstraňování závorek se dřívě staral pouze backend server architektury OKCZ a děla se bez vědomí obsluhy skenovacího klienta. Od verze v0.24 už bude obsluha o takovýchto úpravách vědět a bude úpravy složitějších vstupních dat i provádět.
+* Bugfix známých problemů.
+
+
 ===Změny ve verzi 0.23:===
 
 * Při skenování části monografie / periodika možnost rychlého návratu na 1. záložku.
