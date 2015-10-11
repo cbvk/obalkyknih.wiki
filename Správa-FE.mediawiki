@@ -1,0 +1,9 @@
+=== MongoDB shrink ===
+
+<pre>
+root@obalkyfront:~# su - okcz
+okcz@obalkyfront:~$ ./mongodb-linux-x86_64-2.4.8/bin/mongo
+> db.okcz.remove()
+> db.cover.remove()
+> db.repairDatabase()
+</pre>
