@@ -45,3 +45,4 @@
 * [[Dohrání obálek ve velikosti ICON| Dohrání obálek ve velikosti ICON]]
 * [[Nastavení iptables| Nastavení iptables]]
 * [[Testování komunikace mezi FE a BE| Testování komunikace mezi FE a BE]]
+* [[Správa FE| Správa FE]]
