@@ -2,4 +2,5 @@
 
 * [[Online-napoveda-skenovaci-klient|Nápověda - skenovací klient]]
 * [[ResourceSync-pruzkum|ResourceSync - průzkum]]
+* [[Aktualizace OpenSSL a GCC pro MongoDB v3.0|Aktualizace OpenSSL a GCC pro MongoDB v3.0]]
 * [[Aktualizace MongoDb na v3.0|Aktualizace MongoDb na v3.0]]
