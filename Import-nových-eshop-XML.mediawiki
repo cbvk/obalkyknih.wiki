@@ -117,6 +117,7 @@ media->save_to(product) saving http://flexibooks.cz/fotocache/bigorig/Nakladatel
 
 # pocas plneni se na konci radku vypisuje ID produktu; takto je mozne overit co se naplnilo pod danym produktem
 SELECT * FROM obalky.product WHERE id=601418939
+</pre>
 
 ===Ostrý import===
 
