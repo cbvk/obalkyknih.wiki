@@ -17,6 +17,7 @@
 * [[ResourceSync-pruzkum|ResourceSync - průzkum]]
 * [[Aktualizace MongoDb na v3.0|Aktualizace MongoDb na v3.0]]
 * [[Vynucení aktualizace záznamu na FE instancích|Vynucení aktualizace záznamu na FE instancích]]
+* [[Import nových eshop XML|Import nových eshop XML]]
 
 ==OKCZ API v3.0==
 
