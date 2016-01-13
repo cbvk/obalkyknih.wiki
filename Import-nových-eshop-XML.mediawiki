@@ -124,6 +124,8 @@ SELECT * FROM obalky.product WHERE id=601418939
 Pro naplnění všech položek v XML je potřeba proměnnou OBALKY_ESHOP_ITEMS vymazat
 
 <pre>
-unset OBALKY_ESHOP_ITEMS
-perl -w crawler.pl today
+# export OBALKY_ESHOP=7027
+# unset OBALKY_ESHOP_ITEMS
+# rm /opt/obalky/.crawler/7027.str
+# perl -w crawler.pl today
 </pre>
