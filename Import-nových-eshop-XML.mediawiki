@@ -97,6 +97,7 @@ pocet položek, které chceme pokusně naplnit
 # export OBALKY_ESHOP_ITEMS=10
 
 spustit import (a kouknout se do DB na výsledek; SELECT * FROM product WHERE eshop=7027)
+# cd /opt/obalky/bin/
 # perl -w crawler.pl today
 
 pokud se bude importovat spouštět opakovaně, je potřeba promazat dočasnou paměť (jinak by se opakovaně plnilo až po uplynutí 30 dnů)
@@ -124,6 +125,7 @@ SELECT * FROM obalky.product WHERE id=601418939
 Pro naplnění všech položek v XML je potřeba proměnnou OBALKY_ESHOP_ITEMS vymazat
 
 <pre>
+# cd /opt/obalky/bin/
 # export OBALKY_ESHOP=7027
 # unset OBALKY_ESHOP_ITEMS
 # rm /opt/obalky/.crawler/7027.str
