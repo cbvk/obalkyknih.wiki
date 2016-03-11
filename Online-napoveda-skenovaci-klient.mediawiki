@@ -1,3 +1,16 @@
+===Změny ve verzi 0.28:===
+
+* Možnost ukládat naskenované obrázky do vlastního adresáře (2. záložka nastavení 'přizpůsobení').
+* V názvu souboru naskenovaných obálek a obsahů se vyskytují identifikátory v tomto pořadí isbn, issn, ean, čnb, oclc, nebo vlastný identifikátor. Podle toho, který se u skenované kliny/periodika vyskytuje první.
+* Bugfix známých problémů.
+
+
+===Změny ve verzi 0.27:===
+
+* Rozšířena podpora skenerů. Nová záložka nastavení 'kompatibilita' skenování.
+* Možnost ukládat naskenované obrázky do složky aplikace sken. klienta.
+
+
 ===Změny ve verzi 0.24:===
 
 * Automatická korekce vstupních dat pole ISBN/ISSN a rok vydání:
