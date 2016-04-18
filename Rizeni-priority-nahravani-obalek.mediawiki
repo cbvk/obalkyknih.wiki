@@ -1,0 +1,31 @@
+== Priorita nahrávání obálek ==
+
+Projekt Obálky knih.cz agreguje víc zdrojů (knižní eshopy, skenovací klient, další zdroje). Skenovací klient poskytuje obrázky ve vysokém rozlíšení, eshopy na druhou stranu v nízkém rozlišení postačující pro daný eshop. Je vhodné, aby obrázky ze zdrojů poskytující obrázky v nižším rozlišení nebyly schopné přepsat obálky ve vyšším rozlišení.
+
+'''Vazba metadatového záznamu na obálky:'''
+* Tabulka '''book''' obsahuje metadatové záznamy titulů (knih).
+* Tabulka '''cover''' obsahuje záznamy obálek. Jeden metadatový záznam titulu obsahuje vazbu na právě jeden záznam obálky.
+* Tabulka '''product''' obsahuje záznamy, které se podobají metadatovému záznamu. Jsou to záznamy zdroje a jeden product vede na jeden book. Na jeden book může odkazovat více produktů. Jeden produkt odkazuje na právě jeden obrázek = sklizený obrázek.
+
+'''Workflow:'''
+* Script pro sklízení stahuje (nebo v případě skenovacího klienta jsou poskytnuty), obrázky. Dohledá se, jestli už titul v tabulce product neexistuje, na základě čeho se buďto použije, nebo vytvoří nový. Zároveň je k záznamu připojen záznam z tabulky cover (co je sklizená obálka).
+* Dohledá se, jestli už záznam v tabulce book se stejnými identifikátory neexistuje. Pokud ne vytvoří se.
+* Dále je nutné rozhodnout, která z obálek spojených se záznamem product bude ta nejlepší a bude poskytována všem knihovnám pomocí dotazovacího API OKCZ. Spojené záznamy z tabulky product nejsou zveřejňovány a jsou zobrazeny pouze na stránce detailu titulu na www.obalkyknih.cz. Pro toto rozhodování se právě používá priorita zdrojů.
+
+'''Priorita zdrojů:'''
+* Je definována sloupcem '''priority''' v tabulce '''eshop'''. Tabulka eshop je seznam sklzených zdrojů a obsahuje i položku skenovacího klienta (jako zroj je vedena společně s zdrojem "Upload" = upload z webové stránky projektu Obálky knih.cz).
+<pre>
++------+-----------------+----------+
+| id   | name            | priority |
++------+-----------------+----------+
+|  109 | Upload          |     9999 |
++------+-----------------+----------+
+<pre/>
+
+* Standardní hodnota priority je 0, a vyšší číslo znamená vyšší priorita. Upload pomocí webu obálek knih.cz a skenovacím klientem s ID=109 má nastavenou vysokou prioritou.<br/>
+
+=== Pravidla ===
+
+* Zdroj s nižší prioritou nemůže přepsat obálku zdroje s vyšší prioritou.
+* Pokud mají zdroje stejnou prioritu, bude k záznamu book přiřazen obálka s vyšším rozlišením.
+* V případě zdroje ID=109 (skenovací klient a web obálek knih.cz) bude obálka přepsána vždy. Je tomu tak, aby bylo možné skenovacím klientom kdykoliv přeskenovat obálku (např. vadnou) a původní obálky může mít např. i vyšší rozlišení.
