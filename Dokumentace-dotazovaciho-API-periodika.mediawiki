@@ -1,4 +1,4 @@
-===[ Dotazování na metadata periodik ]===
+=== Dotazování na metadata periodik ===
 
 API OKCZ verze 3.1 (od roku 2015) umožňuje dotazování na části monografie/číslo periodik. Slouží k tomu parametry:
 
@@ -72,7 +72,7 @@ http://cache.obalkyknih.cz/api/books?multi=[{"isbn":"0322-9629","part_note":"R.2
 </pre>
 
 
-===[ Dotazování na obálky periodik ]===
+=== Dotazování na obálky periodik ===
 
 V případě dotazu na souborný záznam se situace nemění. Bude poskytnut náhled obálky:
 * V případě periodika obálky nejaktuálnějšího čísla (ne posledně skenovaného, ale nejaktuálnějšího podle informací o vydání),
@@ -115,7 +115,7 @@ Výsledky při dotazu na část monografie/číslo periodika:
 * V případe dotazu na rozsah čísel periodika (svázaný ročník), bude vrácena první existující obálka v rozsahu (tím je zaručeno, že při dalším skenování bude vrácena stejná obálka na stejný dotaz).
 
 
-===[ Dotazování na TOC periodik ]===
+=== Dotazování na TOC periodik ===
 
 V případě dotazu na souborný záznam se situace nemění. Bude poskytnut náhled obsahu:
 * V případě periodika obsah nejaktuálnějšího čísla (ne posledně skenovaného, ale nejaktuálnějšího podle informací o vydání),
