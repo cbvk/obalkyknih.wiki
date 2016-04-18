@@ -8,9 +8,10 @@ API OKCZ verze 3.1 (od roku 2015) umožňuje vkládání a dotazování na čás
 * '''part_volume''' – Ročník vydání periodika. Nepoužívá se u monografie.
 * '''part_note''' – Textová identifikace části monografie. V případě skenovacího klienta se nepoužívá. Používá se hlavně u dotazovacího API.
 
-Bližší informace na wiki stránce věnující se dotazovacímu API [[Dokumentace-dotazovaciho-API-periodika|Dokumentace rozšíření dotazovacího API o obálky periodik]].
+Bližší informace na wiki stránce věnující se dotazovacímu API<br/>
+[[Dokumentace-dotazovaciho-API-periodika|Dokumentace rozšíření dotazovacího API o obálky periodik]].
 
 Vkládací API používá skenovací klient, který nepoužívá parametr '''part_note'''. Místo něj požaduje po uživateli vložení identifikace rok/ročník/číslo v případě periodika, případně i název části v případě části monografie.
 
-Vkládací API udělá tu samou normalizaci jako v případě dotazovacího API a výsledek uloží do DB sloupců tabulky book (sloupce part_no, part_name, part_year, part_volume) a původní identifikátory před normalzací se uloží do protějšků těchto sloupců s předponou '''orig_'''.
+Vkládací API udělá tu samou normalizaci jako v případě dotazovacího API a výsledek uloží do DB sloupců tabulky book (sloupce '''part_no, part_name, part_year, part_volume''') a původní identifikátory před normalzací se uloží do protějšků těchto sloupců s předponou '''orig_'''.
 
