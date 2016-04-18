@@ -1,6 +1,16 @@
 ==OKCZ API v3.2==
 
 * [[Online-napoveda-skenovaci-klient|Nápověda - skenovací klient]]
+* [[Dokumentace-dotazovaciho-API-periodika|Dokumentace rozšíření dotazovacího API o obálky periodik]]
+* [http://obalkyknih.cz/doc/Dokumentace_API_OKCZ_3.1.pdf|Aktuální dokumentace OKCZ API]
+
+
+==Nápověda správce==
+
+* [[Dokumentace-vkladaci-API-periodika|Dokumentace rozšíření vkládacího API o obálky periodik]]
+* [[Rizeni-priority-nahravani-obalek|Dokumentace řízení priority při nahrávání obálek]]
+* [[Odstraneni-zavislosti-permalink|Odstranění závislosti na permalink]]
+* [[Udrzba-databaze-OKCZ-nevyuzite-obalky|Údržba databáze OKCZ - pročištění nevyužitých dat]]
 * [[ResourceSync-pruzkum|ResourceSync - průzkum]]
 * [[Aktualizace OpenSSL a GCC pro MongoDB v3.0|Aktualizace OpenSSL a GCC pro MongoDB v3.0]]
 * [[Aktualizace MongoDb na v3.0|Aktualizace MongoDb na v3.0]]
