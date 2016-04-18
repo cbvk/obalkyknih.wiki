@@ -16,16 +16,17 @@ http://cache.obalkyknih.cz/api/books?multi=[{"isbn":"0322-9629","part_year":"rok
 
 Pravidla při dotazování na části monografie a periodik:
 
-Na části monografie se dotazuje pomocí kombinace dodatečných parametrů part_no (číslo části MARC21 podpole 245n) + part_name (název části MARC21 podpole 245p). Je povinný pouze jeden z těchto parametrů. Uvádí se data tak jak jsou obsažena v katalogu knihovny tj. normalizace na straně knihovního IS není nutná.
+'''Na části monografie''' se dotazuje pomocí kombinace dodatečných parametrů part_no (číslo části MARC21 podpole 245n) + part_name (název části MARC21 podpole 245p). Je povinný pouze jeden z těchto parametrů. Uvádí se data tak jak jsou obsažena v katalogu knihovny tj. normalizace na straně knihovního IS není nutná.
 
-Na číslo periodika se dotazujeme pomocí kombinace dodatečných parametrů part_no + part_year + part_volume. Je povinná kombinace buďto part_no + part_year, nebo part_no + part_volume, ale doporučuje se dotazovat pomocí všech dostupných identifikátorů.  Uvádí se data tak jak jsou obsažena v katalogu knihovny tj. normalizace na straně knihovního IS není nutná.
+'''Na číslo periodika''' se dotazujeme pomocí kombinace dodatečných parametrů part_no + part_year + part_volume. Je povinná kombinace buďto part_no + part_year, nebo part_no + part_volume, ale doporučuje se dotazovat pomocí všech dostupných identifikátorů.  Uvádí se data tak jak jsou obsažena v katalogu knihovny tj. normalizace na straně knihovního IS není nutná.
 
-Pokud knihovní IS neobsahuje výše uvedené parametry odděleně, ale obsahuje je v textové podobě zapsané při katalogizaci, je možné uvádět i tento text/poznámku jako parametr part_note. Cílem není 100% shoda, to bohužel pomocí automatických procesů není možné. Cílem je zacílení na nejčastěji vyskytující se vzory. Zavedením parametru part_note se stává funkčnost API 3.1 nasaditelná pro široké spektrum knihovních IS.
+'''Pokud knihovní IS neobsahuje výše uvedené parametry odděleně''', ale obsahuje je v textové podobě zapsané při katalogizaci, je možné uvádět i tento text/poznámku jako parametr part_note. Cílem není 100% shoda, to bohužel pomocí automatických procesů není možné. Cílem je zacílení na nejčastěji vyskytující se vzory. Zavedením parametru part_note se stává funkčnost API 3.1 nasaditelná pro široké spektrum knihovních IS.
 
 '''Příklady:'''
 
 * Řetězec „2010, roč. 47, č. 1“ bude pomocí API rozeznáno jako rok:2010, ročník:47, číslo:1
 * Řetězec „2013 (Roč. 50): 20 + přílohy“ bude pomocí API rozeznáno jako rok:2013, ročník:50, číslo:20
+* Řetězec „leden 2013 + CD“ bude pomocí API rozeznáno jako rok:2013, číslo:1
 * apod.
 
 '''V případě, že se dotazujeme na číslo monografie/periodika, které nebylo ještě skenováno,'''<br/> bude nám poskytnut prázdný záznam, identifikovaný pomocí příznaku flag_bare_record = 1.
