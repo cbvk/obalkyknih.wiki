@@ -20,7 +20,7 @@ Projekt Obálky knih.cz agreguje víc zdrojů (knižní eshopy, skenovací klien
 +------+-----------------+----------+
 |  109 | Upload          |     9999 |
 +------+-----------------+----------+
-<pre/>
+</pre>
 
 * Standardní hodnota priority je 0, a vyšší číslo znamená vyšší priorita. Upload pomocí webu obálek knih.cz a skenovacím klientem s ID=109 má nastavenou vysokou prioritou.<br/>
 
