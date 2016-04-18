@@ -1,4 +1,4 @@
-==OKCZ API v3.2==
+==OKCZ API v3.1==
 
 * [[Online-napoveda-skenovaci-klient|Nápověda - skenovací klient]]
 * [[Dokumentace-dotazovaciho-API-periodika|Dokumentace rozšíření dotazovacího API o obálky periodik]]
