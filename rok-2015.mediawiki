@@ -2,7 +2,7 @@
 
 * [[Online-napoveda-skenovaci-klient|Nápověda - skenovací klient]]
 * [[Dokumentace-dotazovaciho-API-periodika|Dokumentace rozšíření dotazovacího API o obálky periodik]]
-* [http://obalkyknih.cz/doc/Dokumentace_API_OKCZ_3.1.pdf|Aktuální dokumentace OKCZ API]
+* [http://obalkyknih.cz/doc/Dokumentace_API_OKCZ_3.1.pdf Aktuální dokumentace OKCZ API]
 
 
 ==Nápověda správce==
