@@ -1,0 +1,19 @@
+== Permalink ==
+
+'''Tento článek se týká pouze API v2. U nového API v3.x používaného od roku 2014 nebyl parmalink nikdy potřebný.'''
+
+Používá se v dotazu na metadata a slouží pro identifikaci titulu konkrétní knihovny. Toto vyhledávání není dnes používáno a v minulosti způsobovalo problémy. Parametr permalink byl v dotazu povinný. Dnes je úplně odstraněn. Může být nadále jako parametr v URL dotazu používán (z důvodu zpětné kompatibility), ale mezi jeho vyjmenováním, nebo ne není rozdíl.
+
+
+=== Původní dotaz na metadata ===
+
+<pre>
+http://www.obalkyknih.cz/api/books?books=[{"permalink":"http://www.knihovna.cz/kniha","bibinfo":{"isbn":"9788086573526"}}]
+</pre>
+
+
+=== Možný formát dotazu (nový) ===
+
+<pre>
+http://www.obalkyknih.cz/api/books?books=[{"bibinfo":{"isbn":"9788086573526"}}]
+</pre>
