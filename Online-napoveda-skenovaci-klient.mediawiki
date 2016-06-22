@@ -1,3 +1,16 @@
+===Změny ve verzi 0.30:===
+
+* Udržovací vydání.
+* Možnost spuštění aplikace i pro uživatele s problémem se stahováním aktualizačních souborů po spuštění aplikace. Pokud máte v nastaveních na 2. záložce povoleno "Nikdy nestahovat aktualizace", tak po neúspěšném stažení aktualizační informace (trvá cca 20-30sec od spuštění aplikace), budete moci začít se skenovaním.
+* Identifikátory ČNB, OCLC a EAN jsou v případě periodik volitelné a nejsou ve výchozím stavu ve formuláři zobrazeny.
+* V oknu pro zakládání nového záznamu, na 2. záložce = periodika je automaticky rozeznáván typ identifikátoru ISSN a ČNB.
+
+
+===Změny ve verzi 0.29:===
+
+* Opravní vydání. Bugfix známých problémů.
+
+
 ===Změny ve verzi 0.28:===
 
 * Možnost ukládat naskenované obrázky do vlastního adresáře (2. záložka nastavení 'přizpůsobení').
