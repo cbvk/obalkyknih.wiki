@@ -1,1 +1,3 @@
 =Skenování dokumentů menších formátů=
+
+Po zapnutí výsekového režimu již není možné odesílat skeny ani měnit pracovný obrázek. Je možné zvolený obrázek dále transformovat. Tento režim obsahuje novou funkci, která umožní označenou část obrázku uložit jako samostnatný sken a nadále pracovat s původním obrázkem. Po dokončení je třeba vypnout výsekový režim kliknutím na tlačítko Hotovo.
