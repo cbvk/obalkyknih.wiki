@@ -1,6 +1,7 @@
 Online návody
 
 * [[Online-napoveda-skenovaci-klient|Nápověda - skenovací klient]]
+* [[FAQ-skenovaci-klient|FAQ - skenovací klient]]
 
 Aktuální koncepty a dokumenty (API v3.1):
 
