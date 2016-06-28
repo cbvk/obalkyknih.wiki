@@ -5,10 +5,10 @@ Po zapnutí výsekového režimu(obr. 1) již není možné odesílat skeny ani 
 
 
 Po zapnutí výsekového režimu(obr. 1) již není možné odesílat skeny ani měnit pracovný obrázek.
-[[https://github.com/cbvk/obalkyknih/blob/master/images/dvojstrany/obr1.png|frame]]
+[[https://github.com/cbvk/obalkyknih/blob/master/images/dvojstrany/obr1.png|right]]
 
 Je možné zvolený obrázek dále transformovat.
-[[https://github.com/cbvk/obalkyknih/blob/master/images/dvojstrany/obr2.png|frame]]
+[[https://github.com/cbvk/obalkyknih/blob/master/images/dvojstrany/obr2.png|right]]
 [[https://github.com/cbvk/obalkyknih/blob/master/images/dvojstrany/obr3.png]]
 [[https://github.com/cbvk/obalkyknih/blob/master/images/dvojstrany/obr4.png]]
 
