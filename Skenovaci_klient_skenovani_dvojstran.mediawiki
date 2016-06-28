@@ -8,13 +8,13 @@ Po zapnutí výsekového režimu již není možné odesílat skeny ani měnit p
 
 [[https://github.com/cbvk/obalkyknih/blob/master/images/dvojstrany/obr1.png]]
 
-Je možné zvolený obrázek dále transformovat.Tento režim obsahuje novou funkci,
+Je možné zvolený obrázek dále transformovat.Tento režim obsahuje novou funkci(obr. 2), která umožní označenou část obrázku uložit jako samostnatný sken(obr. 3) a nadále pracovat s původním obrázkem.
 
 [[https://github.com/cbvk/obalkyknih/blob/master/images/dvojstrany/obr2.png]]
-
-která umožní označenou část obrázku uložit jako samostnatný skena nadále pracovat s původním obrázkem.
+''obr. 2''
 
 [[https://github.com/cbvk/obalkyknih/blob/master/images/dvojstrany/obr3.png]]
+''obr. 3''
 
 Po dokončení je třeba vypnout výsekový režim kliknutím na tlačítko Hotovo. Výsledně se smaže původní obrázek.
 
