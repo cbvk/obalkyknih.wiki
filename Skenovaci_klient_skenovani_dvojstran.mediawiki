@@ -2,5 +2,10 @@
 
 Po zapnutí výsekového režimu(obr. 1) již není možné odesílat skeny ani měnit pracovný obrázek. Je možné zvolený obrázek dále transformovat. Tento režim obsahuje novou funkci(obr. 2), která umožní označenou část obrázku uložit jako samostnatný sken(obr. 3) a nadále pracovat s původním obrázkem. Po dokončení je třeba vypnout výsekový režim kliknutím na tlačítko Hotovo(obr. 4). Výsledně se smaže původní obrázek.
 
+Postup:
+
+[[File:obr1.png]]
+[[File:obr1.png]]
+[[File:obr1.png]]
 
 
