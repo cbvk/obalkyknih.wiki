@@ -1,3 +1,9 @@
+=Nápověda=
+
+===Skenování dvojstran===
+
+=Změny=
+
 ===Změny ve verzi 0.30:===
 
 * Udržovací vydání.
