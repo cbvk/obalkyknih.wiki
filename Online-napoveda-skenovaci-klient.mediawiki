@@ -1,6 +1,6 @@
 =Nápověda=
 
-===Skenování dvojstran===
+[[Skenovaci_klient_skenovani_dvojstran|Skenování dvojstran]]
 
 =Změny=
 
