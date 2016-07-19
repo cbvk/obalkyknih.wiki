@@ -1,6 +1,8 @@
 =Skenování dokumentů menších formátů=
 <br>
 <br>
+Výsekový režim pracuje v spojení s obsahy TOC. Tlačítko nereaguje, pokud uživatel v dané chvíli pracuje s obrázkem obálky.
+<br>
 Po zapnutí výsekového režimu již není možné odesílat skeny ani měnit pracovný obrázek.
 
 [[https://github.com/cbvk/obalkyknih/blob/master/images/dvojstrany/obr1.png]]
