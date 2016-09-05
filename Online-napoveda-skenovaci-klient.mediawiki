@@ -4,6 +4,13 @@
 
 =Změny=
 
+===Změny ve verzi 0.31:===
+
+* Podpora skenování dvojstran.
+* Možnost přesunu skenovaných stránek TOC na libovolnou pozici.
+* Urychlení odesílání skenovaných dokumentů na server.
+
+
 ===Změny ve verzi 0.30:===
 
 * Udržovací vydání.
