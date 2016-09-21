@@ -1,5 +1,3 @@
-''Poslední úprava: 21.9.2016''
-
 Předmětem této úlohy je náhrada stávajícího řešení pro zpracování naskenovaných obsahů monografií a periodik pomocí projektu Obálky knih.cz.
 
 Stávající workflow:
@@ -46,3 +44,4 @@ Komunikace bude probíhat směrem ven ze sítě NKP a serverem komunikace bude s
 ** Složky /opt/out-folder a /opt/in-folder jsou pouze příklady vstupních a výstupních složek. Ve skutečnosti můžou být pojmenovány libovolně. Na systému OKCZ je nevyhnutné, aby uživatel „ocr“ měl přístup k těmto složkám i pro zápis.
 ** Systém NKP bude obsahovat privátní klíč uložený v souboru /home/ocr/.ssh/id_rsa (opět pouze příklad). Systém OKCZ bude mít veřejný klíč uložen v souboru ~/.ssh/authorized_keys. Tento pár klíčů bude sloužit k authentizaci. Komunikace bude šifrována.
 
+''Poslední úprava: 21.9.2016''
