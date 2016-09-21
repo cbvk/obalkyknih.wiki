@@ -1,3 +1,5 @@
+''Poslední úprava: 21.9.2016''
+
 Předmětem této úlohy je náhrada stávajícího řešení pro zpracování naskenovaných obsahů monografií a periodik pomocí projektu Obálky knih.cz.
 
 Stávající workflow:
@@ -30,18 +32,17 @@ Návrhem je použití nástroje '''rsync''', který umožňuje šifrovanou komun
 Postup komunikace:
 
 * Na serveru OKCZ budou existovat 2 složky
-** out-folder = složka s pdf soubory ke zpracování
-** in-folder = složka s txt a pdf již zpracovanými soubory
+** in-folder = složka s pdf soubory ke zpracování
+** out-folder = složka s txt a pdf již zpracovanými soubory
 * Na serveru NKP budou existovat 2 složky
-** out-folder = složka s již zpracovanými txt a pdf soubory, čekající na přenos na OKCZ
 ** in-folder = složka s pdf soubory k OCR zpracování
+** out-folder = složka s již zpracovanými txt a pdf soubory, čekající na přenos na OKCZ
 
 * 1x denně se provede na systému NKP následující proces
-** Přenos PDF souborů ke zpracování OKCZ → NKPPo úspěšném přenosu dojde ke smazání zdrojových souborů tj. i po opakovaném spuštění níže uvedeného příkazu budou data konzistentní.<br/> rsync -az --remove-source-files -e "ssh -i /home/ocr/.ssh/id_rsa" ocr@www.obalkyknih.cz:/opt/out-folder/* /opt/in-folder
-** Přenos PDF a TXT zpracovaných souborů NKP → OKCZPo úspěšném přenosu dojde ke smazání zdrojových souborů.<br/> rsync -az --remove-source-files -e "ssh -i /home/ocr/.ssh/id_rsa" /opt/out-folder/* ocr@www.obalkyknih.cz:/opt/in-folder
+** Přenos PDF souborů ke zpracování OKCZ → NKP. Po úspěšném přenosu dojde ke smazání zdrojových souborů tj. i po opakovaném spuštění níže uvedeného příkazu budou data konzistentní.<br/> rsync -az --remove-source-files -e "ssh -i /home/ocr/.ssh/id_rsa" ocr@www.obalkyknih.cz:/opt/in-folder/* /opt/in-folder
+** Přenos PDF a TXT zpracovaných souborů NKP → OKCZ. Po úspěšném přenosu dojde ke smazání zdrojových souborů.<br/> rsync -az --remove-source-files -e "ssh -i /home/ocr/.ssh/id_rsa" /opt/out-folder/* ocr@www.obalkyknih.cz:/opt/out-folder
 ** Na systému NKP následně dojde k zaslání PDF ze vstupní složky in-folder k OCR zpracování. Výsledek zpracování bude vložen do výstupní složky out-folder.<br/> 
 Komunikace bude probíhat směrem ven ze sítě NKP a serverem komunikace bude systém OKCZ s definovanou veřejnou adresou.
 ** Složky /opt/out-folder a /opt/in-folder jsou pouze příklady vstupních a výstupních složek. Ve skutečnosti můžou být pojmenovány libovolně. Na systému OKCZ je nevyhnutné, aby uživatel „ocr“ měl přístup k těmto složkám i pro zápis.
 ** Systém NKP bude obsahovat privátní klíč uložený v souboru /home/ocr/.ssh/id_rsa (opět pouze příklad). Systém OKCZ bude mít veřejný klíč uložen v souboru ~/.ssh/authorized_keys. Tento pár klíčů bude sloužit k authentizaci. Komunikace bude šifrována.
-
 
