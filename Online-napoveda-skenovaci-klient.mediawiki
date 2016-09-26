@@ -4,6 +4,16 @@
 
 =Změny=
 
+===Změny ve verzi 0.33:===
+
+* Přidání možnosti skenovat hlavné autory titulů. Skenování není povinné. Skenování je vhodné použít, pokud titul obsahuje na obálce/přebalu fotografii autora. API poskytující foto autorů je už delší dobu dostupné a databáze autorů obsahuje přes 40tis foto autorů převažně z veřejně dostupných obrázků wikipedie.
+
+
+===Změny ve verzi 0.32:===
+
+* Jedná se o opravní vydání zneplatňující dřívější verzi 0.31, která obsahuje chybu spojenou s odesíláním skenů na server obálek knih.
+
+
 ===Změny ve verzi 0.31:===
 
 * Podpora skenování dvojstran.
