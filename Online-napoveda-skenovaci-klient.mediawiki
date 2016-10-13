@@ -4,6 +4,11 @@
 
 =Změny=
 
+===Změny ve verzi 0.34:===
+
+* Přidána podpora UPC kódu pro identifikaci záznamu. UPC kód je podskupina EAN13 tj. není nutné pro zobrazení obálek v katalogu dělat žádnou úpravu, pokud už Váš katalog hodnoty z pole 024 poskytuje. Dotaz na EAN, nebo UPC se vkládá do parametru isbn API Obálek knih viz. implementační manuál. Pro skenování titulů s UPC není potřeba žádna úprava Vašeho Zserveru, nebo Xserveru. Podpole 024a i1=1 bude načteno automaticky.
+
+
 ===Změny ve verzi 0.33:===
 
 * Přidání možnosti skenovat hlavné autory titulů. Skenování není povinné. Skenování je vhodné použít, pokud titul obsahuje na obálce/přebalu fotografii autora. API poskytující foto autorů je už delší dobu dostupné a databáze autorů obsahuje přes 40tis foto autorů převažně z veřejně dostupných obrázků wikipedie.
