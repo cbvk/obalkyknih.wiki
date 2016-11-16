@@ -1,0 +1,40 @@
+<pre>
+<SHOPITEM>
+    
+    <ISBN>9788073904616</ISBN>
+    <EAN>9788073904616</EAN>  ## pokud záznam ISBN nemá, použít EAN
+    <EANS>                    ## pokud záznam obsahuje více identifikátorů EAN
+        <EAN>9788073904616</EAN>
+        <EAN>9788073904616</EAN>
+    </EANS>
+
+    <NBN>cnb002843939</NBN>   ## číslo ČNB
+
+    <PRODUCTNAME>Kniha</PRODUCTNAME>   ## alternativne <PRODUCT>
+    <ROKVYDANI>2016</ROKVYDANI>
+    <URL>http://www.obalkyknih.cz/view?book_id=127540697</URL>
+    <IMGURL>http://www.obalkyknih.cz/file/cover/1463896/medium</IMGURL>
+    <PRICE_VAT>123</PRICE_VAT>   ## alternativne <PRICE_MIN>
+    <PRICE_MAX>456</PRICE_MAX>
+    <DESCRIPTION>Anotace titulu</DESCRIPTION>
+
+    <AUTHORS>Jmeno autora</AUTHORS>
+    <PARAM>   ## alternativni popis autora pokud neni uveden <AUTHORS>
+        <PARAM_NAME>Autor</PARAM_NAME>
+        <VAL>Jmeno autora</VAL>
+    </PARAM>
+
+    <RATING_COUNT>1</RATING_COUNT>
+    <RATING_VALUE>80</RATING_VALUE>  # stupnice muze byt libovolna; tady 0-100
+
+    <REVIEWS>
+        <REVIEW>
+            <ID>123456789</ID>   # ID ve vasem systemu
+            <SUMMARY>Textové hodnocení titulu</SUMMARY>
+            <RATING>80</RATING>  # stupnice muze byt libovolna; tady 0-100
+            <TIME>14.11.2015</TIME>
+        </REVIEW>
+    </REVIEWS>
+
+</SHOPITEM>
+</pre>
