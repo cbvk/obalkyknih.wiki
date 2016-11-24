@@ -1,7 +1,7 @@
 == Pro koho jsou citace ČSN ISO 690 pomocí OKCZ určeny ==
 
-* Menší knihovny s minimální možností úpravy svého katalogu. Nevyžaduje zložité úpravy. Postačuje na požadované místo stránekvložit IFRAME. Zdrojem dat pro generování textu citace jsou jiné katalogy, zejména NKP a knihovny zapojené do projektu jako přispívatelé.
-* Pro knihovny, které požadují mít text citace generován vždy ze svých dat.
+* Menší knihovny s minimální možností úpravy svého katalogu. Nevyžaduje zložité úpravy. Postačuje na požadované místo stránekvložit IFRAME. Zdrojem dat pro generování textu citace jsou jiné katalogy, zejména NKP a knihovny zapojené do projektu jako přispívatelé. Nevýhodou je, že text citace nebude generovám pro všechny typy dokumentů a pro všechny záznamy.
+* Pro knihovny, které požadují mít text citace generován vždy ze svých dat. A to jak pro monografie, seriály, hudebniny, kartografické dokumenty, ...
 
 
 == Architektura ==
