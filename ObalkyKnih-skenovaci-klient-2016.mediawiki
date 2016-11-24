@@ -1,0 +1,64 @@
+=Koncept vylepšení skenovacího klienta v roce 2016=
+
+Tento úkol se bude skládat z několika menších pod úkolů, jejichž společným cílem bude zlepšení vlastností skenovacího klienta a zrychlení práce s klientem.
+
+Jednotlivé body k řešení a předběžný návrh:
+
+* '''PODPORA SKENOVÁNÍ DVOJSTRAN''', resp. menších formátů monografií – ze skenovaného dokumentu bude možné opakovaně vybírat výseky obrázku, které budou tvořit nové stránky skenovaného dokumentu. V praxi to bude vypadat tak, že uživatel dvojstránku knihy oskenuje. Vybere první stránku dnes už používaným způsobem a stlačí tlačítko pro vytvoření nové stránky z výběru (obr.1). Toto bude možné opakovat libovolně dlouho (u dvoustran je logické pouze jednou). Skenovaný dokument, viditelný na obrazovce uživatele, se přitom nezmění (obr.2). Uživatel vybere stejným způsobem druhou stránku a zmáčkne ikonu pro ořezání stránky (obr.3). V té chvíli se aktuální stránka změní a ořízne (obr.4). Proces ořezání je už v současnosti uživatelům znám. Doplněním bude krok předcházející ořezání: vytvoření nové stránky z výběru.
+
+Případné zlepšení výše navrhovaného postupu je přidání nové stránky před skenovanou, protože uživatel vybírá stránky postupně a začne první. Ale ta bude přidána až za skenovaný dokument, který se po ukončení ořezávání stane poslední stránkou.
+
+
+[[https://github.com/cbvk/obalkyknih/blob/master/images/dvojstrany/koncept1.png]]
+
+''Obr.1: Po skenovaní a před uložením výběru jako nové stránky''
+
+
+[[https://github.com/cbvk/obalkyknih/blob/master/images/dvojstrany/koncept2.png]]
+
+''Obr.2: Výběr byl uložen jako nová stránka''
+
+
+[[https://github.com/cbvk/obalkyknih/blob/master/images/dvojstrany/koncept3.png]]
+
+''Obr.3: Vyznačení druhé stránky.'' ''Následuje kliknutí na ikonu oříznutí.''
+
+
+[[https://github.com/cbvk/obalkyknih/blob/master/images/dvojstrany/koncept4.png]]
+
+''Obr.4: Po oříznutí obou stránek''
+
+
+* '''PODPORA SKENOVÁNÍ NA POZADÍ''' – Současné vyskakovací okno s průběhem skenování bude nahrazeno za informaci o průběhu skenování ve spodní části aplikace nad tlačítkem „Odeslat“. Po doběhnutí skeneru bude skenovaná stránka přidána do seznamu stránek a zvýrazněna. Zvýraznění bude napovídat, že stránka není zpracována a nejspíš potřebuje dodatečnou úpravu ořezáním, otočením, změnu jasu a kontrastu apod.
+
+
+[[https://github.com/cbvk/obalkyknih/blob/master/images/dvojstrany/koncept5.png]]
+
+''Obr.5''
+
+
+* '''MOŽNOST DOPLNIT SKEN DO JIŽ EXISTUJÍCÍ SKUPINY SKENŮ''' na definovanou pozici. V současnosti je v skupině skenovaných stránek možné dokument posouvat o jednu pozici nahoru, nebo dolů. Bude přidán nový typ posunu: na zvolenou pozici. Vstupem bude nové číslo stránky – nová pozice.
+
+
+[[https://github.com/cbvk/obalkyknih/blob/master/images/dvojstrany/koncept6.png]]
+
+''Obr.6'' 
+
+* '''CHYBOVÉ HLÁŠKY''' – Prověření, odstranění, případně podrobnější vysvětlení chybové hlášky uživateli, proč nelze skener použít. V případě nerozeznání skeneru, nebo v případě chyby při skenování je informace strohá, statická. Návrhem je poskytnou uživateli návod na nápravu např. při nerozeznaném skeneru. Informace zobrazena uživateli bude obsahovat odkaz na Wiki stránku skenovacího klienta, kde bude vysvětlen postup při rozeznávání problému, případně oprava problému.
+
+* '''ODESÍLAT SKENY NA POZADÍ''' – Podobně jako v případě úkolu „podpora skenování na pozadí“ bude dialogové okno vyměněno za informaci o průběhu skenování ve spodní části aplikace. Tím bude umožněno uživateli s aplikací pracovat i po zaslání dokumentu na server ke zpracování. V případě chyby při odesílání bude zobrazena informace jak je tomu dnes.
+
+* '''MOŽNOST ZASTAVENÍ PROCESU SKENOVÁNÍ''' 
+
+
+[[https://github.com/cbvk/obalkyknih/blob/master/images/dvojstrany/koncept7.png]]
+
+''Obr.7: Ve výchozím stavu''
+
+[[https://github.com/cbvk/obalkyknih/blob/master/images/dvojstrany/koncept8.png]]
+
+''Obr.8: Tlačítko „Odeslat“ se změní na „Zrušit skenování“''
+
+[[https://github.com/cbvk/obalkyknih/blob/master/images/dvojstrany/koncept9.png]]
+
+''Obr.9: Po ukončení skenování bude opakovaně přístupné tlačítko „Odeslat“''
