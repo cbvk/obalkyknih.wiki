@@ -6,6 +6,7 @@
 * [[ObalkyKnih-koncept-PUSH-API|PUSH API]]
 
 ==Technické koncepty==
+* [[ObalkyKnih-realizace-klient-2016|Úpravy skenovacího klienta Obálek knih 2016 - realizace]]
 * [[ObalkyKnih-realizace-citace-ČSN-ISO-690|Citace ČSN ISO 690 - realizace]]
 * [[ObalkyKnih-koncept-crawler-dbpedia|Crawler DBpedia - realizace]]
 * [[ObalkyKnih-koncept-crawler-Kramerius|Crawler Kramerius - realizace]]
