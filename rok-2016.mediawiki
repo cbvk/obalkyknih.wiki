@@ -1,8 +1,8 @@
 ==Funkční koncepty==
 * [[ObalkyKnih-skenovaci-klient-2016|Úpravy skenovacího klienta Obálek knih 2016]]
 * [[ObalkyKnih-koncept-citace-ČSN-ISO-690|Citace ČSN ISO 690]]
-* [[ObalkyKnih-koncept-crawler-dbpedia|Crawler DBpedia]]
-* [[ObalkyKnih-koncept-crawler-Kramerius|Crawler Kramerius]]
+* [[ObalkyKnih-pruzkum-crawler-dbpedia|Crawler DBpedia - průzkum]]
+* [[ObalkyKnih-pruzkum-crawler-Kramerius|Crawler Kramerius - průzkum]]
 * [[ObalkyKnih-koncept-PUSH-API|PUSH API]]
 
 ==Technické koncepty==
