@@ -1,0 +1,36 @@
+Toto je návrh a porovnání možností synchronizace dat mezi projektem Obálky knih a knižními katalogy. Cílem je zajistit minimálně tzv. řešení '''PUSH API'''.
+
+
+== Architektura ==
+
+[[https://github.com/cbvk/obalkyknih/blob/master/images/okcz_wiki_2016/okcz-architektura-push-api-2016.png]]
+
+
+== PUSH API ==
+
+Pro-aktivní informování o změnách mezi architekturou OKCZ a KIS.
+
+Informování o změnách mezi BE a FE už v současnosti probíhá, ne ale v rozsahu potřebném pro dokončení této úlohy. Změny:
+
+* BE by společně s požadavkem o promazání metadat, jak to dělá v současnosti, zasílal i metadata kontejner včetně TOC OCR, komentářů, hodnocení, kontejneru pro rozeznání UUID digitálního objektu Kramerius apod.
+* Na stránkách obalkyknih.cz by po přihlášení byla registrační stránka sloužící k registraci odběru informací pomocí PUSH API. Byly by informovány pouze registrované KIS.
+* FE by po promazání a aktualizaci svých dat zaslané změny uložila a v dávkách rozesílala registrovaným KIS. Ne každou změnu zvlášť, ale v dávkách.
+* Na příslušném FE by se tvořila fronta a zasílání změn by bylo vyprazdňování fronty.
+* Počítalo by se s tím, že server KIS nemusí být dostupný a komunikace bude opakována (např. v 15 pokusech, kde prvních 5-10 pokusů častěji, než zbylých 5, které by se poslali s odstupem řádově desítky hodin).
+* Registrace KIS k odběru informací pomocí PUSH API by obsahovala také email adresu správce, kterému by byla zaslána informace o nepovedených pokusech o komunikaci. Např. v denních dávkách a pouze pokesi které už selhali 15x.
+
+
+
+== OAI-PMH ==
+
+Představuje opační postup o informování o změnách, kde bude o zaslání změn žádat samotný KIS.
+
+
+Předpokladem pro fungování této služby je instalace OAI serveru v prostředí Perl Catalyst.V prostředí Node.js podobný modul neexistuje a FE proto tuto službu nebude schopen poskytnout.
+
+
+DB model bude doplněn o timestamp, který se změní s každou změnou záznamu (tabulky books + auth). Na BE bude spuštěna služba OAI serveru, která bude schopna vyhledávat v hodnotách timestampů těchto 2 tabulek a bude podporovat funkci stránkování pomocí „resumptionToken“.
+
+
+Metadatový kontejner, v odpovědi OAI-PMH serveru bude transformován na formát XML.
+
