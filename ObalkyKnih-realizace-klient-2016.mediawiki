@@ -1,0 +1,28 @@
+=Skenování dokumentů menších formátů=
+<br>
+<br>
+Výsekový režim pracuje v spojení s obsahy TOC. Tlačítko nereaguje, pokud uživatel v dané chvíli pracuje s obrázkem obálky.
+<br>
+Po zapnutí výsekového režimu již není možné odesílat skeny ani měnit pracovný obrázek.
+
+[[https://github.com/cbvk/obalkyknih/blob/master/images/dvojstrany/obr1.png]]
+
+Je možné zvolený obrázek dále transformovat.Tento režim obsahuje novou funkci(obr. 2), která umožní označenou část obrázku uložit jako samostnatný sken(obr. 3) a nadále pracovat s původním obrázkem.
+
+[[https://github.com/cbvk/obalkyknih/blob/master/images/dvojstrany/obr2.png]]<br>
+''obr. 2''
+<br>
+<br>
+
+[[https://github.com/cbvk/obalkyknih/blob/master/images/dvojstrany/obr3.png]]<br>
+''obr. 3''
+<br>
+<br>
+
+
+
+
+Po dokončení je třeba vypnout výsekový režim kliknutím na tlačítko Hotovo. Výsledně se smaže původní obrázek.
+
+[[https://github.com/cbvk/obalkyknih/blob/master/images/dvojstrany/obr4.png]]
+
