@@ -98,7 +98,7 @@ Výsledkom sú data zo streamov IMG_FULL, IMG_PREVIEW a IMG_THUMB. Narozdiel od 
 
 ==Proces dotazovania==
 
-[[File:Kramerius-dotazy.png]]
+[[https://github.com/cbvk/obalkyknih/blob/master/images/okcz_wiki_2016/Kramerius-dotazy.png]]
 
 Takto je možné získať zoznam záznamov v určitom časovom rozmedzí : 
 
