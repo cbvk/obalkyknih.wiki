@@ -1,0 +1,130 @@
+=Prieskum možností získavania dát z Dbpedie=
+
+Získavanie informácií o autoroch je možné dvomi spôsobmi:
+* Online dotozovanie pomocou SPARQL
+* Parsovanie dostupných datasetov
+
+
+Základná varianta je anglický jazyk(tag @en). Ďalej existujú viaceré jazykové varianty, medzi ktorými je aj čeština(tag @cs).
+
+
+==Dotazovanie pomocou SPARQL==
+
+Nie vždy obsahuje všetky dostupné datasety.
+
+
+Endpoint: [http://dbpedia.org/sparql http://dbpedia.org/sparql]
+
+Jazyk: Anglický (+ ďalšie, ale chýba čeština)
+
+Dotaz:SELECT ?thumbnail ?abstract ?url 
+
+<div style="margin-left:0.4917in;margin-right:0in;">WHERE {</div>
+
+<div style="margin-left:0.4917in;margin-right:0in;">?p a dbo:Person ;</div>
+
+<div style="margin-left:0.4917in;margin-right:0in;">dbo:thumbnail ?thumbnail ;</div>
+
+<div style="margin-left:0.4917in;margin-right:0in;">dbo:abstract ?abstract ;</div>
+
+<div style="margin-left:0.4917in;margin-right:0in;">foaf:isPrimaryTopicOf ?url ;</div>
+
+<div style="margin-left:0.4917in;margin-right:0in;">foaf:givenName "Bozena"@en ;</div>
+
+<div style="margin-left:0.4917in;margin-right:0in;">foaf:surname "Nemcova"@en ;</div>
+
+<div style="margin-left:0.4917in;margin-right:0in;">foaf:name "Božena Němcová"@en ;</div>
+
+<div style="margin-left:0.4917in;margin-right:0in;">dbo:birthDate "1820-02-04"^^xsd:date ;</div>
+
+<div style="margin-left:0.9835in;margin-right:0in;">dbo:deathDate "1862-01-21"^^xsd:date . filter(langMatches(lang(?abstract),"en"))</div>
+
+<div style="margin-left:0in;margin-right:0in;">}</div>
+
+
+Endpoint: [http://cs.dbpedia.org/sparql http://cs.dbpedia.org/sparql]
+
+Jazyk: Čeština
+
+Dotaz:SELECT ?thumbnail ?abstract ?url
+
+<div style="margin-left:0.4917in;margin-right:0in;">WHERE {</div>
+
+<div style="margin-left:0.4917in;margin-right:0in;">?p a dbpedia-owl:Person ;</div>
+
+<div style="margin-left:0.4917in;margin-right:0in;">dbpedia-owl:thumbnail ?thumbnail ;</div>
+
+<div style="margin-left:0.4917in;margin-right:0in;">dbpedia-owl:abstract ?abstract ;</div>
+
+<div style="margin-left:0.4917in;margin-right:0in;">foaf:isPrimaryTopicOf ?url ;</div>
+
+<div style="margin-left:0.9835in;margin-right:0in;">foaf:name "Božena Němcová"@cs ;</div>
+
+<div style="margin-left:0.9835in;margin-right:0in;">prop-cs:datumNarození "--02-04"^^xsd:gMonthDay ;</div>
+
+<div style="margin-left:0.9835in;margin-right:0in;">prop-cs:nk "jk01083016"@cs ;</div>
+
+<div style="margin-left:0.9835in;margin-right:0in;">prop-cs:datumÚmrtí "21"^^xsd:integer .</div>
+
+<div style="margin-left:0.4917in;margin-right:0in;">}</div>
+
+
+'''SELECT''' vyberá vrátenú množinu hodnôt, ktoré sa najprv musia uložiť v rámci '''WHERE''' klauzuly. Prvý údaj je názov property a druhý je premenná, kde sa uloží jej hodnota. Musí začínať znakom '?'. Príkazy sa oddeľujú sa stredníkom (';') a telo klauzule končí znakom '.' Prvý údaj je entita, ku ktorej sa viažu ostatné údaje. Namiesto názvu premennej sa môže uviesť celá hodnota, na základe ktorej sa budú filtrovať výsledky. Musí byť v úvodzovkách. Dá sa uviesť aj datový typ, aby sa zaistilo presné porovnávanie(za stringom nasleduje ^^typ). Filter na konci slúži na vyselektovanie entity z datasetu pre ang. jazyk.
+
+
+==Datasety==
+
+
+Surové data z '''datasetov''' sa nachádazajú v 2 možných formátoch:
+* '''TTL''' je zoznam trojíc oddelených po riadkoch, každý riadok vyjadruje 1 záznam a je to trojica URI, typ a hodnota
+* '''TQL''' je zoznam entít z TTL rozšírených o tzv. graf/kontext, do ktorého daná trojica patrí. Tento štvrtý údaj môže byť vynechaný, v tom prípade sa trojica považuje za časť defaultného grafu RDF datasetu
+
+
+Záznamy sú uložené v kódovaní Unicode a zoradené abecedne podľa URI a končia znakom '.'. 
+
+TTL je vhodnejší zdroj oproti TQL kvôli menšej veľkosti dát(4. údaj je nepodstatný). Datasety českej DBpedie sa nachádzajú v NT súboroch, ktoré sú totožné s TTL.
+
+
+===Postup pre Anglickú variantu:===
+
+* Získanie URI entity autora z persondata_en. Potrebné na získanie ďaľších údajov
+
+[[https://github.com/cbvk/obalkyknih/blob/master/images/okcz_wiki_2016/Dbpedia1.png]]
+
+
+* Získanie adresy náhľadu(thumbnail) a plnej veľkosti obrázku z images_en
+
+[[https://github.com/cbvk/obalkyknih/blob/master/images/okcz_wiki_2016/Dbpedia2.png]]
+
+
+* Získanie krátkeho abstraktu z short-abstracts_en
+
+[[https://github.com/cbvk/obalkyknih/blob/master/images/okcz_wiki_2016/Dbpedia3.png]]
+
+
+* Získanie dlhého abstraktu z long-abstracts_en
+
+[[https://github.com/cbvk/obalkyknih/blob/master/images/okcz_wiki_2016/Dbpedia4.png]]
+
+
+* Získanie wiki url: 
+Nahradenie URI adresy [http://dbpedia.org/resource/Andrea_Alciato http://dbpedia.org/resource/Andrea_Alciato] -> [https://en.wikipedia.org/wiki/Andrea_Alciato https://en.wikipedia.org/wiki/Andrea_Alciato]
+
+
+
+===Postup pre Českú variantu:===
+
+* Získanie URI entity autora z labels.nt
+
+[[https://github.com/cbvk/obalkyknih/blob/master/images/okcz_wiki_2016/Dbpedia5.png]]
+
+
+* Totožné s anglickou variantou
+
+
+
+Staršie datasety (2014) sú dostupné aj v ''csv'' alebo ''json'' súboroch [http://oldwiki.dbpedia.org/DBpediaAsTables tu](Nedostupné ku dňu 7.7.2016).
+
+Na prácu s DBpediou existujú aj rôzne frameworky, ktoré sa na automatizované získavanie informácií o autoroch nehodia. Napr. web facety, ktoré vrátia skonštruovaný SPARQL dotaz na základe nejakej hľadanej frázy alebo vety.
+
+Aplikácie, ktorými sa dá graficky prechádzať sémantický web, zložený s prepojených datasetov(Linked data).
