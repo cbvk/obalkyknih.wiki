@@ -8,9 +8,9 @@
 ==Technické koncepty==
 * [[ObalkyKnih-realizace-klient-2016|Úpravy skenovacího klienta Obálek knih 2016 - realizace]]
 * [[ObalkyKnih-realizace-citace-ČSN-ISO-690|Citace ČSN ISO 690 - realizace]]
-* [[ObalkyKnih-koncept-crawler-dbpedia|Crawler DBpedia - realizace]]
-* [[ObalkyKnih-koncept-crawler-Kramerius|Crawler Kramerius - realizace]]
-* [[ObalkyKnih-koncept-PUSH-API|PUSH API - realizace]]
+* [[ObalkyKnih-realizace-crawler-dbpedia|Crawler DBpedia - realizace]]
+* [[ObalkyKnih-realizace-crawler-Kramerius|Crawler Kramerius - realizace]]
+* [[ObalkyKnih-realizace-PUSH-API|PUSH API - realizace]]
 
 ==Návody==
 * [[XML-pro-import-z-externiho-systemu|XML pro import dat z externího systému do obálek knih]]
