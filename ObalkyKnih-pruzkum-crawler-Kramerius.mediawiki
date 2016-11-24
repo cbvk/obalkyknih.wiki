@@ -1,0 +1,126 @@
+=Průzkum Kramerius API v5.0=
+
+Objekty sú uložené vo formáte FOXML s príslušným content modelom. Jednotlivé objekty sú do stromovej štruktúry prepojené pomocou RDF(Resource Description Framework metadata data model) väzieb definovaných v datovom streame RELS_EXT. Každý objekt má svoj unikátny PID(uuid).
+
+
+Taktiež sú objekty uložené vo formáte JSON, ktoré v sebe obsahujú relevantné informácie.
+
+
+Povinné datové streamy – BIBLIO_MODS,RELS_EXT,DC
+
+
+RELS_EXT – väzby medzi objektami [https://github.com/ceskaexpedice/kramerius/wiki/Data#rdf-vazby https://github.com/ceskaexpedice/kramerius/wiki/Data#rdf-vazby]
+
+
+BIBLIO_MODS, DC - [https://github.com/ceskaexpedice/kramerius/wiki/Data#p%C5%99ehled-obsahu-stream%C5%AF-dc-a-rels_ext-pro-jednotliv%C3%A9-typy-objekt%C5%AF https://github.com/ceskaexpedice/kramerius/wiki/Data#p%C5%99ehled-obsahu-stream%C5%AF-dc-a-rels_ext-pro-jednotliv%C3%A9-typy-objekt%C5%AF]
+
+
+'''Poradie objektov''' v hierarchií je v stormovej štruktúre K4 určené poradím RDF väzieb uvedených v RELS_EXT data streame. Ak je titul do K4 importovaný po jednotlivých častiach(napr. samostatné ročníky periodika), importný proces K4 pridá RDF väzby na novo importované súčasti na koniec datastreamu RELS_EXT už v existujúcom nadradenom FOXML objektu. K spojení väzieb dojde vtedy, ak existujúci a novo pridaný nadradený FOXML objekt majú rovnaké PID.
+
+
+==Datová štruktúra==
+
+
+'''Content modely:'''
+
+
+- '''monograph'''
+
+- monographunit
+
+- page
+
+- internalpart
+
+- '''periodical'''
+
+- periodicalvolume
+
+- periodicalitem
+
+
+Modely monograph a periodical sú priradené digitálnym objektom, ktoré tvoria koreň stromovej štruktúry jednotlivých dokumentov.
+
+
+==Získavanie dát==
+
+
+Získanie dát plného FOXML objektu : http://kramerius.mzk.cz/search/api/v5.0/item/'''pid'''/foxml
+
+JSON objekt : http://kramerius.mzk.cz/search/api/v5.0/item/'''pid'''
+
+Zoznam stranok : http://kramerius.mzk.cz/search/api/v5.0/item/'''pid'''/children
+
+Zoznam data streamov : http://kramerius.mzk.cz/search/api/v5.0/item/'''pid'''/streams
+
+
+'''Získanie dát zo streamov:'''
+
+http://kramerius.mzk.cz/search/api/v5.0/item/'''pid'''/streams/'''stream_id'''
+
+V tomto prípade sú na chránené streamy aplikované práva.Obrazové streamy sa okrem vyše uvedeného sposobu dajú získať pomocou:
+
+http://kramerius.mzk.cz/search/api/v5.0/item/'''pid'''/full
+
+http://kramerius.mzk.cz/search/api/v5.0/item/'''pid'''/thumb
+
+http://kramerius.mzk.cz/search/api/v5.0/item/'''pid'''/preview
+
+
+Výsledkom sú data zo streamov IMG_FULL, IMG_PREVIEW a IMG_THUMB. Narozdiel od vyše popísaneho spôsobu, tieto metódy presmerujú na servrlet, ktorý umožní prejsť strom a podať obrázok aj pre objekt, ktorý nenesie data(nemá IMG_FULL,IMG_PREVIEW alebo IMG_THUMB).
+
+
+'''V objekte je rozlišované, či sa jedná o normálnu stranu, titulnú stranu, obálku a podobne v datastreamu BIBLIO_MODS'''
+
+<foxml:datastream : BIBLIO_MODS><br>
+<foxml:datastreamVersion><br>
+<foxml:xmlContent><br>
+<mods:modsCollection><br>
+<mods:mods><br>
+'''<mods:part type="frontCover">'''<br>
+
+'''Identifikátor je možné získať z datastreamu BIBLIO_MODS'''
+
+<foxml:datastream : BIBLIO_MODS><br>
+<foxml:datastreamVersion><br>
+<foxml:xmlContent><br>
+<mods:modsCollection><br>
+<mods:mods><br>
+'''<mods:identifier type="ccnb">cnb000809965>'''<br>
+
+'''Taktiež sa dá získať z datastreamu DC'''
+
+<foxml:datastream ID="DC">v
+<foxml:datastreamVersion><br>
+<foxml:xmlContent><br>
+<oai_dc:dc><br>
+'''<dc:identifier>ccnb: cnb00080996'''<br>
+
+==Proces dotazovania==
+
+[[File:Kramerius-dotazy.png]]
+
+Takto je možné získať zoznam záznamov v určitom časovom rozmedzí : 
+
+http://kramerius.mzk.cz/search/api/v5.0/search?q=fedora.model%3Amonograph+AND+modified_date%3A%5B2016-04-03T00%3A00%3A00Z+TO+2016-04-16T00%3A00%3A00Z%5D&fl=PID&wt=xml
+
+
+Konkrétnu knihu získame pomocou unikátneho PID, napr.:
+
+http://kramerius.mzk.cz/search/api/v5.0/item/uuid:892d1104-f2c7-4029-a695-7eaa7d122fea/
+
+
+Jednotlivé strany:
+
+http://kramerius.mzk.cz/search/api/v5.0/item/uuid:892d1104-f2c7-4029-a695-7eaa7d122fea/children
+
+
+Z JSON objektu dokážeme rozlíšiť, o aké druhy strán sa jedná: 
+
+{"title":"[1a]","model":"page","root_title":"Hystorya o Vmučenj a Smrti, Pohřbu y Wzkřjssenj, Pána nasseho Gežjsse Krysta : Ze wssech čtyr Ewangelistů sebraná a w gistý Pořádek vwedená. Wydaná w Lessně Polském 1631. Přehlédnuta, pozpraw</span><span style="color:#000000;">ená, a wytisstěná. w Amsterodamě M.DC.LXIII. A nynj znowu podlé tohož Exempláře tlačená","details":{"pagenumber":"[1a]","type":"FrontCover","policy":"public","datanode":true,"pid":"uuid:f7b4e8db-7132-46de-b033-5d18269aef3f","root_pid":"uuid:892d1104-f2c7-4029-a695-7eaa7d122fea"}
+
+Pomocou:
+
+'''http://kramerius.mzk.cz/search/api/v5.0/item/uuid:f7b4e8db-7132-46de-b033-5d18269aef3f/streams/IMG_FULL '''
+
+získame prednú obálku knihy.
