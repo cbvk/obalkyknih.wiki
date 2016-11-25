@@ -1,0 +1,25 @@
+==Realizace harvesteru DBpedia==
+
+* Slouží pro sklízení foto autorít.
+* Je realizován jako nový script harvestera '''Eshop/Dbpedia.pm'''
+* Pro spouštění slouží script '''bin/auth_harvest.pl'''
+* Pro vyhledávání dat na DBpedii slouží ''dbpedia.org/sparql'' používající dotazovací jazyk Sparql a dotazování probíhá nad EN i CS verzí DBpedie.
+* Pro získání dat (obrázků) slouží ''dbpedia.org/resource''
+* Pro vyhledání dat na DBpedii slouží '''jméno a rok narození, příp úmrtí autora'''.
+* Výstupem vyhledávání je '''url''' wiki stránky autora, '''description''' = abstrakt a '''depiction''' = hlavní obrázek.
+* Pro spřesnění párování se používá dotaz na API VIAF http://www.viaf.org/viaf/search kde se vyhledává pomocí identifikátoru národní autority '''NKC|id_autority'''. Databáze VIAF obsahuje už napárované záznamy autorů na wiki stránky a je možné považovat za lepší způsob vyhledávání než vyhledávání pomocí Sparql dotazem na jméno autora a rok narození a úmrtí.
+
+Pro spuštění scriptu:<br>
+'''perl auth_harvest.pl news'''<br><br>
+
+Volitelně je možné vynutit podrobnější výpis (nutné zadat ještě před spuštěním):<br>
+'''export DEBUG=1'''<br><br>
+
+==Popis průběhu zpracování==
+
+* Vyhledání záznamů autorit, které jště nebyly zpracovány, nebo jsou neaktuální. Omezení na 10tis záznamů v jedném běhu,.
+* Dotazování nad VIAF API a následně DBpedia API pro každý vyhledaný záznam DB OKCZ k zpracování:
+** Vyhledání pomocí VIAF API podle identifikátoru národní autority. Výstupem je VIAF ID, které se poznačí do DB OKCZ a výstupem je případně také URL wiki stránky autora.
+** Pokud URL wiki stránky se pomocí dotazu na VIAF API nepovedlo získat, použije se vyhledávání pomocí DBpedia Sparq a to nejdřív nad CS a pokud se záznam nenajde i nad EN verzí.
+** Pokud se záznam na DBpedii našel, je výstupem URL wiki stránky (co v případě vyhledání pomocí VIAF už máme), dále anotace a URL foto autora tzv. depiction.
+**Je stažen obrázek autora a uložen společně s URL wiki stránky a anotací. 
