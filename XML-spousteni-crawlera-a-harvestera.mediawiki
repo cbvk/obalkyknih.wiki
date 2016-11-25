@@ -1,0 +1,27 @@
+==Crawler==
+
+Crawlery prochází záznamy zdroje a párují záznamy na záznamy OKCZ. Crawlery pracují převážně v zadaném časovém období, proto je jako vstup scriptu tento údaj vyžadován.
+
+Pro spuštění pouze daného eshopu:<br>
+'''export OBALKY_ESHOP=1234'''<br>
+kde 1234 je ID eshopu z tabulky eshop. Bez zadání tohoto parametru budou zpracovány všechny zdroje popsané tabulkou eshop.<br><br>
+
+
+Spustění pro daný den:<br>
+'''perl crawler.pl today'''<br><br>
+
+
+Spustění pro více dnů:<br>
+'''perl crawler.pl period 2016-01-01 2016-01-31'''<br><br>
+
+
+==Harvester==
+
+Harvestery prochází ještě nezpracované, nebo neaktuální záznamy z DB OKCZ a ty vyhledávají na harvestovaném systému.
+
+Spustění pro sklízení nových záznamů zdroje:<br>
+'''perl harvest.pl news'''<br><br>
+
+Spustění pro všechny záznamy zdroje:<br>
+Potřeba vymazat soubor, který slouží jako paměť už projdených záznamů.<br>
+'''perl harvest.pl all'''<br><br>
