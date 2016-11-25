@@ -13,7 +13,7 @@
 
 
 Pro spuštění pouze daného eshopu:<br>
-'''export OBALKY_ESHOP=1234'''<br><br>
+'''export OBALKY_ESHOP=7049'''<br><br>
 
 Spustění pro daný den:<br>
 '''perl crawler.pl today'''<br><br>
