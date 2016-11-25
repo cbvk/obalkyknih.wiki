@@ -1,0 +1,24 @@
+==Realizace crawlera Kramerius v5.0==
+
+* Slouží pro sklízení obálek a TOC digitalizovaných objektů.
+* Pro vyhledání slouží dotaz na OAI PMH v daném rozsahu dnů (nebo pouze předchozí den).
+* Jsou prohledávány modely:
+** monograph
+** periodicalitem
+** soundrecording
+** archive
+** graphic
+** sheetmusic
+** manuscript
+
+
+Pro spuštění pouze daného eshopu:<br>
+'''export OBALKY_ESHOP=1234'''<br>
+
+
+Spustění pro daný den:<br>
+'''perl crawler.pl today'''<br>
+
+
+Spustění pro více dnů:<br>
+'''perl crawler.pl period 2016-01-01 2016-01-31'''<br>
