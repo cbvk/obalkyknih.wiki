@@ -13,12 +13,10 @@
 
 
 Pro spuštění pouze daného eshopu:<br>
-'''export OBALKY_ESHOP=1234'''<br>
-
+'''export OBALKY_ESHOP=1234'''<br><br>
 
 Spustění pro daný den:<br>
-'''perl crawler.pl today'''<br>
-
+'''perl crawler.pl today'''<br><br>
 
 Spustění pro více dnů:<br>
-'''perl crawler.pl period 2016-01-01 2016-01-31'''<br>
+'''perl crawler.pl period 2016-01-01 2016-01-31'''<br><br>
