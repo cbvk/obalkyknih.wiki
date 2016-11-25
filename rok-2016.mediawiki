@@ -14,3 +14,4 @@
 
 ==Návody==
 * [[XML-pro-import-z-externiho-systemu|XML pro import dat z externího systému do obálek knih]]
+* [[XML-spousteni-crawlera-a-harvestera|Návod na spouštění scriptů crawlera a harvestera]]
