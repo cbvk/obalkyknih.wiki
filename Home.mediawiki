@@ -19,6 +19,9 @@ Welcome to the obalkyknih.cz wiki!
 
 
 Documentation for library integrators:
+
+* Integration manual - Evergreen: [http://eg-wiki.jabok.cz/doku.php/doplnky:obalky_knih manual]
+
 * [http://www.obalkyknih.cz/doc/Dokumentace_API_OKCZ_3.1.pdf Integration manual - API v3.1 (aktuální verze)]
 * [http://www.obalkyknih.cz/doc/Dokumentace_API_OKCZ_3.0.pdf Integration manual - API v3.0]
 * [http://www.obalkyknih.cz/doc/Dokumentace_API_OKCZ_3.0_aleph.pdf Integration manual - Aleph - oficial]
