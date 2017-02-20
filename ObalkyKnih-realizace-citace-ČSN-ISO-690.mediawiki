@@ -1,0 +1,96 @@
+== Popis implementace API citací ČSN ISO 690 ==
+
+Tato kapitola se bude věnovat doporučenému typu API citací (první z výše zmíněných způsobů).
+
+[[https://github.com/cbvk/obalkyknih/blob/master/images/okcz_wiki_2016/okcz-citace1.png]]
+<div style="text-align:center;">Obr. 1: Komunikace API citací</div><br/>
+
+
+* Pro dotazování na bibliografický záznam je možné použít buďto vlastní webovou službu, která bude vracet bibliografický záznam ve formátu '''MARC XML'''. Nebo je možné využít '''Z39.50''' server.
+* Jako odpověď služby citací OKCZ bude text citace, který bude dočasně uložen v DB dotazované instance front end serveru (cache1, nebo cache2.obalkyknih.cz) po dobu 24hod. To znamená, že pro vygenerování textu citace na stejný záznam už nebude katalog knihovny pro poskytnutí bibliografického záznamu opakovaně kontaktován po dobu 24hod.
+* Pro komunikaci s API citací tohoto typu je nutná registrace na stránkách Obálek knih.cz a nastavení parametrů webové služby, nebo Z39.50 serveru po přihlášení zde:
+[[https://github.com/cbvk/obalkyknih/blob/master/images/okcz_wiki_2016/okcz-citace2.png]]<br/>
+
+''' Nastavení URL webové služby:'''
+
+[[https://github.com/cbvk/obalkyknih/blob/master/images/okcz_wiki_2016/okcz-citace3.png]]<br/>
+
+V odkazu URL je potřebné uvést placeholder parametru ##sysno## který bude nahrazen za konkrétní identifikátor záznamu Vašeho katalogu.
+
+Příklad dotazu knižního katalogu (šipka č.1 na obr. 1):
+
+<pre>
+http://cache.obalkyknih.cz:8080/api/citace/?sysno=123456789
+</pre>
+
+Požadujeme vygenerování citace s identifikátorem 123456789.
+
+Dotaz na webovou službu bude v tomto případě (šipka č.2 na obr. 1):
+
+<pre>
+http://www.adresa_vasi_knihovny.cz/webova_sluzba/?sysno=123456789
+</pre>
+
+Příklad odpovědi webové služby katalogu ve formátu MARC XML:
+
+<pre>
+<?xml version="1.0" encoding="utf-8"?>
+<collection xmlns="http://www.loc.gov/MARC21/slim">
+<marc:record xmlns:marc="http://www.loc.gov/MARC21/slim"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:schemaLocation="http://www.loc.gov/MARC21/slim
+ http://www.loc.gov/standards/marcxml/schema/MARC21slim.xsd">
+  <marc:leader>00000nam a22     3a 4500</marc:leader>
+  <marc:controlfield tag="001">…………</marc:controlfield>
+  <marc:controlfield tag="003">…………</marc:controlfield>
+  <marc:controlfield tag="005">20150820091230.3</marc:controlfield>
+  <marc:controlfield tag="008">131024s2013----xr-a---g------000-1-cze-d</marc:controlfield>
+  <marc:datafield tag="015" ind1=" " ind2=" ">
+    <marc:subfield code="a">cnb002528117</marc:subfield>
+  </marc:datafield>
+  <marc:datafield tag="020" ind1=" " ind2=" ">
+    <marc:subfield code="a">978-80-7390-049-6 (váz.)</marc:subfield>
+  </marc:datafield>
+  <marc:datafield tag="100" ind1="1" ind2=" ">
+    <marc:subfield code="a">Němcová, Božena,</marc:subfield>
+    <marc:subfield code="d">1820-1862</marc:subfield>
+    <marc:subfield code="7">jk01083016</marc:subfield>
+    <marc:subfield code="4">aut</marc:subfield>
+  </marc:datafield>
+  <marc:datafield tag="245" ind1="1" ind2="0">
+    <marc:subfield code="a">Babička /</marc:subfield>
+    <marc:subfield code="c">Božena Němcová</marc:subfield>
+  </marc:datafield>
+
+  ...
+
+</marc:record>
+</pre>
+
+
+'''Nastavení Z39.50:'''
+
+Je potřebné uvést adresu a port Z39.50 serveru a dále bázi, kódování a číslo indexu pro vyhledávání záznamu v katalogu.
+
+Příklad dotazu knižního katalogu (šipka č.1 na obr. 1):
+
+<pre>
+http://cache.obalkyknih.cz:8080/api/citace/?sysno=123456789
+</pre>
+
+Požadujeme vygenerování citace s identifikátorem 123456789.
+
+Pokud v lokální DB na dotazované instanci font end serveru OKCZ není požadovaná citace, bude navázáno spojení s Z39.50 serverem a jako vyhledávací kritérium bude číslo indexu s požadovanou hodnotou. V našem případě:
+
+<pre>
+@attr 1=12 '123456789'
+</pre>
+
+
+== Citace ČSN ISO 690 v meta datovém kontejneru ==
+
+Druhým způsobem je získání textu citace přímo z meta datového kontejneru. Jedná se o API popsané v kapitole "Metadata". Při dotazu na konkrétní titul/tituly jsou v kontejneru i položky "csn_iso_690" a "csn_iso_690_source".
+
+<pre>
+@attr 1=12 '123456789'
+</pre>
