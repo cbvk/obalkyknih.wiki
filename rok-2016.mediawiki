@@ -1,3 +1,5 @@
+* [[ObalkyKnih-navod-identifikatory-periodika|Identifikátory periodik]]
+
 ==Funkční koncepty==
 * [[ObalkyKnih-skenovaci-klient-2016|Úpravy skenovacího klienta Obálek knih 2016]]
 * [[ObalkyKnih-koncept-citace-ČSN-ISO-690|Citace ČSN ISO 690]]
