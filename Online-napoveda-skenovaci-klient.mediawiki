@@ -4,6 +4,15 @@
 
 =Změny=
 
+===Změny ve verzi 0.35:===
+
+* Podpora ISMN jako identifikátora záznamu.
+* Automatická oprava textů načtených z bibliografických záznamů (ošetření nadbytečných znaků, teček, mezer apod.).
+* Opravní vydání pro skenování foto autorů.
+* Opravní vydání pro skenování záznamů s tagem 024 UPC, ISMN, EAN.
+* Menší opravy na podnět uživatelů skenovacího klienta.
+
+
 ===Změny ve verzi 0.34:===
 
 * Přidána podpora UPC kódu pro identifikaci záznamu. UPC kód je podskupina EAN13 tj. není nutné pro zobrazení obálek v katalogu dělat žádnou úpravu, pokud už Váš katalog hodnoty z pole 024 poskytuje. Dotaz na EAN, nebo UPC se vkládá do parametru isbn API Obálek knih viz. implementační manuál. Pro skenování titulů s UPC není potřeba žádna úprava Vašeho Zserveru, nebo Xserveru. Podpole 024a i1=1 bude načteno automaticky.
