@@ -7,6 +7,12 @@
 
 =Změny=
 
+===Změny ve verzi 0.36:===
+
+* Skenování vícerých autorů díla. Po odskenování foto autora máte na výběr seznam jmen autorů daného díla. Jsou k dispozici všichni vedlejší autoři díla nacházející se ve vašem bibliografickém záznamu.
+* Vkládání obálek a stránek TOC z PDF z Vašeho PC. Vhodné pro elektronické dokumenty, které nejsou v tištěné podobě. Funkce je dostupná po kliknutí na odkaz "Načíst ze souboru" na záložce "Skenování".
+
+
 ===Změny ve verzi 0.35:===
 
 * Podpora ISMN jako identifikátora záznamu.
