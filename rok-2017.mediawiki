@@ -1,7 +1,9 @@
-==Funkční koncepty==
+==Koncepty==
 
-==Technické koncepty==
+==Dokumentácia==
+* [[ObalkyKnih-zapojenie-dalsich-digitalnich-kniznic-Kramerius|Zapojenie ďalších digitálnych knižníc Kramerius]]
 * [[ObalkyKnih-import-eknih-z-baze-MLP|Import e-knih z báze MLP.cz]]
+* [[ObalkyKnih-vkladanie-a-vyhladavanie-viac-identifikatorov-isbn-rovnakeho-titulu|Vkladanie a vyhľadávanie viac identifikátorov isbn rovnakého titulu]]
 
 ==Návody==
 * [[navod-optimalizacia-png-obrazkov|Návod na optimalizáciu PNG obrázkov]]
