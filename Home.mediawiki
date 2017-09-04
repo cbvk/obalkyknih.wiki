@@ -16,6 +16,7 @@ Welcome to the obalkyknih.cz wiki!
 * [[rok 2014|Documentation of the project for 2014]]
 * [[rok 2015|Documentation of the project for 2015]]
 * [[rok 2016|Documentation of the project for 2016]]
+* [[rok 2017|Documentation of the project for 2017]]
 
 
 Documentation for library integrators:
