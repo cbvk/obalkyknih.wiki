@@ -1,4 +1,3 @@
-# Optimalizácia png obrázkov
 * Slúži k zmenšeniu veľkosti obrázkov bez straty kvality.
 * Pre optimalizáciu sa používa [ZopfliPNG](https://github.com/google/zopfli) algoritmus.
 * Informácie o kvalite kompresie sa po ukončení behu skriptu ukladajú do _/opt/obalky/data/fileblob_compressor_log.csv_.
