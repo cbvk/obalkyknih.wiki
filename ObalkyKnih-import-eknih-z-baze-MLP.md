@@ -9,6 +9,7 @@
   * Návrhy je možné buď zavrhnúť, alebo prijať. 
   * Zavrhnuté sa návrhy už viac zobrazovať nebudú. 
   * Prijaté návrhy sa akceptujú a naviažu sa na daný záznam.
+* [Dokumentácia k návrhu väzieb](https://github.com/cbvk/obalkyknih/wiki/ObalkyKnih-web-pre-vytv%C3%A1ranie-vazieb-medzi-titulmi)
 ## Odkazy na e-knihy
 * Skript pri zberu obálok ukladá aj odkazy na e-knihy.
 * Bola vytvorená nová tabulka **_product_params_**, ktorá má nasledovné entity: 
