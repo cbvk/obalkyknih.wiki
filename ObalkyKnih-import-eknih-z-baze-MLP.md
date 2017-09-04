@@ -1,4 +1,3 @@
-# Import e-knih z báze MLP
 * Slúži k zberu obálok a odkazov na elektronické dokumenty.
 * Pre vyhľadávanie slúži dotaz na OAI PMH v danom rozsahu dní (alebo len dnešný deň).
 
