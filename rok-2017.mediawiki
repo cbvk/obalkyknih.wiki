@@ -1,8 +1,12 @@
 ==Koncepty==
+* [[ObalkyKnih-skenovani-vlastnich-pdf|Možnost vkládání vlastních PDF pomocí skenovacího klienta]]
+* [[ObalkyKnih-skenovani-vicerych-autoru|Možnost skenování vícerých autorů]]
+* [[ObalkyKnih-skenovani-titulov-s-viac-isbn|Skenovanie titulov s viac ISBN]]
 
 ==Dokumentácia==
 * [[ObalkyKnih-zapojenie-dalsich-digitalnich-kniznic-Kramerius|Zapojenie ďalších digitálnych knižníc Kramerius]]
 * [[ObalkyKnih-import-eknih-z-baze-MLP|Import e-knih z báze MLP.cz]]
+* [[ObalkyKnih-web-pre-vytváranie-vazieb-medzi-titulmi|Webová stránka na vytváranie väzieb medzi titulmi]]
 * [[ObalkyKnih-vkladanie-a-vyhladavanie-viac-identifikatorov-isbn-rovnakeho-titulu|Vkladanie a vyhľadávanie viac identifikátorov isbn rovnakého titulu]]
 
 ==Návody==
