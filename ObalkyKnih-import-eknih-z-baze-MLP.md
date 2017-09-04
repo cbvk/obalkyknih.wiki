@@ -11,8 +11,22 @@
   * Prijaté návrhy sa akceptujú a naviažu sa na daný záznam.
 ## Odkazy na e-knihy
 * Skript pri zberu obálok ukladá aj odkazy na e-knihy.
-* Ukladajú sa informácie o obálke, typu dokumentu (pdf, epub, ...) a odkaz.
+* Bola vytvorená nová tabulka **_product_params_**, ktorá má nasledovné entity: 
+  * id - id väzby
+  * book - id knihy
+  * product - id produktu
+  * ean13 - identifikátor EAN13
+  * nbn - identifikátor NBN
+  * oclc - identifikátor OCLC
+  * other_param_type - typ odkazu na e-book(atribut _id_ v tabulke **_product_params_type_**) 
+  * other_param_value - url e-booku
 * Príklad odkazu: https://web2.mlp.cz/koweb/00/04/33/25/19/rokle_sere_smrti_iii.pdf
+
+* Tabulka **_product_params_type_**
+  * id - id formátu
+  * type - formát(pdf, epub, ...)
+  * description - popis formátu
+  * flag_ebook -  typ formátu (1 = odkaz na ebook)
 
 ## Spustenie
 * **_perl crawler-ebook.pl today_** pre spustenie pre daný deň
