@@ -6,4 +6,4 @@
 * [[ObalkyKnih-vkladanie-a-vyhladavanie-viac-identifikatorov-isbn-rovnakeho-titulu|Vkladanie a vyhľadávanie viac identifikátorov isbn rovnakého titulu]]
 
 ==Návody==
-* [[navod-optimalizacia-png-obrazkov|Návod na optimalizáciu PNG obrázkov]]
+* [[Optimalizácia png obrázkov|Návod na optimalizáciu PNG obrázkov]]
