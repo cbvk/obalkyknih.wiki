@@ -1,4 +1,5 @@
 ==Koncepty==
+* [[ObalkyKnih-koncept-import-eknih-mestske-knihovny-Praha|Import e-knih z báze MLP.cz]]
 * [[ObalkyKnih-skenovani-vlastnich-pdf|Možnost vkládání vlastních PDF pomocí skenovacího klienta]]
 * [[ObalkyKnih-skenovani-vicerych-autoru|Možnost skenování vícerých autorů]]
 * [[ObalkyKnih-skenovani-titulov-s-viac-isbn|Skenovanie titulov s viac ISBN]]
