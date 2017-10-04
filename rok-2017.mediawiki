@@ -1,16 +1,19 @@
-==Koncepty==
-* [[ObalkyKnih-koncept-sklizeni-repositaru-Kramerius|Sklízení dalších repositářů Kramerius (využití registru Kramerius)]]
-* [[ObalkyKnih-koncept-import-eknih-mestske-knihovny-Praha|Import e-knih z báze MLP.cz]]
-* [[ObalkyKnih-skenovani-vlastnich-pdf|Možnost vkládání vlastních PDF pomocí skenovacího klienta]]
-* [[ObalkyKnih-skenovani-vicerych-autoru|Možnost skenování vícerých autorů]]
-* [[ObalkyKnih-skenovani-titulov-s-viac-isbn|Skenovanie titulov s viac ISBN]]
-* [[ObalkyKnih-zjednodusena-odpoved-dotazovaciho-API|Varianta dotazovacího API s jednodušší odpovědí (výstup API pouze nejnutnějších parametrů pro zobrazení obálek a TOC)]]
-
-==Dokumentácia==
-* [[ObalkyKnih-zapojenie-dalsich-digitalnich-kniznic-Kramerius|Zapojenie ďalších digitálnych knižníc Kramerius]]
+==Úkol 1. - '''FULLTEXTY E-KNIH'''==
 * [[ObalkyKnih-import-eknih-z-baze-MLP|Import e-knih z báze MLP.cz]]
+* [[ObalkyKnih-import-eknih-z-baze-MLP|Import e-knih z API Kramerius]]
 * [[ObalkyKnih-web-pre-vytváranie-vazieb-medzi-titulmi|Webová stránka na vytváranie väzieb medzi titulmi]]
-* [[ObalkyKnih-vkladanie-a-vyhladavanie-viac-identifikatorov-isbn-rovnakeho-titulu|Vkladanie a vyhľadávanie viac identifikátorov isbn rovnakého titulu]]
+* [[ObalkyKnih-koncept-import-eknih-mestske-knihovny-Praha|Koncept: Import e-knih z báze MLP.cz]]
 
-==Návody==
+==Úkol 2. - '''KRAMERIUS'''==
+* [[ObalkyKnih-zapojenie-dalsich-digitalnich-kniznic-Kramerius|Zapojenie ďalších digitálnych knižníc Kramerius]]
+* [[ObalkyKnih-koncept-sklizeni-repositaru-Kramerius|Koncept: Sklízení dalších repositářů Kramerius (využití registru Kramerius)]]
+
+==Úkol 3. - '''SKENOVACÍ KLIENT'''==
+* [[ObalkyKnih-skenovani-titulov-s-viac-isbn|Skenovanie titulov s viac ISBN]]
+* [[ObalkyKnih-skenovani-vlastnich-pdf|Koncept: Možnost vkládání vlastních PDF pomocí skenovacího klienta]]
+* [[ObalkyKnih-skenovani-vicerych-autoru|Koncept: Možnost skenování vícerých autorů]]
+
+==Úkol 4. - '''OPTIMALIZACE'''==
+* [[ObalkyKnih-vkladanie-a-vyhladavanie-viac-identifikatorov-isbn-rovnakeho-titulu|Vkladanie a vyhľadávanie viac identifikátorov isbn rovnakého titulu]]
+* [[ObalkyKnih-zjednodusena-odpoved-dotazovaciho-API|Koncept: Varianta dotazovacího API s jednodušší odpovědí (výstup API pouze nejnutnějších parametrů pro zobrazení obálek a TOC)]]
 * [[Optimalizácia png obrázkov|Návod na optimalizáciu PNG obrázkov]]
