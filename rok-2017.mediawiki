@@ -1,5 +1,5 @@
 ==Koncepty==
-* [[ObalkyKnih-koncept-sklizeni-repositaru-Kramerius|Sklízení dalších repositářů Kramerius (vyuziti registru krameriu)]]
+* [[ObalkyKnih-koncept-sklizeni-repositaru-Kramerius|Sklízení dalších repositářů Kramerius (využití registru Kramerius)]]
 * [[ObalkyKnih-koncept-import-eknih-mestske-knihovny-Praha|Import e-knih z báze MLP.cz]]
 * [[ObalkyKnih-skenovani-vlastnich-pdf|Možnost vkládání vlastních PDF pomocí skenovacího klienta]]
 * [[ObalkyKnih-skenovani-vicerych-autoru|Možnost skenování vícerých autorů]]
