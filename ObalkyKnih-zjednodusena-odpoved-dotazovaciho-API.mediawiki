@@ -1,0 +1,20 @@
+* Zjednodušenou odpoveďou sa myslí odpoveď metadatového API iba s odkazmi na obálku a URL odkaz na detail záznamu na www.obalkyknih.cz
+
+* Pridanie parametra """simple""" do URI metadatového API
+<pre>
+http://cache1.obalkyknih.cz/api/books/?multi=[{%22isbn%22:%229788090251434%22}]&sigla=CBA001&pretty=1&simple=1
+</pre>
+
+* Odpoveď napr.
+<pre>
+[
+ {
+  "cover_preview510_url": "http://cache.obalkyknih.cz/file/cover/1686146/preview510",
+  "cover_thumbnail_url": "http://cache.obalkyknih.cz/file/cover/1686146/thumbnail",
+  "cover_icon_url": "http://cache.obalkyknih.cz/file/cover/1686146/icon",
+  "backlink_url": "http://www.obalkyknih.cz/view?isbn=9788090251434",
+  "book_id": "110273872",
+  "cover_medium_url": "http://cache.obalkyknih.cz/file/cover/1686146/medium"
+ }
+]
+</pre>
