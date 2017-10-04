@@ -1,0 +1,21 @@
+* Bude slúžiť pre vkladanie obálok a obsahov elektronických dokumentov, ktoré nie je možné skenovať.
+
+* Implmenetovať ako rozšírenie súčasného vkladania obrázkov z lokálneho PC.
+
+* Použiť GhostScript pre konverziu stránok PDF na obrázky a ako základ zobrať https://www.codeproject.com/kb/cs/ghostscriptusewithcsharp.aspx
+
+* Nenačíta sa náhľad všetkých stránok PDF (lebo by to trvalo dlho), ale bude možné zvoliť rozsah stránok k náhľadu.
+
+* Zo stránok náhľadu viz. 2. obr. bude možné klasickými windows výbermi rozsahu (spomocou kláves SHIFT a CTRL + klikanie myšou) zvoliť jednu i viac stránok. Po potvrdení výberu sa vloží do skenovacieho klienta viac stránok TOC.
+
+* V prípade vloženia obálky i TOC z toho istého PDF súboru (bude najbežnejší prípad) bude postačovať vložiť PDF iba raz. Pri opakovanom vyvolaní dialogového okna pre voľbu stránok bude už dialogové okno poznať o aké PDF sa jednalo.
+
+
+===Odkazy pre vloženie obálok===
+
+[[https://github.com/cbvk/obalkyknih/blob/master/images/okcz_wiki_2017/sken-pdf1.png]]
+
+
+===Dialogové okno pre výber stránok z PDF===
+
+[[https://github.com/cbvk/obalkyknih/blob/master/images/okcz_wiki_2017/sken-pdf1.png]]
