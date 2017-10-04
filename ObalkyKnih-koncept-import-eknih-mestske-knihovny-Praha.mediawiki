@@ -1,0 +1,15 @@
+* Zdrojem e-knih bude OAI [http://web2.mlp.cz/cgi/oai?verb=ListRecords&set=ebook&metadataPrefix=marc21 http://web2.mlp.cz/cgi/oai?verb=ListRecords&set=ebook&metadataPrefix=marc21]
+
+* Zdroj obsahuje informace ohledně názvu titulu, autora (včetně ID z autoritní báze NKP), ale získání identifikátorů EAN, ISBN, NBN, ... originálních titulů, pro automatizované napojení na záznamy monografií je zatím otázné.
+
+* Záznamy se budou zakládat do existující DB tabulky ''book'' s příznakem identifikujícím e-knihu.
+
+* Bude vytvořena relační tabulka typu M:N pro svázání e-knihy s monografií. Jednu eknihu bude možné svázat s vícerými monografiemi. Jedna monografie zároveň může obsahovat relaci s vícerými e-knihami.
+
+* Bude vytvořena tabulka parametrů e-knihy. Parametry budou např. URL ve formátu epub, pdb, pdf, a jiných. Seznam parametrů nebude omezený tj. bude možné přidat do budoucna i nový formát e-knihy. Nutné vytvořit příznak parametru "toto je formát eknihy ke stažení" v číselníku typů vazeb (DB tabulka číselníku na toto určena).
+
+* K metadatovému kontejneru připojit pole svázaných e-knihy (i více) a u e-knihy vypsat všechny dostupné formáty. Odkazy budou originální, nacházející se v feedu tj. soubory se nebudou stahovat na OKCZ.
+
+* Protože neexistuje zdroj relací e-kniha - monografie, budou se automaticky vytvářen návrhy na párování. Administrátor OKCZ musí rozhodnout, jestli daná vazba je správná, nebo ne. Schválením návrhu se vazba vytvoří.
+
+* Druhým rozhraním, kterým bude schopen správce OKCZ svazovat monografie a e-knihy bude detail záznamu. Na něm bude v případě monografie možné vyhledat e-knihu, a v případě e-knihy vyhledat monografii ke svázání.
