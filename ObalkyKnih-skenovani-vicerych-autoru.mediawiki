@@ -1,0 +1,8 @@
+* V súčasnosti je možné vložiť jedinú fotografiu autora. Prvého autora (buďto hlavného, alebo prvého vedľajšieho ak hlavný neexistuje). Cieľom je rozšíriť na možnosť skenovania všetkých uvedených autorov diela, ktoré majú uvedený identifikátor národnej autority.
+* Spôsob zadávania údajov na 1. záložke sa nezmenil. Tj. ani možnosť zadať autora slovne ako je to doteraz. Obálky knih.cz obsahujú údaje o názve titulu a autorovi iba ako dodatočnú informáciu, kvôli vlastnej webovej stránke www.obalkyknih.cz. Záložka č.1 skenovacieho klienta "Metadata" je bez zmeny.
+* Zmena je na záložke č.2 "Skenování", kde po odskenovaní foto autora sa zobrazuje vstupné drop-down pole so zoznamom všetkých autorov diela.
+* Je možné zmeniť autora u každej zoskenovanej fotky. V prípade ak novo zvolená osoba už bola zoskenovaná, so súčasnou sa prehodí = neni možné skenovať 2 a viac foto rovnakého autora.
+
+Prvok GUI (zoznam skenov na ľavej strane na záložke "Skenovať"):
+
+[[https://github.com/cbvk/obalkyknih/blob/master/images/okcz_wiki_2017/sken-auth1.png]]
