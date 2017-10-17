@@ -20,11 +20,11 @@ Zdroje e-knih jsou:
 
 * Prvním krokem je výber jednoho, nebo i více titulů z nalezených možností. Druhým krokem výber typu vazby (volba ebook je výchozí a není potřeba měnit) a posledním krokem potvrzením tlačítkem "Vytvořit vazbu". Stránka bude opakovaně načtena a dojde ke svázání zvolených titulů. Pokud byl zvolen titul z báze NKC, bude tento stažen a uložen do DB OKCZ.
 
-![alt text](https://github.com/cbvk/obalkyknih/blob/master/images/okcz_wiki_2017/vazby2.PNG)
+![alt text](https://github.com/cbvk/obalkyknih/blob/master/images/okcz_wiki_2017/vazby2.png)
 
 * Pokud už titul vazby obsahuje, jsou vypsány na té samé stránce detailu záznamu zvazovaného i zvázaného titulu. Tj. protejšek uvidíme i na stránce detailu svázaného dokumentu. To samé platí i o metadatovém API. Informace o e-knize je i v případě vyhledání obou dokumentů (zdroje i cíle).
 
-![alt text](https://github.com/cbvk/obalkyknih/blob/master/images/okcz_wiki_2017/vazby3.PNG)
+![alt text](https://github.com/cbvk/obalkyknih/blob/master/images/okcz_wiki_2017/vazby3.png)
 
 ## Vytváření vazeb s návrhů v případě crawlera e-knih MLP
 
