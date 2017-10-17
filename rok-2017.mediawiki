@@ -1,7 +1,7 @@
 ==Úkol 1. - '''FULLTEXTY E-KNIH'''==
 * [[ObalkyKnih-import-eknih-z-baze-MLP|Import e-knih z báze MLP.cz]]
 * [[ObalkyKnih-import-eknih-z-baze-MLP|Import e-knih z API Kramerius]]
-* [[ObalkyKnih-web-pre-vytváranie-vazieb-medzi-titulmi|Webová stránka na vytváranie väzieb medzi titulmi]]
+* [[ObalkyKnih-web-pre-vytváranie-vazieb-medzi-titulmi|Administrace vazeb titulů eknih]]
 * [[ObalkyKnih-koncept-import-eknih-mestske-knihovny-Praha|Koncept: Import e-knih z báze MLP.cz]]
 
 ==Úkol 2. - '''KRAMERIUS'''==
