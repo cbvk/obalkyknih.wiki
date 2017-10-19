@@ -19,5 +19,3 @@ perl -w /opt/obalky/script/obalky_server.pl -p 3999
 </pre>
 
 [[https://github.com/cbvk/obalkyknih/blob/master/images/okcz_wiki_2017/procesy.png]]
-
-[http://obalkyknih.cz/okcz-balancer Kontrola funkčnosti load balancera]
