@@ -1,19 +1,22 @@
 =='''FULLTEXTY E-KNIH'''==
+* [[ObalkyKnih-fulltexty-eknih|Obohatenie OKCZ o odkazy na fulltexty e-knih]]
+* [[ObalkyKnih-web-pre-vytváranie-vazieb-medzi-titulmi|Administrace vazeb titulů eknih]]
 * [[ObalkyKnih-import-eknih-z-baze-MLP|Import e-knih z báze MLP.cz]]
 * [[ObalkyKnih-import-eknih-z-baze-MLP|Import e-knih z API Kramerius]]
-* [[ObalkyKnih-web-pre-vytváranie-vazieb-medzi-titulmi|Administrace vazeb titulů eknih]]
 * [[ObalkyKnih-koncept-import-eknih-mestske-knihovny-Praha|Koncept: Import e-knih z báze MLP.cz]]
 
 =='''KRAMERIUS'''==
+* [[ObalkyKnih-crawler-Kramerius|Obohatenie OKCZ o dáta zozbierané z digitálnych knižníc Kramerius]]
 * [[ObalkyKnih-zapojenie-dalsich-digitalnich-kniznic-Kramerius|Zapojenie ďalších digitálnych knižníc Kramerius]]
 * [[ObalkyKnih-koncept-sklizeni-repositaru-Kramerius|Koncept: Sklízení dalších repositářů Kramerius (využití registru Kramerius)]]
 
 =='''SKENOVACÍ KLIENT'''==
-* [[ObalkyKnih-skenovani-titulov-s-viac-isbn|Skenovanie titulov s viac ISBN]]
 * [[ObalkyKnih-skenovani-vlastnich-pdf|Koncept: Možnost vkládání vlastních PDF pomocí skenovacího klienta]]
 * [[ObalkyKnih-skenovani-vicerych-autoru|Koncept: Možnost skenování vícerých autorů]]
+* [[ObalkyKnih-skenovani-titulov-s-viac-isbn|Skenovanie titulov s viac ISBN]]
 
 =='''OPTIMALIZACE'''==
-* [[ObalkyKnih-vkladanie-a-vyhladavanie-viac-identifikatorov-isbn-rovnakeho-titulu|Vkladanie a vyhľadávanie viac identifikátorov isbn rovnakého titulu]]
 * [[ObalkyKnih-zjednodusena-odpoved-dotazovaciho-API|Koncept: Varianta dotazovacího API s jednodušší odpovědí (výstup API pouze nejnutnějších parametrů pro zobrazení obálek a TOC)]]
 * [[Optimalizácia png obrázkov|Návod na optimalizáciu PNG obrázkov]]
+* [[Optimalizácia-behu-procesov-backendu|Optimalizácia behu procesov backendu]]
+* [[ObalkyKnih-vkladanie-a-vyhladavanie-viac-identifikatorov-isbn-rovnakeho-titulu|Vkladanie a vyhľadávanie viac identifikátorov isbn rovnakého titulu]]
