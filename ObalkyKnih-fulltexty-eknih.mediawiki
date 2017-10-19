@@ -1,0 +1,79 @@
+==Cieľ==
+
+Doplniť metadáta dokumentov o odkazy na fulltexty e-kníh zverejnené inými organizáciami.
+
+Zdroje e-knih riešené v roku 2017:
+* MLP - Městská knihovna v Praze (OAI set nad digitalizovanými dokumentami - viaceré formáty)
+* Kramerius (zber URL na fulltexty vrámci Kramerius API - vo formáte PDF)
+
+==Komponenty==
+
+* Úprava dátového modelu pre umožnenie obohatenia o odkazy e-kníh.
+* Úprava dátového modelu pre umožnenie zväzovania dokumentov v bázi OKCZ navzájom.
+* Nový proces crawlera '''crawler-ebook'''.
+* Nový proces pre výrobu návrhov väzieb medzi dokumentami.
+* Úprava webu obálkyknih.cz pre podporu procesu zväzovania dokumentov.
+
+==Dátový model==
+
+[[https://github.com/cbvk/obalkyknih/blob/master/images/okcz_wiki_2017/diag-ebook.png]]
+
+==Doplnenie do metadatového kontajnera vereného API==
+
+URL adresy digitalizovaných dokumentov pri dotaze na metadáta knihy.
+
+<pre>
+[
+ {
+  "ean": "9788075326959",
+  "bib_title": "Její pastorkyňa",
+  "cover_preview510_url": "https://cache.obalkyknih.cz/file/cover/1675687/preview510",
+  "backlink_url": "https://www.obalkyknih.cz/view?isbn=9788075326959",
+  "book_id": "127741645",
+  "cover_medium_url": "https://cache.obalkyknih.cz/file/cover/1675687/medium",
+  "ebook": [
+   {
+    "url": "https://web2.mlp.cz/koweb/00/04/32/95/51/jeji_pastorkyna.epub",
+    "type": "epub"
+   },
+   {
+    "url": "https://web2.mlp.cz/koweb/00/04/32/95/51/jeji_pastorkyna.html",
+    "type": "html"
+   },
+   {
+    "url": "https://web2.mlp.cz/koweb/00/04/32/95/51/jeji_pastorkyna.pdf",
+    "type": "pdf"
+   },
+   {
+    "url": "https://web2.mlp.cz/koweb/00/04/32/95/51/jeji_pastorkyna.prc",
+    "type": "prc"
+   }
+  ]
+ }
+]
+</pre>
+
+==Proces crawlera==
+
+Slúži pre zber dát z OAI setu digitalizovaných dokumentov MLP a taktiež následne vytvára návrhy na párovanie na papierové dokumenty zozbieraných titulov.
+
+<pre>
+perl -w /opt/obalky/bin/crawler-ebook.pl period 2017-01-01 2017-12-31
+perl -w /opt/obalky/bin/crawler-ebook.pl today
+</pre>
+
+[http://web2.mlp.cz/cgi/oai?verb=ListRecords&set=ebook&metadataPrefix=marc21&from=2017-01-01&until=2017-12-31 URL adresa zdroja]
+
+Cieľom crawlera je:
+* získanie identifikátorov ISBN, ISSN, NBN, OCLC, 
+* získať názov titulu, autorov, rok vydania, anotáciu,
+* získať nové a aktualizovať existujúce odkazy na fulltexty
+* nezbierajú sa obálky (vhodné by bolo požiadať o doplnenie)
+* neexistujú relácie na papierové dokumenty, preto je pre každý dokument spustená i funkcia navrhujúca väzby.
+
+Návrh väzieb na súvisiace dokumenty:
+* Dotazom do báze NKC na titul a autora diela pomocou Z39.50.
+* Ako relevantné sa berú výsledky do 10 záznamov.
+* Návrhy sa neukladajú do báze OKCZ okamžite, ale čakajú na schválenie/zamietnutie správcom OKCZ.
+
+Popis správy relácií na následujúcej Wiki stránke.
