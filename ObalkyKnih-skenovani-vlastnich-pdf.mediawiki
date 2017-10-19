@@ -18,4 +18,4 @@
 
 ===Dialogové okno pre výber stránok z PDF===
 
-[[https://github.com/cbvk/obalkyknih/blob/master/images/okcz_wiki_2017/sken-pdf1.png]]
+[[https://github.com/cbvk/obalkyknih/blob/master/images/okcz_wiki_2017/sken-pdf2.png]]
