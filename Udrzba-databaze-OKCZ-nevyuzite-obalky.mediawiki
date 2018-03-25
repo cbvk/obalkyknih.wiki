@@ -1,0 +1,19 @@
+==Deduplikace==
+
+* script deduplicate_general.pl test|production start_ID end_ID
+* Vstupem je rozsah ID, v rozsahu kterych se maji zaznamy k deduplikaci vyhledavat - predmet deduplikace. Zaznamy, ktere se vyhodnoti jako shodne (duplikaty) muzou byt mimo tento rozsah.
+* Zaznamy k deduplikaci se berou ty s obalkou.
+* Prvni krok: vyhledani zaznamu se stejnym ISBN/EAN13. Master zaznam = zdrojovy, slave zaznam = nalezeny se stejnym ISBN/EAN13.
+** Ziskame identifikatory ISBN/EAN13, NBN a OCLC ze zaznamu
+** Vyhlasime kolizi - nepokracujeme v slucovani zaznamu, pokud se neshoduji tyto 3 typy identifikatoru. Tj. nesnazime se slucovat identifikatory, pouze doplnovat. Pokud by slave zaznam obsahoval identifikator, ktery u master zaznamu neni, doplnime do master zaznamu. Taky dopln ISMN.
+** Dalsi data k doplneni ze slave zaznamu jsou:
+*** nazev autora
+*** nazev titulu
+*** obalka a toc
+*** anotace, hodnoceni a citace
+** Po nalezeni dat k doplneni do master zaznamu, bude zahajeno mergovani - jednoducheho typu = doplneni do master zaznamu.
+** Slave zaznam - duplikat bude z DB smazan
+** V rezimu test nedojde k vymazani, pouze k vypsani dat zaznamu, ktery by v rezimu production script smazal.
+** V pripade zmeny hodnoceni, budou u master zaznamu prepocteny agregaty
+** FEsync - odstraneni smazaneho slave zaznamu na cache serverech
+* Stejny postup bude zachovan i pro identifikatory NBN a OCLC.
