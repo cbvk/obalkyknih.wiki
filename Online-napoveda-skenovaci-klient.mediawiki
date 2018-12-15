@@ -7,6 +7,20 @@
 
 =Změny=
 
+===Změny ve verzi 0.38:===
+
+* Skenování seznamu literatury.
+
+
+
+===Změny ve verzi 0.37:===
+
+* Upozornění na obálky s nízkou kvalitou, které je doporučené přeskenovat.
+* Ukládání nastavení jasu a kontrastu na záložce skenování.
+* Menší opravy chyb na podnět uživatelů skenovacího klienta.
+* Možnost uložení více různých ISBN k jednomu titulu.
+
+
 ===Změny ve verzi 0.36:===
 
 * Skenování vícerých autorů díla. Po odskenování foto autora máte na výběr seznam jmen autorů daného díla. Jsou k dispozici všichni vedlejší autoři díla nacházející se ve vašem bibliografickém záznamu.
