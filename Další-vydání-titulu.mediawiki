@@ -1,9 +1,9 @@
 ===Další vydání titulu===
 
-Cílem je zobrazení informací o souvisejících titulech na webových stránkách obálek knih a v metadatovém kontejneru dotazovacího API a to:
+Cílem je zobrazení informací o souvisejících titulech na webových stránkách obálek knih a v metadatovém kontejneru dotazovacího API:
 
-* další vydání stejného titulu,
-* další titul série.
+* Další vydání titulu.
+* Další titul série.
 
 Informace o dalších vydáních je obsažena ve stávajícím metadatovém kontejneru API (https://cache.obalkyknih.cz/api/books). Příklad:
 
