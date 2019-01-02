@@ -1,0 +1,33 @@
+===Další vydání titulu===
+
+Cílem je zobrazení informací o souvisejících titulech na webových stránkách obálek knih a v metadatovém kontejneru dotazovacího API a to:
+
+* další vydání stejného titulu,
+* další titul série.
+
+Informace o dalších vydáních je obsažena ve stávajícím metadatovém kontejneru API (https://cache.obalkyknih.cz/api/books). Příklad:
+
+ https://cache.obalkyknih.cz/api/books/?multi=[{"isbn":"9788072543212"}]
+
+Odpověď API obsahuje nově pole objektů:
+
+<pre>
+other_editions: [
+  {
+    "oclc": "(OCoLC)36608211",
+    "ean": "9788085875041",
+    "book_id": "110293031",
+    "nbn": "cnb000107216",
+    "edition": "2. vyd.",
+  }, {
+    "oclc": "(OCoLC)42029851",
+    "ean": "9788072540013",
+    "book_id": "110274484",
+    "nbn": "cnb000605266",
+    "edition": "Vyd. 3."
+  }
+]
+</pre>
+
+Stejný seznam "dalších vydání" titulu je k dispozici i na stránkách obálek knih v detailu záznamu:<br/>
+https://www.obalkyknih.cz/view?isbn=9788072543212
