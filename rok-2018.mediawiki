@@ -1,0 +1,6 @@
+==Články pro implementátory==
+* [[recommendation_system_api|Doporučování literatury]]
+* [[book_relations|Další vydání titulu]]
+* [[book_bibliography|Seznam použité literatury]]
+
+==Články pro administrátory projektu obálky knih==
