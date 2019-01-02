@@ -1,0 +1,129 @@
+===Doporučování literatury===
+
+Cílem této nové služby obálek knih je nabízet další literaturu k četbě čtenářům, na základě podobnosti titulů a na základě historie výpůjček čtenářů s podobnými zájmy.
+
+API doporučování literatury je možné používat těmito způsoby:
+
+* '''Doporučování literatury na základě titulu''' - API má za úkol nabídnout seznam X podobných titulů na výstupu na základě jedné knihy na vstupu API.
+
+Tento typ dotazu na API je vhodý pro všechny knihovny, které v součanosti používají API obálek knih bez nutnosti poskytování jakýchkoliv dat o výpůjčkách čtenářů ze strany knihovny. Výsledný seznam doporučených titulů je možné využít např. na stránce detailu záznamu KIS.
+
+* '''Doporučování literatury na základě čtenáře''' - API má za úkol nabídnout seznam X podobných titulů na výstupu na základě známého čtenáře a jeho historie výpůjček.
+
+Tento typ dotazu na API je vhodný pro knihovny, které jsou ochotny poskytovat anonymizovaná data o výpůjčkách čtenářů, na základě kterých budou hledány tituly vypůjčené jinými čtenáři se shodnými zájmy (vypůjčenými tituly). Výsledný personalizovaný seznam doporučených titulů je možné použít na stránce konta čtenáře v KIS.
+
+Oba typy doporučování probíhají následujícímy způsoby:
+
+* '''Content-based filtrace''' - filtrace na základě obsahu bibliografického záznamu. Hledání dalších titulů série, dalších titulů stejných autorů, doporučování podle klíčových slov.
+* '''Collaborativní filtrace''' - doporučování podle historie anonymizovaných výpůjček jiných čtenářů u kterých se našla shoda s jedním nebo více hledanými tituly.
+* S content-based i kolaborativní filtrací se pracuje v případě doporučování literatury na základě titulu i na základě čtenáře. S collaborativní filtrací se pracuje dokonce i v případě dotazů knihoven, které používají pouze doporučování na základě titulu a neposkytují anonymizovaná data výpůjček.
+
+
+===Způsob použití API===
+
+API je dostupné na adresách:
+* https://cache1.obalkyknih.cz/api/doporuc
+* https://cache2.obalkyknih.cz/api/doporuc
+
+Vstupní parametry:
+* multi - Objekt s identifikátory bibliografického záznamu v případě doporučení na základě titulu.
+** isbn - ISBN, ISSN, nebo EAN tak jak se vyskytují v bibliografickém záznamu.
+** nbn - ČNB, nebo vlastní identifikátor sigla-sysno, tak jak jej znáte ze současného API obálek knih.
+** oclc - Identifikátor OCoLC.
+* sigla - Sigla knihovny v případě doporučení na základě čtenáře.
+* user - Anonymizovaný identifikátor čtenáře v případě doporučení na základě čtenáře.
+
+Dotaz API doporučování literatury na základě titulu (je moožné se dotazovat na jeden, dva, nebo všechny identifikátory z možných isbn/issn/ean, čnb/nbn a oclc):
+
+ https://cache.obalkyknih.cz/api/doporuc?multi={"isbn":"978-80-904935-3-7","nbn":"cnb002750011","oclc":"(OCoLC)946291306"}
+
+Dotaz API doporučování literatury na základě čtenáře (je potřebné se dotazovat identifikátorem knihovny SIGLA a anonymizovaným identifikátorem):
+
+ https://cache.obalkyknih.cz/api/doporuc?multi={"sigla":"CBA001","user":"6mapWQXT0h1RQxB/T4iqzI7cdt3AQzUYcNW7HO2f6gnu6vQ016SUGHxyWFlNubGLVpPM80/gRzsmvWXllgo85g=="}
+
+Odpovědí API budou i tituly, které nebudou součástí fondu Vaši knihovny. Proto doporučujeme výsledný seznam filtrovat.
+
+
+===Registrace sběru dat pro účely doporučení na základě výpůjček čtenáře===
+
+Pro účely doporučování na základe dřívějších výpůjček čtenáře je potřebné zpřístupnit anonymizovaná data výpůjček čtenářů. Sběr re realizován dotazem na Vámi zpřístupněný OAI PMH set, který obsahuje identifikátory vypůjčeného titulu ISBN/ISSN/EAN/ČNB/OCLC a informace o čtenáři s anonymizovaným identifikátorem.
+
+Formát dat OAI PMH:
+
+{| class="wikitable"
+! width="100px" | Subtag !! width="100px" | Popis
+|-
+| 015a || ČNB
+|-
+| 020a || ISBN
+|-
+| 022a || ISSN
+|-
+| 024a || EAN
+|-
+| 035a || OCLC
+|-
+| 902a || ISBN u integračních zdrojů
+|-
+| 100o || pohlaví (M=muž, Z=žena, O=ostatní) *nepovinné
+|-
+| 100p || věk čtenáře v době výpůjčky *nepovinné
+|-
+| 100r || hešované, nebo šifrované ID čtenáře '''*povinné'''
+|-
+| 100s || typ čtenáře, pokud je informace dostupná (DU=důchodce, VS=vysoká škola, SS=střední škola, PR=pracující, ZA=žák, OS=ostatní) *nepovinné
+|-
+| 200p || PSČ čtenáře pro pozdější upřesnění na základě polohy *nepovinné
+|-
+| T03o || datum výpůjčky ve formátu RRRRMMDD *nepovinné
+|-
+| T03t || ID titulu v zdrojovém KIS  *nepovinné
+|} 
+
+<br/>
+Další podmínkou je registrace adresy OAI setu na stránkách www.obalkyknih.cz v sekci "DOPORUČ" po přihlášení účtem Vaši knihovny.
+<br/>
+
+[[https://github.com/cbvk/obalkyknih/blob/master/images/okcz_wiki_2018/registrace-doporucovani-literatury.png]]
+
+
+===Příklad odpovědi OAI PMH===
+<pre>
+<OAI-PMH xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd"><responseDate>2018-11-02T13:07:58Z</responseDate>
+<request verb="ListRecords" from="2018-08-01" until="2018-08-01" metadataPrefix="vas prefix" set="vas set">vase URL</request>
+<ListRecords>
+  <record>
+    <header>
+      <identifier>identifikator</identifier>
+      <datestamp>2018-08-01T10:03:31Z</datestamp>
+      <setSpec>vas set</setSpec>
+    </header>
+    <metadata>
+      <marc:record xsi:schemaLocation="http://www.loc.gov/MARC21/slim http://www.loc.gov/standards/marcxml/schema/MARC21slim.xsd">
+        <marc:leader/>
+        <marc:controlfield tag="001">1234567890</marc:controlfield>
+        <marc:datafield tag="015" ind1=" " ind2=" ">
+          <marc:subfield code="a">cnb002587339</marc:subfield>
+        </marc:datafield>
+        <marc:datafield tag="020" ind1=" " ind2=" ">
+          <marc:subfield code="a">978-80-260-6070-3</marc:subfield>
+        </marc:datafield>
+        <marc:datafield tag="035" ind1=" " ind2=" ">
+          <marc:subfield code="a">(OCoLC)913563399</marc:subfield>
+        </marc:datafield>
+        <marc:datafield tag="100" ind1=" " ind2=" ">
+          <marc:subfield code="p">64</marc:subfield>
+          <marc:subfield code="r">vas hash</marc:subfield>
+          <marc:subfield code="s">DU</marc:subfield>
+        </marc:datafield>
+        <marc:datafield tag="200" ind1=" " ind2=" ">
+          <marc:subfield code="p">37001</marc:subfield>
+        </marc:datafield>
+        <marc:datafield tag="T03" ind1=" " ind2=" ">
+          <marc:subfield code="o">20180801</marc:subfield>
+          <marc:subfield code="t">ID titulu</marc:subfield>
+        </marc:datafield>
+      </marc:record>
+    </metadata>
+  </record>
+</pre>
