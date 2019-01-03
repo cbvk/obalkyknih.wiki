@@ -20,7 +20,8 @@ other_editions: [
     "book_id": "110293031",
     "nbn": "cnb000107216",
     "edition": "2. vyd.",
-  }, {
+  },
+  {
     "oclc": "(OCoLC)42029851",
     "ean": "9788072540013",
     "book_id": "110274484",
@@ -33,30 +34,30 @@ other_editions: [
 a
 
 <pre>
-  "other_relations": [
-   {
+"other_relations": [
+  {
     "oclc": "(OCoLC)45490848",
     "ean": "9788072770168",
     "book_id": "110035751",
     "nbn": "cnb000970740",
     "edition": "I., Berounsko, Hořovicko, Rakovnicko, Kladensko, Slánsko, Mělnicko, Brandýsko a Mladoboleslavsko"
-   },
-   {
+  },
+  {
     "oclc": "(OCoLC)45679776",
     "ean": "9788072770298",
     "book_id": "110089130",
     "nbn": "cnb000976138",
     "edition": "II., Příbramsko a střední Povltaví, Sedlčansko a Voticko, Benešovsko a Vlašimsko, Posázaví, Kutnohorsko, Kolínsko a Nymbursko"
-   },
-   {
+  },
+  {
     "oclc": "(OCoLC)50342703",
     "ean": "9788072770519",
     "book_id": "110359318",
     "nbn": "cnb000999937",
     "edition": "III., Praha a okolí"
-   },
-   ...
-   ...
+  },
+  ...
+  ...
 ]
 </pre>
 
