@@ -2,12 +2,13 @@
 
 Cílem je zobrazení informací o souvisejících titulech na webových stránkách obálek knih a v metadatovém kontejneru dotazovacího API:
 
-* Další vydání titulu.
-* Další titul série.
+* Další vydání stejného titulu.
+* Další související tituly.
 
-Informace o dalších vydáních je obsažena ve stávajícím metadatovém kontejneru API (https://cache.obalkyknih.cz/api/books). Příklad:
+Informace o dalších vydáních titulu a souvisejících titulech je obsažena ve stávajícím metadatovém kontejneru API (https://cache.obalkyknih.cz/api/books). Příklad:
 
  https://cache.obalkyknih.cz/api/books/?multi=[{"isbn":"9788072543212"}]
+ https://cache.obalkyknih.cz/api/books/?multi=[{"isbn":"9788072772438"}]
 
 Odpověď API obsahuje nově pole objektů:
 
@@ -29,5 +30,37 @@ other_editions: [
 ]
 </pre>
 
-Stejný seznam "dalších vydání" titulu je k dispozici i na stránkách obálek knih v detailu záznamu:<br/>
-https://www.obalkyknih.cz/view?isbn=9788072543212
+a
+
+<pre>
+  "other_relations": [
+   {
+    "oclc": "(OCoLC)45490848",
+    "ean": "9788072770168",
+    "book_id": "110035751",
+    "nbn": "cnb000970740",
+    "edition": "I., Berounsko, Hořovicko, Rakovnicko, Kladensko, Slánsko, Mělnicko, Brandýsko a Mladoboleslavsko"
+   },
+   {
+    "oclc": "(OCoLC)45679776",
+    "ean": "9788072770298",
+    "book_id": "110089130",
+    "nbn": "cnb000976138",
+    "edition": "II., Příbramsko a střední Povltaví, Sedlčansko a Voticko, Benešovsko a Vlašimsko, Posázaví, Kutnohorsko, Kolínsko a Nymbursko"
+   },
+   {
+    "oclc": "(OCoLC)50342703",
+    "ean": "9788072770519",
+    "book_id": "110359318",
+    "nbn": "cnb000999937",
+    "edition": "III., Praha a okolí"
+   },
+   ...
+   ...
+]
+</pre>
+
+Seznam "dalších vydání" titulů a "souvisejících" titulů je k dispozici i na stránkách obálek knih v detailu záznamu:<br/>
+[[https://www.obalkyknih.cz/view?isbn=9788072543212]]
+<br/>
+[[https://www.obalkyknih.cz/view?book_id=110386034]]
