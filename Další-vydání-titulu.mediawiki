@@ -10,7 +10,7 @@ Informace o dalších vydáních titulu a souvisejících titulech je obsažena 
  https://cache.obalkyknih.cz/api/books/?multi=[{"isbn":"9788072543212"}]
  https://cache.obalkyknih.cz/api/books/?multi=[{"isbn":"9788072772438"}]
 
-Odpověď API obsahuje nově pole objektů:
+Odpověď API obsahuje nové pole objektů:
 
 <pre>
 other_editions: [
