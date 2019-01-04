@@ -1,10 +1,10 @@
 ===Seznam použité literatury===
 
-Cílem je skenování a zpřístupnění seznamu literatury u titulů ve formě obrázku titulní stránky, PDF všech skenovaných stránek včetně OCR vrstvy, jak je tomu u TOC.
+Cílem je skenování a zpřístupnění seznamu literatury u titulů ve formě obrázku titulní stránky, PDF všech skenovaných stránek včetně OCR vrstvy, jak je tomu i u TOC.
 
 Workflow:
 
-* Skenování pomocí aplikace skenovacího klienta verze minimálně v0.38, který jako první podporuje skenování seznamu literatury. Skenování probíhá obdobným způsobem jako skenování obsahů TOC.
+* Skenování pomocí aplikace skenovacího klienta verze minimálně 0.38, který jako první podporuje skenování seznamu literatury. Skenování probíhá obdobným způsobem jako skenování obsahů TOC.
 * Získání dat KIS pomocí metadatového kontejneru obvyklým způsobem, který je obohacen o URL seznamu literatury. Příklad dotazu:
 
  https://cache.obalkyknih.cz/api/books/?multi=[{"nbn":"cnb000034193"}]
