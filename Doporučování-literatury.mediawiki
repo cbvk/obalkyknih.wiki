@@ -6,7 +6,7 @@ API doporučování literatury je možné používat těmito způsoby:
 
 * '''Doporučování literatury na základě titulu''' - API má za úkol nabídnout seznam X podobných titulů na výstupu na základě jedné knihy na vstupu API.
 
-Tento typ dotazu na API je vhodý pro všechny knihovny, které v součanosti používají API obálek knih bez nutnosti poskytování jakýchkoliv dat o výpůjčkách čtenářů ze strany knihovny. Výsledný seznam doporučených titulů je možné využít např. na stránce detailu záznamu KIS.
+Tento typ dotazu na API je vhodný pro všechny knihovny, které v současnosti používají API obálek knih bez nutnosti poskytování jakýchkoliv dat o výpůjčkách čtenářů ze strany knihovny. Výsledný seznam doporučených titulů je možné využít např. na stránce detailu záznamu KIS.
 
 * '''Doporučování literatury na základě čtenáře''' - API má za úkol nabídnout seznam X podobných titulů na výstupu na základě známého čtenáře a jeho historie výpůjček.
 
@@ -33,7 +33,7 @@ Vstupní parametry:
 * sigla - Sigla knihovny v případě doporučení na základě čtenáře.
 * user - Anonymizovaný identifikátor čtenáře v případě doporučení na základě čtenáře.
 
-Dotaz API doporučování literatury na základě titulu (je moožné se dotazovat na jeden, dva, nebo všechny identifikátory z možných isbn/issn/ean, čnb/nbn a oclc):
+Dotaz API doporučování literatury na základě titulu (je možné se dotazovat na jeden, dva, nebo všechny identifikátory z možných isbn/issn/ean, čnb/nbn a oclc):
 
  https://cache.obalkyknih.cz/api/doporuc?multi={"isbn":"978-80-904935-3-7","nbn":"cnb002750011","oclc":"(OCoLC)946291306"}
 
@@ -46,7 +46,7 @@ Odpovědí API budou i tituly, které nebudou součástí fondu Vaši knihovny. 
 
 ===Registrace sběru dat pro účely doporučení na základě výpůjček čtenáře===
 
-Pro účely doporučování na základe dřívějších výpůjček čtenáře je potřebné zpřístupnit anonymizovaná data výpůjček čtenářů. Sběr re realizován dotazem na Vámi zpřístupněný OAI PMH set, který obsahuje identifikátory vypůjčeného titulu ISBN/ISSN/EAN/ČNB/OCLC a informace o čtenáři s anonymizovaným identifikátorem.
+Pro účely doporučování na základe dřívějších výpůjček čtenáře je potřebné zpřístupnit anonymizovaná data výpůjček čtenářů. Sběr je realizován dotazem na Vámi zpřístupněný OAI PMH set, který obsahuje identifikátory vypůjčeného titulu ISBN/ISSN/EAN/ČNB/OCLC a informace o čtenáři s anonymizovaným identifikátorem.
 
 Formát dat OAI PMH:
 
