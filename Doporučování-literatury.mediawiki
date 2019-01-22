@@ -88,6 +88,7 @@ Další podmínkou je registrace adresy OAI setu na stránkách www.obalkyknih.c
 
 
 ===Příklad odpovědi OAI PMH===
+
 <pre>
 <OAI-PMH xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd"><responseDate>2018-11-02T13:07:58Z</responseDate>
 <request verb="ListRecords" from="2018-08-01" until="2018-08-01" metadataPrefix="vas prefix" set="vas set">vase URL</request>
@@ -127,3 +128,7 @@ Další podmínkou je registrace adresy OAI setu na stránkách www.obalkyknih.c
     </metadata>
   </record>
 </pre>
+
+===Odkazy===
+
+[https://okczd.obalkyknih.cz/| Webové rozhraní pro doporučování literatury (obsahuje grafickou reprezentaci odpovědi API)]
