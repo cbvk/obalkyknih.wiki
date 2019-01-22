@@ -131,4 +131,4 @@ Další podmínkou je registrace adresy OAI setu na stránkách www.obalkyknih.c
 
 ===Odkazy===
 
-[https://okczd.obalkyknih.cz/| Webové rozhraní pro doporučování literatury (obsahuje grafickou reprezentaci odpovědi API)]
+[http://okczd.obalkyknih.cz/| Webové rozhraní pro doporučování literatury (obsahuje grafickou reprezentaci odpovědi API)]
