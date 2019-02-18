@@ -53,6 +53,8 @@ Formát dat OAI PMH:
 {| class="wikitable"
 ! width="100px" | Subtag !! width="100px" | Popis
 |-
+| 001 ||  ID záznamu
+|-
 | 015a || ČNB
 |-
 | 020a || ISBN
