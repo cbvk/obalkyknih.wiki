@@ -6,6 +6,8 @@ Pro spuštění pouze daného eshopu:<br>
 '''export OBALKY_ESHOP=1234'''<br>
 kde 1234 je ID eshopu z tabulky eshop. Bez zadání tohoto parametru budou zpracovány všechny zdroje popsané tabulkou eshop.<br><br>
 
+Bude se ignorovat rozlišení cover:<br>
+'''export IGNOREQUALITY=1'''<br>
 
 Spustění pro daný den:<br>
 '''perl crawler.pl today'''<br><br>
