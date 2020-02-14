@@ -155,3 +155,7 @@ Výsledky při dotazu na část monografie/číslo periodika:
 ** náhled obsahu nejnovějšího čísla v případě periodika,
 ** náhled obsahu první existující část v případě monografie.
 * V případe dotazu na rozsah čísel periodika (svázaný ročník), bude vrácen náhled obsahu prvního skenovaného čísla z rozsahu (tím je zaručeno, že při dalším skenování bude vrácen stejný náhled obsahu na stejný dotaz).
+
+===Úpravy===
+
+* 14.3.2020 - Normalizace částí periodik jaro / léto / podzim / zima na 1,2,3 / 4,5,6 / 7,8,9 / 10,11,12 se nebude provádět. Důvodem je konflik se souběžnou číselnou řadou čísel periodik. Jaro / léto / podzim / zima se budou brát jako speciály. V případě rozsahů např. Jaro/Léto se normalizuje jako speciál na jaro_leto.
