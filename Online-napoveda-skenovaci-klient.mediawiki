@@ -7,6 +7,14 @@
 
 =Změny=
 
+===Změny ve verzi 0.39:===
+
+* Opravné vydání problémů hlášených uživateli od vydání předchozí verze 0.38.
+* Oprava a vylepšení kvality vkládaných stránek z PDF z Vašeho PC.
+* Oprava ukládání nastavení a oprava pádu aplikace při použití výsekového režimu.
+
+
+
 ===Změny ve verzi 0.38:===
 
 * Skenování seznamu literatury.
