@@ -7,7 +7,13 @@
 
 =Změny=
 
-===Změny ve verzi 0.39:===
+===Změny ve verzi 0.41:===
+
+* Po vyhledání EAN kódu s prefixem 979 se kromě indexu ISMN vyhledává i pomocí indexů ISBN a EAN. Důvodem je, že EAN kódy s prefixem 979 se používají jak pro hudebniny, tak i monografie.
+
+
+
+===Změny ve verzi 0.39 a 0.40:===
 
 * Opravné vydání problémů hlášených uživateli od vydání předchozí verze 0.38.
 * Oprava a vylepšení kvality vkládaných stránek z PDF z Vašeho PC.
