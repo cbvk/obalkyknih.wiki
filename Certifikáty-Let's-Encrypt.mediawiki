@@ -1,6 +1,4 @@
-==Certifikáty Let's Encrypt==
-
-Jako uživatel <code>root</code><br/>
+Zpouštět jako uživatel <code>root</code><br/>
 Výpis certifikátů na daném serveru cacheX:
 
  certbot certificates
