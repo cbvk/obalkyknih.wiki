@@ -7,6 +7,43 @@
 
 =Změny=
 
+===Změny ve verzi 0.43:===
+
+* Podpora skenovacích zařízení pomocí rozhraní TWAIN.
+* Podpora stávajícího rozhraní WIA je zachována a je i v této verzi skenovacího klienta primárním rozhraním.
+* Volba skenovacího rozhraní se provádí v okně nastavení na záložce SKENER a nabídka dostupných zařízení TWAN se zobrazí po kliknutí na checkbox - Zobrazit skenovací zařízení pomocí alternativního driveru (TWAIN).
+
+* Výběr skenovacího zařízení se nachází v hlavním menu, položce Nastavení -> Další nastavení
+
+[[https://github.com/cbvk/obalkyknih/blob/master/images/okcz_wiki_2023/sken043_1.png]]
+
+* Seznam obsahuje ve výchozím stavu pouze skenery dostupné pomocí doposud používaného rozhraní systému Windows (WIA - Windows Image Acquisition)
+* Pokud Vaše skenovací zařízení nepodporuje rozhraní WIA, zobrazí se v seznamu i skenovací zařízení podporující rozhraní TWAIN
+
+[[https://github.com/cbvk/obalkyknih/blob/master/images/okcz_wiki_2023/sken043_2.png]]
+
+* Pro vynucení zobrazení rozhraní pomocí alternativního driveru zaškrtněte checkbox ve spodní části okna. Další dostupná zařízení budou oddělená oddělovací čárou viz. obr.
+
+[[https://github.com/cbvk/obalkyknih/blob/master/images/okcz_wiki_2023/sken043_3.png]]
+
+* Zařízení dostupná pomocí rozhraní TWAIN budou v názvu obsahovat řetězec '''TW''', nebo '''TWAIN'''.
+* Seznam může obsahovat stejné skenovací zařízení vícekrát, pokud Vaše skenovací zařízení podporuje rozhraní WIA i TWAIN.
+* Vyberte kombinaci skenovacího zařízení a rozhraní/driveru, které dává ve Vašem případě nejlepší výsledky.
+
+[[https://github.com/cbvk/obalkyknih/blob/master/images/okcz_wiki_2023/sken043_4.png]]
+
+* Alternativně je možné skenovací zařízení zvolit pomocí následující ikony.
+
+[[https://github.com/cbvk/obalkyknih/blob/master/images/okcz_wiki_2023/sken043_5.png]]
+
+
+
+===Změny ve verzi 0.42:===
+
+* Opravné vydání. Oprava vracení změny po úpravě foto seznamu literatury.
+
+
+
 ===Změny ve verzi 0.41:===
 
 * Po vyhledání EAN kódu s prefixem 979 se kromě indexu ISMN vyhledává i pomocí indexů ISBN a EAN. Důvodem je, že EAN kódy s prefixem 979 se používají jak pro hudebniny, tak i monografie.
